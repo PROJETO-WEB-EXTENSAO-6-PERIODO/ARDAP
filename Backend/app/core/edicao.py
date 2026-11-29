@@ -15,8 +15,6 @@ def editar_registro(
     O autor do cadastro (funcionario_id) nao muda.
     """
     novos = data.model_dump()
-    # So valida o vinculo quando ele muda: um registro antigo continua
-    # editavel mesmo que o animal tenha passado por eutanasia depois.
     if "animal_id" in novos and novos["animal_id"] != registro.animal_id:
         validar_animal(db, novos["animal_id"])
     for campo, valor in novos.items():

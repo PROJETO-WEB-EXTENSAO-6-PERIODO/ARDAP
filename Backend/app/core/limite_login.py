@@ -26,7 +26,6 @@ def registrar_tentativa(email: str) -> bool:
             _tentativas[chave] = recentes
             return False
         if chave not in _tentativas and len(_tentativas) >= MAX_EMAILS:
-            # limita a memoria: descarta o e-mail mais antigo
             _tentativas.pop(next(iter(_tentativas)))
         _tentativas[chave] = recentes + [agora]
         return True

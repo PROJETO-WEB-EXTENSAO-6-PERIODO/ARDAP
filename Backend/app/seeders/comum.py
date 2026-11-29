@@ -25,7 +25,6 @@ RUAS = [
     "Rua do Cais", "Rua das Acácias", "Av. da Cachoeira", "Rua dos Ipês",
     "Travessa do Mercado",
 ]
-# os primeiros sao mais frequentes
 BAIRROS = [
     "Centro", "Centenário", "Tancredo Neves", "Moxotó", "Jardim Bahia",
     "Vila Nobre", "Perpétuo Socorro", "Prainha",
@@ -63,7 +62,6 @@ def dias_distribuidos(sorteio: Random, total: int, pesos: list[int]) -> list[int
 @dataclass(frozen=True)
 class Pessoa:
     nome: str
-    # invalido de proposito, para nao coincidir com pessoas reais
     cpf: str
     rg: str
     telefone: str

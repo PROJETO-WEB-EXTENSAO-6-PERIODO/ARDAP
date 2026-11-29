@@ -26,7 +26,6 @@ export interface AnimalVinculado {
   foto_mini_url?: string | null;
 }
 
-// O suficiente para exibir o animal vinculado.
 export type AnimalResumo = Pick<
   AnimalVinculado,
   "id" | "nome" | "especie" | "sexo" | "tem_foto" | "foto_mini_url"
@@ -40,7 +39,6 @@ export function rotuloEspecie(especie: string) {
   return ESPECIES[especie] ?? especie;
 }
 
-// Ignora acentos e maiúsculas na busca.
 function normalizar(texto: string) {
   return texto
     .normalize("NFD")
@@ -86,7 +84,6 @@ export function SeletorAnimal({
   onChange: (animal: AnimalVinculado | null) => void;
   obrigatorio?: boolean;
   invalido?: boolean;
-  // Esconde os animais já adotados, menos o do termo em edição (exceto).
   naoAdotados?: boolean;
   exceto?: string;
 }) {
@@ -114,7 +111,6 @@ export function SeletorAnimal({
     }
   }, [naoAdotados, exceto]);
 
-  // Fecha ao clicar ou levar o foco para fora do seletor.
   useEffect(() => {
     if (!aberto) return;
     function aoSair(e: Event) {
@@ -128,7 +124,6 @@ export function SeletorAnimal({
     };
   }, [aberto]);
 
-  // Mantém a opção destacada visível ao navegar com as setas.
   useEffect(() => {
     if (aberto) {
       document
@@ -147,7 +142,6 @@ export function SeletorAnimal({
     setBusca("");
     setAtivo(0);
     setAberto(true);
-    // Recarrega ao abrir: um animal pode ter deixado de estar disponível.
     void carregar();
   }
 
@@ -169,7 +163,6 @@ export function SeletorAnimal({
       e.preventDefault();
       setAtivo((i) => Math.max(i - 1, 0));
     } else if (e.key === "Enter") {
-      // Enter escolhe o animal em vez de enviar o formulário.
       e.preventDefault();
       if (visiveis[ativo]) escolher(visiveis[ativo]);
     } else if (e.key === "Escape") {

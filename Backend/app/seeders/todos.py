@@ -45,7 +45,6 @@ def semear(db, arquivos: list[str]) -> dict[str, int]:
     ]
     if ocupadas:
         raise SystemExit("O banco ja tem registros em: " + ", ".join(ocupadas))
-    # semente fixa: os mesmos dados a cada execucao, com datas relativas a hoje
     sorteio = Random(2026)
     pessoas = Pessoas(sorteio)
     animais = semear_animais(db, sorteio, arquivos)
@@ -68,7 +67,6 @@ def main() -> None:
             totais = semear(db, arquivos)
             db.commit()
         except BaseException:
-            # sem registro no banco, os arquivos ficariam orfaos
             for chave in arquivos:
                 if chave.startswith("animais/"):
                     armazenamento.apagar_foto(chave)

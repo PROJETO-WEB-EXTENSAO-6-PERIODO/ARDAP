@@ -86,7 +86,6 @@ def update_castracao(
     user: User = Depends(get_current_user),
 ):
     castracao = get_castracao(castracao_id, db, user)
-    # so vale com o commit de editar_registro, que antes valida o vinculo
     marcar_castrado(db, data.animal_id, user)
     return editar_registro(db, castracao, data, user)
 
@@ -98,6 +97,5 @@ def delete_castracao(
     user: User = Depends(get_current_user),
 ):
     castracao = get_castracao(castracao_id, db, user)
-    # so vale com o commit de excluir_registro
     desmarcar_castrado(db, castracao, user)
     excluir_registro(db, castracao)

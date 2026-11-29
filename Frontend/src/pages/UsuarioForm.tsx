@@ -6,7 +6,6 @@ import { Header } from "../components/Header";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
 
-// Sem :id na rota cria um usuário; com :id, edita.
 export function UsuarioForm() {
   const { id } = useParams();
   const editando = id !== undefined;
@@ -52,7 +51,6 @@ export function UsuarioForm() {
     };
   }, [id]);
 
-  // Ninguém remove a própria permissão de administrador.
   const proprioUsuario = editando && carregado && emailOriginal === user?.email;
 
   async function handleSubmit(e: React.FormEvent) {
@@ -72,7 +70,6 @@ export function UsuarioForm() {
       };
       if (editando) {
         await api.put(`/users/${id}`, { ...dados, password: password || null });
-        // Reflete no header a mudança do próprio nome; falhar aqui não desfaz a edição.
         if (proprioUsuario) await recarregarUsuario().catch(() => {});
       } else {
         await api.post("/users", { ...dados, password });

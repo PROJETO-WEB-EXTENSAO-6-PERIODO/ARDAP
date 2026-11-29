@@ -63,25 +63,21 @@ const TIPOS_DOC = [
 ];
 
 export function Hipossuficiencia() {
-  // Seção 1 - Representante legal
   const [nomeRepresentante, setNomeRepresentante] = useState("");
   const [documentoRepresentante, setDocumentoRepresentante] = useState("");
   const [tipoDocumentoRepresentante, setTipoDocumentoRepresentante] = useState("");
   const [emailRepresentante, setEmailRepresentante] = useState("");
 
-  // Seção 2 - Imigrante representado
   const [nomeImigrante, setNomeImigrante] = useState("");
   const [documentoImigrante, setDocumentoImigrante] = useState("");
   const [tipoDocumentoImigrante, setTipoDocumentoImigrante] = useState("");
   const [emailImigrante, setEmailImigrante] = useState("");
 
-  // Seção 3 - Motivos
   const [naoTrabalho, setNaoTrabalho] = useState(false);
   const [naoRenda, setNaoRenda] = useState(false);
   const [rendaMeioSalario, setRendaMeioSalario] = useState(false);
   const [outroMotivo, setOutroMotivo] = useState("");
 
-  // Seção 4 - Local, data e assinatura
   const [localDeclaracao, setLocalDeclaracao] = useState("");
   const [dataDeclaracao, setDataDeclaracao] = useState("");
   const [assinatura, setAssinatura] = useState("");
@@ -149,7 +145,6 @@ export function Hipossuficiencia() {
   );
 
   function escolherAnexos(arquivos: File[]) {
-    // Limpa o campo para permitir escolher o mesmo arquivo de novo.
     if (anexoInput.current) anexoInput.current.value = "";
     setAnexoErro("");
     const recusado = arquivos.find(

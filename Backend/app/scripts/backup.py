@@ -34,7 +34,6 @@ def copiar_banco(destino, bucket: str) -> None:
     finally:
         conexao.close()
     totais = contagens(abrir(conteudo))
-    # um banco sem usuarios indica que algo esta errado na origem
     if not totais.get("users"):
         raise SystemExit("A tabela users esta vazia ou nao existe: backup recusado.")
 
@@ -42,10 +41,8 @@ def copiar_banco(destino, bucket: str) -> None:
     destino.put_object(
         Bucket=bucket, Key=chave, Body=conteudo, ContentType="application/gzip"
     )
-    # confere o que ficou guardado, nao o que foi enviado
     guardado = destino.get_object(Bucket=bucket, Key=chave)["Body"].read()
     if guardado != conteudo:
-        # uma copia ruim nao pode ficar como a mais recente
         destino.delete_object(Bucket=bucket, Key=chave)
         raise SystemExit("O backup guardado difere do gerado.")
     print(f"Banco: {chave} ({len(conteudo)} bytes)")
@@ -67,7 +64,6 @@ def copiar_arquivos(origem, bucket_origem: str, destino, bucket: str) -> None:
         try:
             objeto = origem.get_object(Bucket=bucket_origem, Key=chave)
         except origem.exceptions.NoSuchKey:
-            # apagado pelo sistema entre a listagem e a copia
             ignorados += 1
             continue
         destino.put_object(
@@ -109,7 +105,6 @@ def main() -> None:
     origem = cliente_r2(settings.R2_ACCESS_KEY_ID, settings.R2_SECRET_ACCESS_KEY)
     copiar_banco(destino, bucket)
     copiar_arquivos(origem, settings.R2_BUCKET, destino, bucket)
-    # por ultimo: so apaga copias antigas se a nova deu certo
     apagar_antigos(destino, bucket)
     print("Backup concluido.")
 

@@ -92,7 +92,6 @@ def create_hipossuficiencia(
         db.add(hipossuficiencia)
         db.commit()
     except Exception:
-        # sem registro no banco, os arquivos ficariam orfaos
         for path in paths:
             armazenamento.apagar(path)
         raise
@@ -152,7 +151,6 @@ def update_hipossuficiencia(
         for path in paths:
             armazenamento.apagar(path)
         raise
-    # so apaga os arquivos depois que a remocao esta garantida no banco
     for path in removidos:
         armazenamento.apagar(path)
     return h
@@ -191,6 +189,5 @@ def delete_hipossuficiencia(
     h = get_hipossuficiencia(hipossuficiencia_id, db, user)
     paths = [a.path for a in h.anexos]
     excluir_registro(db, h)
-    # so apaga os arquivos depois que a exclusao esta garantida no banco
     for path in paths:
         armazenamento.apagar(path)

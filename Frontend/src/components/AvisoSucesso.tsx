@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 
-// Mostra o aviso enviado pela tela anterior (state da navegação).
 export function AvisoSucesso() {
   const location = useLocation();
   const [aviso, setAviso] = useState<string>(location.state?.aviso ?? "");

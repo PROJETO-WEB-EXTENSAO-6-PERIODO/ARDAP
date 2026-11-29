@@ -14,7 +14,6 @@ from app.models.hipossuficiencia import Hipossuficiencia
 from app.models.intake import SupatasIntake
 from app.models.user import User
 
-# modelo e nome do modulo exibido ao usuario
 COM_ANIMAL = [
     (SupatasIntake, "SUPATAS"),
     (Adocao, "Adoções"),
@@ -35,7 +34,6 @@ def excluir_registro(db: Session, registro) -> None:
         db.delete(registro)
         db.commit()
     except IntegrityError as erro:
-        # um vinculo pode ter surgido depois da validacao
         db.rollback()
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -65,7 +63,6 @@ def validar_exclusao_usuario(db: Session, user: User) -> None:
             )
         )
         if modelo is User:
-            # ter editado os proprios dados nao conta
             stmt = stmt.where(User.id != user.id)
         if db.scalar(stmt.limit(1)):
             modulos.append(nome)

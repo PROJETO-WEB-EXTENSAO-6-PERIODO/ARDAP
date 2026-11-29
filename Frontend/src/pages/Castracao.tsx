@@ -110,7 +110,6 @@ export function Castracao() {
     setLocalAssinatura("Paulo Afonso");
   }, []);
 
-  // Vincula o animal e preenche os campos; ao desvincular, limpa-os.
   function vincularAnimal(a: AnimalVinculado | null) {
     setAnimal(a);
     setNomeAnimal(a?.nome ?? "");

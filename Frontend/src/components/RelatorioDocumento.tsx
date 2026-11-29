@@ -11,7 +11,6 @@ interface ModuloRelatorio {
   titulo: string;
   total: number;
   anterior: number;
-  // multipla: um registro pode contar em várias linhas.
   tabelas: Array<{ titulo: string; multipla: boolean; linhas: Linha[] }>;
 }
 
@@ -50,7 +49,6 @@ const ICONES: Record<string, string> = {
   hipossuficiencias: "bi-file-earmark-text",
 };
 
-// Frase de cada atividade no texto de destaques: singular e plural.
 const FRASES: Record<string, [string, string]> = {
   animais: ["animal cadastrado", "animais cadastrados"],
   supatas: ["resgate pelo SUPATAS", "resgates pelo SUPATAS"],
@@ -144,7 +142,6 @@ function Barras({ titulo, linhas, total, multipla }: {
   );
 }
 
-// Um gráfico pequeno por atividade: lado a lado, sem disputar cores.
 function MiniGrafico({ titulo, meses, valores }: {
   titulo: string;
   meses: string[];
@@ -280,10 +277,8 @@ export function RelatorioDocumento({
   const vazio = modulos.every((m) => m.total === 0);
   const comDetalhes = modulos.filter((m) => m.total > 0 && m.tabelas.length > 0);
   const meses = evolucao.map((l) => l.mes);
-  // Com muitos módulos a tabela mensal não cabe na largura da folha.
   const titulos = modulos.map((m) => m.titulo.replace("Declarações de hipossuficiência", "Hipossuf."));
 
-  // Os números das seções acompanham as que existem.
   let secao = 0;
   const numerar = (titulo: string) => `${++secao}. ${titulo}`;
 

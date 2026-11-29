@@ -1,4 +1,4 @@
-"""ARDAP API — esqueleto (FEATURE0002)."""
+"""ARDAP API."""
 
 import logging
 from contextlib import asynccontextmanager
@@ -16,17 +16,15 @@ log = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    # carrega o modelo de IA uma vez; sem ele, so as rotas /ia respondem 503
     try:
         modelo_ia.carregar()
     except modelo_ia.ModeloIndisponivel as erro:
         log.warning("IA indisponivel: %s", erro)
-    # fotos enviadas antes das versoes reduzidas: gera em segundo plano
     if settings.FOTOS_VARIANTES_AO_INICIAR:
         miniaturas.gerar_em_segundo_plano()
     yield
 
-# a documentacao interativa so existe em desenvolvimento
+
 app = FastAPI(
     title="ARDAP API",
     version="0.1.0",
@@ -45,10 +43,9 @@ app.add_middleware(
 )
 
 
-# HEAD: monitores como o UptimeRobot checam com HEAD e mantem a API acordada
 @app.api_route("/health", methods=["GET", "HEAD"])
 def health():
-    """Saude da API — use para testar se o servidor esta no ar."""
+    """Saude da API."""
     return {"status": "ok"}
 
 

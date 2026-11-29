@@ -33,7 +33,6 @@ class AnimalIn(BaseModel):
 
 
 class AnimalUpdateIn(AnimalIn):
-    # sem foto nova, a atual e mantida
     foto: Base64Bytes | None = Field(default=None, min_length=1)
 
 
@@ -56,7 +55,6 @@ class AnimalOut(BaseModel):
     origem_resgate: str | None
     observacoes: str | None
     tem_foto: bool
-    # links temporarios das versoes reduzidas (mini: listas; media: perfil)
     foto_url: str | None = None
     foto_mini_url: str | None = None
     created_at: datetime | None

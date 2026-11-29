@@ -25,7 +25,6 @@ def _converter(valor):
         return valor.isoformat()
     if isinstance(valor, Decimal):
         return str(valor)
-    # melhor falhar do que guardar um valor que nao volta igual
     raise TypeError(f"Tipo sem suporte no backup: {type(valor).__name__}")
 
 

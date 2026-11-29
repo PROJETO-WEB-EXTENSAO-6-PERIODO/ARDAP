@@ -3,7 +3,6 @@ import { isAxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
 
-// Exclui o registro após confirmação e volta para a lista com um aviso.
 export function BotaoExcluir({
   rota,
   id,

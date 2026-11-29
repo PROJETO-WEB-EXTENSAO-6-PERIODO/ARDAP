@@ -111,7 +111,6 @@ def update_adocao(
     user: User = Depends(get_current_user),
 ):
     adocao = get_adocao(adocao_id, db, user)
-    # so ao trocar o animal: um termo antigo continua editavel
     if data.animal_id != adocao.animal_id:
         validar_nao_adotado(db, data.animal_id)
     return editar_registro(db, adocao, data, user)

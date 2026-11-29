@@ -3,10 +3,8 @@ import { isAxiosError } from "axios";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../services/api";
 
-// Resposta da API; cada formulário sabe quais campos ela tem.
 export type DadosRegistro = Record<string, any>;
 
-// Com :id na rota o formulário edita aquele registro; sem :id, cria um novo.
 export function useEdicao(rota: string, preencher: (dados: DadosRegistro) => void) {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -38,7 +36,6 @@ export function useEdicao(rota: string, preencher: (dados: DadosRegistro) => voi
     };
   }, [rota, id]);
 
-  // Devolve true quando editou (e já saiu da tela) e false quando criou.
   async function salvar(dados: DadosRegistro) {
     if (id === undefined) {
       await api.post(`/${rota}`, dados);

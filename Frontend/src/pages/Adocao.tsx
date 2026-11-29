@@ -49,7 +49,6 @@ function Toggle({
 }
 
 export function Adocao() {
-  // Seção 1 - Dados do adotante
   const [nomeAdotante, setNomeAdotante] = useState("");
   const [rg, setRg] = useState("");
   const [cpf, setCpf] = useState("");
@@ -61,12 +60,10 @@ export function Adocao() {
   const [instagram, setInstagram] = useState("");
   const [especieAdocao, setEspecieAdocao] = useState("");
 
-  // Animal vinculado
   const [animal, setAnimal] = useState<AnimalResumo | null>(null);
   const [maisAnimaisCasa, setMaisAnimaisCasa] = useState(false);
   const [quantosMaisAnimais, setQuantosMaisAnimais] = useState("");
 
-  // Seção 2 - Questionário
   const [espacoCasa, setEspacoCasa] = useState(false);
   const [casaMurada, setCasaMurada] = useState(false);
   const [espacoCoberto, setEspacoCoberto] = useState(false);
@@ -79,12 +76,10 @@ export function Adocao() {
   const [acessoRua, setAcessoRua] = useState(false);
   const [cienciaVacinacao, setCienciaVacinacao] = useState(false);
 
-  // Seção 3 - Endereço onde ficará
   const [enderecoFicara, setEnderecoFicara] = useState("mesmo");
   const [enderecoFicaraOutro, setEnderecoFicaraOutro] = useState("");
   const [localNaCasa, setLocalNaCasa] = useState("");
 
-  // Seção 4 - Declarações e assinatura
   const [aceiteDeclaracao, setAceiteDeclaracao] = useState(false);
   const [aceiteTermo, setAceiteTermo] = useState(false);
   const [assinaturaAdotante, setAssinaturaAdotante] = useState("");

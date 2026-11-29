@@ -27,7 +27,6 @@ class Ficha:
     peso: float
     temperamento: str
     origem: str
-    # dias desde o cadastro
     dias: int
     castrado: bool = False
     vermifugado: bool = True

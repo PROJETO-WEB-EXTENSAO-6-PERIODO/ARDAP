@@ -29,13 +29,11 @@ const MODULOS = [
   { chave: "hipossuficiencias", rotulo: "Hipossuficiência" },
 ];
 
-// Hipossuficiência não é atividade com animais: entra só se for marcada.
 const MODULOS_PADRAO = MODULOS.map((m) => m.chave).filter((c) => c !== "hipossuficiencias");
 
 const campoCls =
   "rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#1A1A1A] focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900]";
 
-// params com vários módulos: a API espera a chave repetida.
 function consulta(periodo: Periodo, modulos: string[]) {
   const params = new URLSearchParams({ inicio: periodo.inicio, fim: periodo.fim });
   for (const modulo of modulos) params.append("modulos", modulo);
@@ -69,7 +67,6 @@ export function Relatorios() {
     let ativo = true;
     setCarregando(true);
     setErro("");
-    // Espera parar de clicar ou digitar antes de consultar.
     const espera = setTimeout(() => {
       api
         .get<Relatorio>(`/relatorios/atividades?${chamada}`)
@@ -93,7 +90,6 @@ export function Relatorios() {
 
   function escolherTipo(novo: TipoPeriodo) {
     setTipo(novo);
-    // "Datas" parte do período que estava na tela.
     if (novo !== "datas") setPeriodo(periodoDe(novo, periodo.inicio || hojeISO()));
   }
 
@@ -111,7 +107,6 @@ export function Relatorios() {
   const pronto = !invalido && !carregando && !erro && relatorio !== null;
 
   function imprimir() {
-    // O navegador sugere o título da página como nome do PDF.
     const titulo = document.title;
     document.title = nomeArquivo;
     window.addEventListener("afterprint", () => (document.title = titulo), { once: true });

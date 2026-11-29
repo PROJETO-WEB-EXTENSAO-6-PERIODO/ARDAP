@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Header } from "./Header";
 
-// Exibido no lugar do formulário enquanto o registro em edição não chega.
 export function CarregandoFormulario({ erro, voltarPara }: { erro: string; voltarPara: string }) {
   return (
     <div className="flex min-h-screen flex-col bg-[#EDF2FB]">

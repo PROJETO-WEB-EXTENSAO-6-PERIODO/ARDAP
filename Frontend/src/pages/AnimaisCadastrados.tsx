@@ -12,7 +12,6 @@ const FILTROS = [
   { valor: "outro", rotulo: "Outros" },
 ];
 
-// Ignora acentos e maiúsculas na busca.
 function normalizar(texto: string) {
   return texto
     .normalize("NFD")
@@ -30,7 +29,6 @@ export function AnimaisCadastrados() {
     setErro(false);
     try {
       const { data } = await api.get<Animal[]>("/animais", {
-        // animais eutanasiados ficam só na listagem de eutanásias
         params: { disponiveis: true },
       });
       setAnimais(data);

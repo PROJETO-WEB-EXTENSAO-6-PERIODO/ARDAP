@@ -44,10 +44,8 @@ class Animal(Base):
         String(255), nullable=True
     )
     observacoes: Mapped[str | None] = mapped_column(Text, nullable=True)
-    # chave no armazenamento, ex.: animais/<uuid>.jpg
     foto_path: Mapped[str | None] = mapped_column(String(255), nullable=True)
     funcionario_id: Mapped[int | None] = mapped_column(nullable=True)
-    # somente leitura: a autoria e gravada por funcionario_id
     funcionario: Mapped[User | None] = relationship(
         primaryjoin=lambda: foreign(Animal.funcionario_id) == User.id,
         viewonly=True,
@@ -68,7 +66,6 @@ class Animal(Base):
     def tem_foto(self) -> bool:
         return self.foto_path is not None
 
-    # Links temporarios das versoes reduzidas, baixadas direto do bucket.
     @property
     def foto_mini_url(self) -> str | None:
         return armazenamento.url_foto(self.foto_path, "mini")

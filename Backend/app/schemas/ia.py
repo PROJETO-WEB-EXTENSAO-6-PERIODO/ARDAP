@@ -8,9 +8,7 @@ Faixa = Literal["baixa", "media", "alta"]
 
 
 class FatorOut(BaseModel):
-    # idade, castracao, origem, saude, raca ou cor
     fator: str
-    # variacao da probabilidade em relacao ao animal de referencia (-1 a 1)
     impacto: float
 
 
@@ -57,5 +55,4 @@ class PrioridadeItemOut(BaseModel):
     dias_no_abrigo: int
     probabilidade: float
     faixa: Faixa
-    # baixa chance e ha mais de 30 dias no abrigo
     atencao: bool

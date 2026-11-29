@@ -64,7 +64,6 @@ def restaurar_banco(copia: dict, banco: str) -> None:
             cursor.execute("SHOW TABLES")
             if cursor.fetchall():
                 raise SystemExit(f"O banco {banco} ja tem tabelas: nada foi alterado.")
-            # as tabelas referenciam umas as outras
             cursor.execute("SET FOREIGN_KEY_CHECKS = 0")
             for tabela in copia["tabelas"]:
                 cursor.execute(sem_nomes_de_fk(tabela["estrutura"]))

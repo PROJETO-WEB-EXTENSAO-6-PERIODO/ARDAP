@@ -5,7 +5,6 @@ from pydantic import AfterValidator, BaseModel, Field
 
 
 def _cabe_no_bcrypt(senha: str) -> str:
-    # o limite e em bytes: letras acentuadas ocupam dois
     if len(senha.encode()) > 72:
         raise ValueError("A senha deve ter no máximo 72 bytes.")
     return senha
@@ -27,7 +26,6 @@ class UpdateUserIn(BaseModel):
     second_name: str = Field(min_length=1, max_length=100)
     email: str = Field(min_length=3, max_length=150)
     role: Literal["admin", "funcionario"]
-    # sem senha nova, a atual e mantida
     password: Senha | None = None
 
 

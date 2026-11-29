@@ -10,7 +10,6 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",
-        # um erro de configuracao nao pode mostrar senhas no log
         hide_input_in_errors=True,
     )
 
@@ -21,36 +20,27 @@ class Settings(BaseSettings):
     DB_USER: str = "root"
     DB_PASSWORD: str = ""
     DB_NAME: str = "ardap"
-    # TLS: exigido pelos bancos na nuvem. DB_SSL_CA so e preciso quando o
-    # provedor usa uma autoridade certificadora propria.
     DB_SSL: bool = False
     DB_SSL_CA: str = ""
 
-    # sem valor padrao: com uma chave conhecida, qualquer um forja um login
     SECRET_KEY: str = Field(min_length=32)
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 480
 
-    # origens do frontend, separadas por virgula
     CORS_ORIGINS: str = "http://localhost:5173"
 
-    # Cloudflare R2. Vazio em desenvolvimento: arquivos em Backend/uploads.
     R2_ACCOUNT_ID: str = ""
     R2_ACCESS_KEY_ID: str = ""
     R2_SECRET_ACCESS_KEY: str = ""
     R2_BUCKET: str = ""
 
-    # Bucket separado das copias de seguranca (so os scripts de backup usam)
     BACKUP_R2_ACCESS_KEY_ID: str = ""
     BACKUP_R2_SECRET_ACCESS_KEY: str = ""
     BACKUP_R2_BUCKET: str = ""
 
-    # Modelo de IA (vazio = ai-model/models/modelo.joblib e
-    # ai-model/relatorios/metricas.json, a partir da raiz do repositorio)
     IA_MODELO_PATH: str = ""
     IA_METRICAS_PATH: str = ""
 
-    # gera, em segundo plano, as versoes reduzidas das fotos antigas
     FOTOS_VARIANTES_AO_INICIAR: bool = True
 
     @property
@@ -59,7 +49,6 @@ class Settings(BaseSettings):
 
     @property
     def origens_cors(self) -> list[str]:
-        # o navegador envia a origem sem barra no final
         return [
             o.strip().rstrip("/")
             for o in self.CORS_ORIGINS.split(",")

@@ -20,7 +20,6 @@ const FILTROS = [
   { valor: "outro", rotulo: "Outros" },
 ];
 
-// Ignora acentos e maiúsculas na busca.
 function normalizar(texto: string) {
   return texto
     .normalize("NFD")
