@@ -18,7 +18,6 @@ class User(Base):
     role: Mapped[str] = mapped_column(
         Enum("admin", "funcionario", name="role_enum"), default="funcionario"
     )
-    # quem cadastrou e quem alterou por ultimo
     funcionario_id: Mapped[int | None] = mapped_column(nullable=True)
     alterado_por_id: Mapped[int | None] = mapped_column(nullable=True)
     funcionario: Mapped["User | None"] = relationship(

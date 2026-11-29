@@ -53,7 +53,6 @@ def test_variantes_reduzem_tamanho_e_peso():
 
 
 def test_variante_respeita_rotacao_do_celular():
-    # orientacao 6: a foto foi tirada com o celular em pe
     variantes = armazenamento.gerar_variantes(_jpeg(3000, 2000, orientacao=6))
     largura, altura = _tamanho(variantes["mini"])
     assert altura > largura
@@ -134,5 +133,4 @@ def test_gera_versoes_das_fotos_antigas(db, monkeypatch):
 
     assert miniaturas.gerar_faltantes() == {"geradas": 1, "puladas": 0, "erros": 0}
     assert armazenamento.existe(armazenamento.chave_variante(chave, "mini"))
-    # rodar de novo nao refaz nada
     assert miniaturas.gerar_faltantes() == {"geradas": 0, "puladas": 1, "erros": 0}

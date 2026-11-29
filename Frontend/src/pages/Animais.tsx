@@ -16,7 +16,6 @@ const ESPECIES = [
   { value: "outro", label: "Outro" },
 ];
 
-// SRD e "Outra" valem para qualquer espécie e são acrescentadas no select.
 const RACAS: Record<string, string[]> = {
   cao: [
     "Akita",
@@ -171,8 +170,6 @@ export function Animais() {
 
   function escolherFoto(arquivo: File | undefined) {
     if (!arquivo) return;
-    // Só limpa o campo se o arquivo for recusado: limpá-lo com um arquivo
-    // válido faria o navegador tratá-lo como não preenchido.
     if (!FOTO_TIPOS.includes(arquivo.type)) {
       removerFoto();
       setFotoErro("Escolha uma imagem JPG, PNG ou WebP.");
@@ -218,7 +215,6 @@ export function Animais() {
     e.preventDefault();
     setFormError("");
     setTriedSubmit(true);
-    // Na edição, sem foto nova a atual é mantida.
     if ((!foto && !editando) || !especie || !sexo) {
       setFormError(editando
           ? "Preencha os campos obrigatórios (Espécie e Sexo)."
@@ -250,7 +246,6 @@ export function Animais() {
         return;
       }
       const { data } = await api.post<{ id: number }>("/animais", dados);
-      // replace: o botão voltar não reabre o formulário já enviado
       navigate(`/animais/${data.id}`, {
         replace: true,
         state: { cadastrado: true },
@@ -433,7 +428,6 @@ export function Animais() {
                       value={especie}
                       onChange={(e) => {
                         setEspecie(e.target.value);
-                        // As raças dependem da espécie.
                         setRaca("");
                       }}
                       className={`${inputCls} cursor-pointer appearance-none pr-9`}

@@ -39,7 +39,6 @@ class HipossuficienciaIn(HipossuficienciaCampos):
 
 
 class HipossuficienciaUpdateIn(HipossuficienciaIn):
-    # ids dos anexos que continuam; sem a lista, todos sao mantidos
     anexos_mantidos: list[int] | None = None
 
 

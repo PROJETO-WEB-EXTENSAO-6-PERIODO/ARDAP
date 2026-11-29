@@ -22,7 +22,6 @@ const FILTROS = [
   { valor: "outro", rotulo: "Outros" },
 ];
 
-// Ignora acentos e maiúsculas na busca.
 function normalizar(texto: string) {
   return texto
     .normalize("NFD")
@@ -109,7 +108,6 @@ export function ListaRegistros({ modulo }: { modulo: ModuloRegistro }) {
   const [erro, setErro] = useState(false);
   const [busca, setBusca] = useState("");
   const [especie, setEspecie] = useState("");
-  // Na URL, para o botão voltar devolver à mesma aba.
   const [parametros, setParametros] = useSearchParams();
   const temAbas = modulo.rota === "castracoes";
   const abaCastrados = temAbas && parametros.get("aba") === "castrados";

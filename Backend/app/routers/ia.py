@@ -1,12 +1,4 @@
-"""Recurso de IA: chance de adocao em ate 30 dias.
-
-- POST /ia/adocao/{animal_id}: previsao de um animal cadastrado (cartao no perfil)
-- POST /ia/adocao/simular: previsao de um perfil digitado (pagina "Sobre o modelo")
-- GET  /ia/prioridade: animais disponiveis ordenados pela chance (divulgacao)
-- GET  /ia/modelo: metricas e dados do treino (pagina "Sobre o modelo")
-
-O modelo e treinado em ai-model/ e carregado por app/ia/modelo.py.
-"""
+"""Recurso de IA: chance de adocao em ate 30 dias."""
 
 from datetime import date
 
@@ -31,7 +23,6 @@ from app.schemas.ia import (
 
 router = APIRouter(prefix="/ia", tags=["ia"])
 
-# dias no abrigo a partir dos quais um animal de baixa chance pede atencao
 DIAS_ATENCAO = 30
 
 ORIGENS_SIMULACAO = {
@@ -64,7 +55,6 @@ def _ultimo_supatas(db: Session, ids: list[int]) -> dict[int, SupatasIntake]:
         .where(SupatasIntake.animal_id.in_(ids))
         .order_by(SupatasIntake.id)
     ).all()
-    # o ultimo da lista ordenada sobrescreve os anteriores
     return {r.animal_id: r for r in registros}
 
 
@@ -183,10 +173,7 @@ def prioridade(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    """Animais disponiveis, da menor para a maior chance de adocao.
-
-    Quem tem menos chance precisa de mais divulgacao, por isso vem primeiro.
-    """
+    """Animais disponiveis, da menor para a maior chance de adocao."""
     animais = db.scalars(
         select(Animal).where(~animal_adotado(), ~animal_eutanasiado())
     ).all()

@@ -1,11 +1,6 @@
 """Arquivos enviados: Cloudflare R2 ou, em desenvolvimento, Backend/uploads.
 
 O banco guarda apenas a chave do arquivo, ex.: animais/<uuid>.jpg
-
-Fotos de animais ganham duas versoes reduzidas em WebP ao lado do original
-(animais/<uuid>_mini.webp e animais/<uuid>_media.webp). O navegador baixa
-essas versoes direto do bucket, por URLs assinadas e temporarias, sem passar
-pela API.
 """
 
 import hashlib
@@ -28,7 +23,6 @@ from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
-# Backend/uploads (fora do git), independente da pasta de execucao
 UPLOADS_DIR = Path(__file__).resolve().parents[2] / "uploads"
 MAX_BYTES = 5 * 1024 * 1024
 
@@ -40,17 +34,12 @@ TIPOS = {
 }
 IMAGENS = (".jpg", ".png", ".webp")
 
-# lado maior, em pixels: mini para listas e cartoes, media para o perfil
 VARIANTES = {"mini": 320, "media": 1024}
 QUALIDADE_WEBP = 80
-# a imagem decodificada nao pode passar disso (protege contra "bombas")
 Image.MAX_IMAGE_PIXELS = 40_000_000
 
-# A URL assinada vale por 1 hora e e reaproveitada por 30 minutos, para que o
-# navegador encontre a foto no cache em vez de baixa-la de novo.
 VALIDADE_URL = 60 * 60
 REUSO_URL = 30 * 60
-# cada upload gera chaves novas: o conteudo de uma chave nunca muda
 CACHE_IMUTAVEL = "private, max-age=31536000, immutable"
 
 
@@ -82,7 +71,6 @@ def cliente_r2(access_key_id: str, secret_access_key: str):
             connect_timeout=5,
             read_timeout=20,
             retries={"max_attempts": 3},
-            # o R2 nao aceita todos os checksums que o boto3 envia por padrao
             request_checksum_calculation="when_required",
             response_checksum_validation="when_required",
         ),
@@ -128,9 +116,6 @@ def salvar(pasta: str, conteudo: bytes, extensao: str) -> str:
     return chave
 
 
-# ---------------------------------------------------------------------------
-# Fotos: versoes reduzidas
-# ---------------------------------------------------------------------------
 class ImagemInvalida(ValueError):
     """O conteudo nao pode ser lido como imagem."""
 
@@ -197,9 +182,6 @@ def existe(chave: str) -> bool:
     return (UPLOADS_DIR / chave).is_file()
 
 
-# ---------------------------------------------------------------------------
-# URLs assinadas
-# ---------------------------------------------------------------------------
 _urls: dict[str, tuple[str, float]] = {}
 
 
@@ -215,11 +197,7 @@ def assinatura_valida(chave: str, expira: int, assinatura: str) -> bool:
 
 
 def url_assinada(chave: str) -> str:
-    """Link temporario para o navegador baixar o arquivo sem passar pela API.
-
-    Com R2, e uma URL pre-assinada do bucket (que continua privado). Sem R2,
-    e a rota /arquivos da propria API, assinada com a SECRET_KEY.
-    """
+    """Link temporario para o navegador baixar o arquivo sem passar pela API."""
     agora = time.time()
     guardada = _urls.get(chave)
     if guardada and agora - guardada[1] < REUSO_URL:
@@ -229,8 +207,6 @@ def url_assinada(chave: str) -> str:
         try:
             url = _r2().generate_presigned_url(
                 "get_object",
-                # o cabecalho de cache vem do proprio objeto (gravado com
-                # CACHE_IMUTAVEL em salvar_foto/salvar_variantes)
                 Params={"Bucket": settings.R2_BUCKET, "Key": chave},
                 ExpiresIn=VALIDADE_URL,
             )

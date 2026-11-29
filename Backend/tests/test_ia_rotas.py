@@ -86,7 +86,6 @@ def test_prioridade_ordena_e_filtra(cliente, db):
     itens = r.json()
     ids = [i["animal_id"] for i in itens]
     assert adotado.id not in ids
-    # menor chance primeiro: o idoso precisa de mais divulgacao
     assert ids == [idoso.id, filhote.id]
     assert itens[0]["atencao"] is True
     assert itens[1]["atencao"] is False

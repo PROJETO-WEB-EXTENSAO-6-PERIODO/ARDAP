@@ -3,7 +3,6 @@ import { grupoEspecie, type ModuloRegistro, type Registro } from "../services/re
 
 const EMOJIS: Record<string, string> = { cao: "🐶", gato: "🐱", outro: "🐾" };
 
-// Foto do animal vinculado; sem foto, o ícone da espécie ou do módulo.
 export function FotoRegistro({
   modulo,
   registro,

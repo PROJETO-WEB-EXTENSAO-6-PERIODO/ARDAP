@@ -56,7 +56,6 @@ class Hipossuficiencia(Base):
         Text, nullable=True
     )
 
-    # legado: registros antigos so tem os nomes dos arquivos
     anexo_documentos: Mapped[str | None] = mapped_column(Text, nullable=True)
     anexos: Mapped[list[HipossuficienciaAnexo]] = relationship(
         cascade="all, delete-orphan",
@@ -65,7 +64,6 @@ class Hipossuficiencia(Base):
     )
 
     funcionario_id: Mapped[int | None] = mapped_column(nullable=True)
-    # somente leitura: a autoria e gravada por funcionario_id
     funcionario: Mapped[User | None] = relationship(
         primaryjoin=lambda: foreign(Hipossuficiencia.funcionario_id) == User.id,
         viewonly=True,

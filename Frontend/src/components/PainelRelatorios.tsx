@@ -129,8 +129,6 @@ const VERMELHO = ["#EF4444", "#F87171", "#F59E0B", "#FBBF24", "#FDE68A"];
 const SLATE = ["#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1"];
 const VIOLETA = ["#7C3AED", "#8B5CF6", "#A78BFA", "#C4B5FD", "#DDD6FE"];
 
-// A cor acompanha a categoria, não a posição: cão é sempre verde, mesmo quando
-// há mais gatos. As três barras usam o mesmo par, conferido para daltonismo.
 const COR_PRIMARIA = "#047857";
 const COR_SECUNDARIA = "#F59E0B";
 const CORES_CATEGORIA: Record<string, string> = {

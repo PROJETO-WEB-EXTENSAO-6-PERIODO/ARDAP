@@ -1,7 +1,6 @@
 import type { Autor } from "../components/Autoria";
 import { formatarCpf, formatarData, rotulo, type AnimalAdotado } from "./adocoes";
 
-// Cada módulo tem campos próprios; a configuração abaixo diz como exibi-los.
 export type Registro = {
   id: number;
   animal?: AnimalAdotado | null;
@@ -22,7 +21,6 @@ export interface Secao {
 }
 
 export interface ModuloRegistro {
-  // Rota do formulário e da API, sem barra.
   rota: string;
   titulo: string;
   singular: string;
@@ -32,9 +30,7 @@ export interface ModuloRegistro {
   icone: string;
   temAnimal: boolean;
   data: (r: Registro) => string | null;
-  // Pessoa em destaque no card.
   pessoa: (r: Registro) => { label: string; nome: string };
-  // Linhas resumidas do card.
   resumo: (r: Registro) => Array<{ icone: string; label: string; valor: string | null }>;
   secoes: (r: Registro) => Secao[];
 }
@@ -114,7 +110,6 @@ export function detalhesDoAnimal(r: Registro) {
     .join(" • ");
 }
 
-// Castração e cirurgia usam exatamente o mesmo termo.
 function procedimentoCirurgico(
   base: Pick<ModuloRegistro, "rota" | "titulo" | "singular" | "plural" | "novo" | "icone">,
 ): ModuloRegistro {
@@ -311,7 +306,7 @@ export const MODULOS_REGISTRO: ModuloRegistro[] = [
           campo(r, "Assinatura do representante", "assinatura_representante"),
           campo(r, "Local", "local_declaracao"),
           data(r, "Data", "data_declaracao"),
-          // Registros antigos só têm os nomes; os arquivos não foram guardados.
+
           ...(txt(r, "anexo_documentos")
             ? [campo(r, "Anexos informados (sem arquivo)", "anexo_documentos")]
             : []),

@@ -8,7 +8,6 @@ export function nomeDoAutor(autor: Autor | null | undefined) {
   return autor ? `${autor.first_name} ${autor.second_name}` : "Não registrado";
 }
 
-// O banco grava horário local sem fuso; formata o texto sem passar por Date.
 export function formatarDataHora(iso: string | null | undefined) {
   if (!iso) return null;
   const data = iso.slice(0, 10).split("-").reverse().join("/");
@@ -16,7 +15,6 @@ export function formatarDataHora(iso: string | null | undefined) {
   return hora ? `${data} às ${hora}` : data;
 }
 
-// Linha "Cadastrado por Fulano em dd/mm/aaaa às hh:mm".
 export function Autoria({
   autor,
   data,
@@ -49,7 +47,6 @@ export interface ComAutoria {
   updated_at: string | null;
 }
 
-// Quem cadastrou e, se houve edição, quem alterou por último.
 export function Autorias({ registro }: { registro: ComAutoria }) {
   return (
     <div className="flex flex-col gap-0.5">

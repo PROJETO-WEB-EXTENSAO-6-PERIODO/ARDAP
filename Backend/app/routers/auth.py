@@ -18,8 +18,6 @@ from app.schemas.user import UserOut
 
 router = APIRouter(tags=["auth"])
 
-# Conferido quando o e-mail nao existe, para o tempo de resposta nao revelar
-# quais e-mails tem cadastro.
 _HASH_FALSO = hash_password("usuario-inexistente")
 
 

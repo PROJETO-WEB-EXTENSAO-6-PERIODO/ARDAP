@@ -35,10 +35,8 @@ ORGAOS = [
 ]
 PESOS_ORGAOS = [70, 14, 10, 6]
 
-# peso de cada mes, do mais antigo ao atual
 RITMO_DECLARACOES = [1, 2, 1, 3, 2, 1, 2, 3, 2, 1, 3, 2]
 
-# animal, dias atras do procedimento: sempre depois do cadastro
 CASTRACOES = [
     ("Sombra", 330), ("Tigrinha", 290), ("Negão", 270), ("Laranjinha", 262),
     ("Cinzento", 215), ("Caramelo", 195), ("Simba", 130), ("Dourado", 92),
@@ -63,7 +61,6 @@ ADOCOES = [
     ("Estrelinha", 33), ("Fofão", 14), ("Mil Grau", 5),
 ]
 EUTANASIAS = [("Duque", 190), ("Mimi", 70)]
-# os demais foram entregues pelos tutores, sem passar pelo SUPATAS
 SUPATAS = [
     ("Sombra", "acidentado"), ("Bonita", "outros"), ("Tigrinha", "castracao"),
     ("Negão", "acidentado"), ("Laranjinha", "castracao"), ("Duque", "doente"),
@@ -169,7 +166,6 @@ def semear_castracoes(db: Session, sorteio: Random, pessoas: Pessoas, animais: d
     casos = []
     for nome, dias in CASTRACOES:
         a = animais[nome]
-        # como na API: o termo marca o animal como castrado
         a.castrado = True
         casos.append((
             momento(sorteio, dias), a,
@@ -252,7 +248,6 @@ def semear_declaracoes(
             email_imigrante=imigrante.email,
             nao_possui_trabalho_remunerado=sem_trabalho,
             nao_possui_renda=sem_renda,
-            # ao menos um motivo em cada declaracao
             renda_ate_meio_salario_per_capita=(
                 not (sem_trabalho or sem_renda) or sorteio.random() < 0.3
             ),

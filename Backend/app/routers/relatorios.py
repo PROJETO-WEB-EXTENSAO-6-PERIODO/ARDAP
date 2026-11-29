@@ -160,7 +160,6 @@ def resumo_geral(
     sup_especie = _group(db, "SELECT especie, COUNT(*) FROM supatas_intake GROUP BY especie", ESPECIE)
     sup_sexo = _group(db, "SELECT sexo, COUNT(*) FROM supatas_intake GROUP BY sexo", SEXO)
 
-    # Os dados do animal adotado vêm do cadastro, pelo animal_id do termo.
     def adocao_por(coluna: str, rotulos: dict | None = None) -> dict:
         return _group(
             db,

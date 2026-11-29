@@ -7,7 +7,6 @@ export function MenuRegistros() {
   const raiz = useRef<HTMLDivElement>(null);
   const botao = useRef<HTMLButtonElement>(null);
 
-  // Fecha ao clicar ou levar o foco para fora do menu.
   useEffect(() => {
     if (!aberto) return;
     function aoSair(e: Event) {

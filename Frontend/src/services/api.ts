@@ -14,14 +14,12 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// 401 fora do login: o token expirou ou deixou de valer.
 api.interceptors.response.use(undefined, (erro: unknown) => {
   if (
     axios.isAxiosError(erro) &&
     erro.response?.status === 401 &&
     erro.config?.url !== "/auth/login"
   ) {
-    // Ignora respostas atrasadas de uma sessão anterior.
     const token = localStorage.getItem("ardap_token");
     if (token && erro.config?.headers.Authorization === `Bearer ${token}`) {
       window.dispatchEvent(new Event(EVENTO_SESSAO_EXPIRADA));

@@ -51,7 +51,6 @@ def update_user(
     admin: User = Depends(require_admin),
 ):
     user = _buscar(db, user_id)
-    # Garante que sempre reste um admin: ninguem rebaixa a si mesmo.
     if user.id == admin.id and data.role != "admin":
         raise HTTPException(
             status.HTTP_409_CONFLICT,
@@ -108,7 +107,6 @@ def delete_user(
     admin: User = Depends(require_admin),
 ):
     user = _buscar(db, user_id)
-    # Garante que sempre reste um admin: ninguem exclui a si mesmo.
     if user.id == admin.id:
         raise HTTPException(
             status.HTTP_409_CONFLICT,

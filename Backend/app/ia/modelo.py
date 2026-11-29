@@ -1,9 +1,4 @@
-"""Carrega o modelo treinado em ai-model/ e gera as previsoes.
-
-O arquivo .joblib e lido uma unica vez (na primeira chamada ou ao iniciar a
-API) e mantido em memoria. O frontend nunca acessa o modelo: ele so recebe a
-probabilidade, a faixa e os fatores calculados aqui.
-"""
+"""Carrega o modelo treinado em ai-model/ e gera as previsoes."""
 
 from __future__ import annotations
 
@@ -25,14 +20,9 @@ CAMINHO_PADRAO_MODELO = RAIZ_REPO / "ai-model" / "models" / "modelo.joblib"
 CAMINHO_PADRAO_METRICAS = RAIZ_REPO / "ai-model" / "relatorios" / "metricas.json"
 CAMINHO_PADRAO_FAIXAS = RAIZ_REPO / "ai-model" / "relatorios" / "faixas.json"
 
-# Faixas de probabilidade mostradas ao usuario. Escolhidas olhando a taxa real
-# de adocao em cada faixa no conjunto de teste (ai-model/scripts/avaliar_faixas.py).
 FAIXA_BAIXA = 0.40
 FAIXA_ALTA = 0.60
 
-# Animal de referencia usado para explicar cada previsao: 1 ano, nao castrado,
-# resgatado da rua, saudavel, sem raca e cor definidas. O impacto de um fator
-# e quanto a probabilidade muda ao trocar o valor do animal pelo de referencia.
 REFERENCIA = {
     "idade_dias": 365.0,
     "idade_ausente": 0,
@@ -43,7 +33,6 @@ REFERENCIA = {
     "misto": 1,
     "cor_principal": "Desconhecida",
 }
-# fator -> colunas trocadas juntas
 GRUPOS_FATOR = {
     "idade": ("idade_dias", "idade_ausente"),
     "castracao": ("esterilizado",),
@@ -52,7 +41,6 @@ GRUPOS_FATOR = {
     "raca": ("raca_principal", "misto"),
     "cor": ("cor_principal",),
 }
-# abaixo disso (2 pontos percentuais) o fator nao e mostrado
 IMPACTO_MINIMO = 0.02
 
 
@@ -82,7 +70,7 @@ def carregar() -> ModeloCarregado:
         )
     try:
         pacote = joblib.load(caminho)
-    except Exception as erro:  # arquivo corrompido ou versao incompativel
+    except Exception as erro:
         raise ModeloIndisponivel(f"Nao foi possivel ler o modelo: {erro}") from erro
     log.info("modelo de IA carregado de %s", caminho)
     return ModeloCarregado(
@@ -114,14 +102,9 @@ def prever_varios(linhas: list[dict]) -> list[float]:
 
 
 def explicar(linha: dict) -> dict:
-    """Previsao de um animal com os fatores que mais pesaram.
-
-    Os fatores mostram associacoes aprendidas na base, nao causas: por isso
-    nao sugerimos acoes ("castre para aumentar a chance").
-    """
+    """Previsao de um animal com os fatores que mais pesaram."""
     modelo = carregar()
 
-    # monta todas as variacoes e preve tudo de uma vez
     variacoes: list[tuple[str, dict]] = [("animal", linha)]
     for nome, colunas in GRUPOS_FATOR.items():
         if all(linha[c] == REFERENCIA[c] for c in colunas):

@@ -17,7 +17,6 @@ from sqlalchemy.orm import Session
 
 from app.core.horario import agora
 
-# Bairros e cidades com menos registros sao somados, para nao identificar ninguem.
 MINIMO_LOCAL = 3
 SEM_INFORMACAO = "Não informado"
 LIMITE_LINHAS = 10
@@ -44,7 +43,6 @@ class Tabela:
     titulo: str
     coluna: str = ""
     local: bool = False
-    # rotulo -> condicao: um registro pode contar em varias linhas
     condicoes: dict[str, str] | None = None
 
 
@@ -52,7 +50,6 @@ class Tabela:
 class Modulo:
     titulo: str
     tabela: str
-    # data do termo; sem ela, vale a do cadastro
     data: str
     tabelas: list[Tabela] = field(default_factory=list)
     bairro: bool = False
@@ -63,7 +60,6 @@ ESPECIE = Tabela("Espécie", "t.especie")
 SEXO = Tabela("Sexo", "t.sexo")
 _PROCEDIMENTO = [ESPECIE, SEXO, Tabela("Procedimento", "t.procedimento")]
 
-# Nomes de tabelas e colunas sao constantes: nada aqui vem do usuario.
 MODULOS: dict[str, Modulo] = {
     "animais": Modulo(
         "Animais cadastrados", "animais", "DATE(t.created_at)",
@@ -163,7 +159,6 @@ def _contar(db: Session, modulo: Modulo, expressao: str, inicio: date, fim: date
 
 
 def _total(db: Session, modulo: Modulo, inicio: date, fim: date) -> int:
-    # sem a juncao: a contagem e so do proprio modulo
     return int(db.execute(
         text(
             f"SELECT COUNT(*) FROM {modulo.tabela} t "
@@ -227,7 +222,6 @@ def _agrupar(linhas) -> Counter:
         chave = limpo.casefold()
         rotulo = ROTULOS.get(chave, limpo) or SEM_INFORMACAO
         grafias.setdefault(rotulo.casefold(), Counter())[rotulo] += int(total)
-    # fica a grafia mais usada
     return Counter({c.most_common(1)[0][0]: c.total() for c in grafias.values()})
 
 
@@ -277,7 +271,6 @@ def _bairros(db: Session, chaves: list[str], inicio: date, fim: date) -> dict | 
     colunas = [c for c in chaves if MODULOS[c].bairro]
     if not colunas:
         return None
-    # agrupa todos juntos, para a grafia do bairro ser a mesma entre modulos
     brutas = {c: _contar(db, MODULOS[c], "t.bairro", inicio, fim) for c in colunas}
     nomes = _agrupar([linha for linhas in brutas.values() for linha in linhas])
     if not nomes:
@@ -330,7 +323,6 @@ def _evolucao(db: Session, chaves: list[str], inicio: date, fim: date) -> list[d
         }
         for c in chaves
     }
-    # meses que ainda nao chegaram baixariam a media
     atual = agora().strftime("%Y-%m")
     while meses and meses[-1] > atual and not any(meses[-1] in s for s in series.values()):
         meses.pop()
@@ -344,7 +336,6 @@ def _evolucao(db: Session, chaves: list[str], inicio: date, fim: date) -> list[d
 def gerar(
     db: Session, inicio: date, fim: date, escolhidos: list[str], emitido_por: str
 ) -> dict:
-    # sempre na mesma ordem, sem repetir
     chaves = [c for c in MODULOS if c in escolhidos]
     anterior_inicio, anterior_fim = periodo_anterior(inicio, fim)
     modulos = []
@@ -400,7 +391,6 @@ def planilha(relatorio: dict) -> bytes:
         for coluna, valor in enumerate(valores, start=1):
             celula = aba.cell(linha, coluna, valor)
             if isinstance(valor, str):
-                # texto digitado por usuarios nunca vira formula
                 celula.data_type = "s"
             if cabecalho:
                 celula.font, celula.fill = negrito, amarelo
@@ -451,7 +441,6 @@ def planilha(relatorio: dict) -> bytes:
     for m in relatorio["modulos"]:
         if not m["tabelas"]:
             continue
-        # o Excel limita o nome da aba a 31 caracteres
         aba = livro.create_sheet(m["titulo"][:31])
         for indice, tabela in enumerate(m["tabelas"]):
             if indice:

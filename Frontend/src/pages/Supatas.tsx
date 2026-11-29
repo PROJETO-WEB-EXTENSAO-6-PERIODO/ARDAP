@@ -19,13 +19,11 @@ const inputCls =
   "w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
 
 export function Supatas() {
-  // Seção 1 – Órgão solicitante
   const orgaoSolicitante =
     "SUPATAS – Superintendência de Proteção e Bem-Estar Animal";
   const [responsavel, setResponsavel] = useState("");
   const [dataEncaminhamento, setDataEncaminhamento] = useState("");
 
-  // Seção 2 – Animal encaminhado
   const [especie, setEspecie] = useState("");
   const [especieOutro, setEspecieOutro] = useState("");
   const [sexo, setSexo] = useState("");
@@ -36,14 +34,11 @@ export function Supatas() {
   const [localRecolhimento, setLocalRecolhimento] = useState("");
   const [nomeResgatista, setNomeResgatista] = useState("");
 
-  // Seção 3 – Declaração / relatório
   const [relatorio, setRelatorio] = useState("");
 
-  // Seção 4 – Assinatura SUPATAS
   const [cpfResponsavel, setCpfResponsavel] = useState("");
   const [assinaturaSupatas, setAssinaturaSupatas] = useState("");
 
-  // Seção 5 – Assinatura ARDAP (recebimento)
   const [recebidoPor, setRecebidoPor] = useState("");
   const [dataRecebimento, setDataRecebimento] = useState("");
   const [assinaturaArdap, setAssinaturaArdap] = useState("");
@@ -70,7 +65,6 @@ export function Supatas() {
     setDataRecebimento(hoje);
   }, []);
 
-  // Vincula o animal e preenche os campos; ao desvincular, limpa-os.
   function vincularAnimal(a: AnimalVinculado | null) {
     setAnimal(a);
     const conhecida = a !== null && ["cao", "gato", "outro"].includes(a.especie);

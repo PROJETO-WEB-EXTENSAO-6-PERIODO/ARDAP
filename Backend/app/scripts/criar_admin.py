@@ -34,7 +34,6 @@ def main() -> None:
             password=senha, role="admin",
         )
     except ValidationError as erro:
-        # sem repetir os valores digitados: um deles e a senha
         campos = ", ".join(str(e["loc"][0]) for e in erro.errors())
         raise SystemExit(f"Dados invalidos: {campos}") from None
 

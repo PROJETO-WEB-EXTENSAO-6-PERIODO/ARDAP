@@ -13,7 +13,6 @@ import {
   type ResumoModelo,
 } from "../services/ia";
 
-// Faixa visual da pontuação, de 0 a 1, com os limites das faixas marcados.
 export function BarraPontuacao({
   valor,
   classe,
@@ -54,7 +53,6 @@ export function CartaoIA({ animalId }: { animalId: number }) {
       const { data } = await api.post<PrevisaoAnimal>(`/ia/adocao/${animalId}`);
       setPrevisao(data);
     } catch (e) {
-      // 409: adotado ou eutanasiado, não há o que tentar de novo
       const status = (e as { response?: { status?: number } }).response?.status;
       setErro({
         texto: mensagemErro(e, "Não foi possível calcular a chance de adoção."),

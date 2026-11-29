@@ -18,7 +18,6 @@ function dois(n: number) {
   return String(n).padStart(2, "0");
 }
 
-// Meses contados desde o ano 0, para somar e subtrair sem tratar a virada.
 function mesesInteiros(inicio: number, duracao: number): Periodo {
   const ultimo = inicio + duracao - 1;
   const anoFim = Math.floor(ultimo / 12);
@@ -30,7 +29,6 @@ function mesesInteiros(inicio: number, duracao: number): Periodo {
   };
 }
 
-// Período que contém a data, deslocado em tantos períodos.
 export function periodoDe(
   tipo: Exclude<TipoPeriodo, "datas">,
   dataISO = hojeISO(),
@@ -51,7 +49,6 @@ export function rotuloPeriodo(tipo: TipoPeriodo, { inicio, fim }: Periodo) {
   return `${dataBR(inicio)} a ${dataBR(fim)}`;
 }
 
-// Formata sem passar por Date para o fuso horário não alterar o dia.
 export function dataBR(iso: string) {
   return iso.slice(0, 10).split("-").reverse().join("/");
 }

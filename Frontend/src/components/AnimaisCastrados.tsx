@@ -2,8 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../services/api";
 import { AnimalCard, grupoEspecie, rotulo, type Animal } from "./AnimalCard";
 
-// Animais marcados como castrados no cadastro e sem termo de castração: os que
-// têm termo já aparecem na aba Termos.
 export function AnimaisCastrados({
   busca,
   especie,

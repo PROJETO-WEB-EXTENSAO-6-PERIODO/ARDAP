@@ -1,14 +1,4 @@
-"""Traduz o cadastro do ARDAP para as features do modelo.
-
-O modelo foi treinado com a base publica do Austin Animal Center (EUA), cujos
-valores estao em ingles ("Dog", "Stray", "Brown Tabby"...). Este modulo
-converte os campos do cadastro do ARDAP para o mesmo vocabulario, seguindo o
-mapeamento documentado em ai-model/README.md.
-
-Valores sem equivalente (ex.: raca "Fila Brasileiro") viram uma categoria
-desconhecida; o OneHotEncoder do modelo usa handle_unknown="ignore", entao
-eles simplesmente nao somam nem subtraem nada.
-"""
+"""Traduz o cadastro do ARDAP para as features do modelo."""
 
 from __future__ import annotations
 
@@ -16,13 +6,10 @@ import unicodedata
 from dataclasses import dataclass
 from datetime import date
 
-# Idade 0 no cadastro significa "menos de 1 ano". Usamos 4 meses, o meio da
-# faixa em que a maioria dos filhotes chega ao abrigo.
 DIAS_FILHOTE = 120
 
 ESPECIES = {"cao": "Dog", "gato": "Cat"}
 
-# Raca do formulario do ARDAP -> raca principal na base de Austin.
 RACAS_CAO = {
     "akita": "Akita",
     "basset hound": "Basset Hound",
@@ -62,11 +49,9 @@ RACAS_GATO = {
     "azul russo": "Russian Blue",
     "maine coon": "Maine Coon",
     "siames": "Siamese",
-    # em Austin, gato sem raca definida e registrado como "Domestic Shorthair"
     "srd": "Domestic Shorthair",
 }
 
-# Cor (em portugues) -> cor base na base de Austin, na ordem em que aparecem.
 CORES = {
     "preto": "Black", "preta": "Black",
     "branco": "White", "branca": "White",
@@ -86,7 +71,6 @@ CORES = {
 TABBY = {"Brown", "Gray", "Orange", "Blue", "Silver", "Cream", "Black"}
 BRINDLE = {"Brown", "Black", "Yellow"}
 
-# Situacao do animal no registro SUPATAS -> condicao de entrada em Austin.
 CONDICOES = {"acidentado": "Injured", "doente": "Sick"}
 
 
@@ -121,7 +105,6 @@ def raca(valor: str | None, especie_ardap: str) -> tuple[str, int]:
         return RACAS_GATO.get(chave, "Desconhecida"), 0
     if grupo == "cao":
         if chave in ("", "srd", "outra"):
-            # cao sem raca definida: sem raca de referencia, marcado como misto
             return "Desconhecida", 1
         return RACAS_CAO.get(chave, "Desconhecida"), 0
     return "Desconhecida", 0
@@ -190,7 +173,7 @@ class EntradaAnimal:
 
 
 def features(entrada: EntradaAnimal) -> dict:
-    """Linha de features no formato do treino (ai-model/scripts/treinar.py)."""
+    """Linha de features no formato do treino."""
     dias = idade_dias(entrada.idade_anos)
     raca_principal, misto = raca(entrada.raca, entrada.especie)
     return {

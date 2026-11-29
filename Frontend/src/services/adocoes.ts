@@ -76,7 +76,6 @@ export function emojiDoAnimal(animal: AnimalAdotado | null) {
   return "🐾";
 }
 
-// Formata sem passar por Date para o fuso horário não alterar o dia.
 export function formatarData(iso: string | null) {
   return iso ? iso.slice(0, 10).split("-").reverse().join("/") : null;
 }

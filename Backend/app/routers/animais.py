@@ -1,4 +1,4 @@
-"""Cadastro e listagem de animais (RF03 + RF10 parcial).
+"""Cadastro e listagem de animais.
 
 POST cria apenas o cadastro do animal. Registros de entrada via SUPATAS
 devem ser feitos pelo endpoint dedicado /supatas.
@@ -101,7 +101,6 @@ def create_animal(
         db.add(animal)
         db.commit()
     except Exception:
-        # sem registro no banco, o arquivo ficaria orfao
         armazenamento.apagar_foto(foto_path)
         raise
     db.refresh(animal)
@@ -123,7 +122,6 @@ def list_animais(
     if disponiveis:
         stmt = stmt.where(~animal_eutanasiado())
     if nao_adotados:
-        # exceto_adocao: ao editar um termo, o animal dele continua na busca
         stmt = stmt.where(~animal_adotado(exceto_adocao))
     if castrados_sem_termo:
         stmt = stmt.where(Animal.castrado, ~animal_com_termo_castracao())
@@ -169,7 +167,6 @@ def get_foto(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Foto não encontrada.",
         )
-    # revalida sempre: a foto pode ser trocada na edicao
     return Response(
         foto,
         media_type=armazenamento.tipo_da_chave(animal.foto_path),
@@ -206,7 +203,6 @@ def update_animal(
         if foto_nova:
             armazenamento.apagar_foto(foto_nova)
         raise
-    # so apaga a antiga depois que a troca esta garantida no banco
     if foto_nova and foto_antiga:
         armazenamento.apagar_foto(foto_antiga)
     db.refresh(animal)
@@ -227,6 +223,5 @@ def delete_animal(
         )
     foto_path = animal.foto_path
     excluir_animal(db, animal)
-    # so apaga a foto depois que a exclusao esta garantida no banco
     if foto_path:
         armazenamento.apagar_foto(foto_path)

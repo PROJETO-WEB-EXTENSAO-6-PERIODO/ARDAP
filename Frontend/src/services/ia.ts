@@ -130,13 +130,11 @@ export function decimal(valor: number, casas = 2) {
   });
 }
 
-// Impacto em pontos percentuais, com sinal.
 export function impacto(valor: number) {
   const pp = Math.round(valor * 100);
   return `${pp > 0 ? "+" : ""}${pp} p.p.`;
 }
 
-// Mensagem do backend (validação, 404, 409, 503) ou uma genérica.
 export function mensagemErro(e: unknown, padrao: string) {
   if (isAxiosError(e)) {
     if (!e.response) return "Não foi possível conectar ao servidor.";
@@ -147,7 +145,6 @@ export function mensagemErro(e: unknown, padrao: string) {
   return padrao;
 }
 
-// O resumo do modelo não muda enquanto a API está no ar: busca uma vez.
 let resumo: Promise<ResumoModelo> | null = null;
 export function carregarResumo() {
   resumo ??= api.get<ResumoModelo>("/ia/modelo").then(({ data }) => data);

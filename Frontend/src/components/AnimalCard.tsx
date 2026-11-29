@@ -62,7 +62,6 @@ export function rotulo(valor: string | null) {
   return valor ? (LABELS[valor] ?? valor) : null;
 }
 
-// Espécies fora de cão/gato entram no grupo "Outros".
 export function grupoEspecie(especie: string) {
   return especie === "cao" || especie === "gato" ? especie : "outro";
 }

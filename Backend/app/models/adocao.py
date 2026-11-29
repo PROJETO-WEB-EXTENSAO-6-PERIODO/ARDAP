@@ -19,14 +19,12 @@ class Adocao(Base):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
     animal_id: Mapped[int | None] = mapped_column(nullable=True)
-    # somente leitura: o vinculo e gravado por animal_id
     animal: Mapped[Animal | None] = relationship(
         primaryjoin=lambda: foreign(Adocao.animal_id) == Animal.id,
         viewonly=True,
         lazy="joined",
     )
     funcionario_id: Mapped[int | None] = mapped_column(nullable=True)
-    # somente leitura: a autoria e gravada por funcionario_id
     funcionario: Mapped[User | None] = relationship(
         primaryjoin=lambda: foreign(Adocao.funcionario_id) == User.id,
         viewonly=True,
