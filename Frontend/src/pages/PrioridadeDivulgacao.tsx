@@ -4,6 +4,7 @@ import { grupoEspecie, rotulo } from "../components/AnimalCard";
 import { BarraPontuacao } from "../components/CartaoIA";
 import { FotoAnimal } from "../components/FotoAnimal";
 import { Header } from "../components/Header";
+import { Selecao } from "../components/Selecao";
 import { api } from "../services/api";
 import {
   decimal,
@@ -201,33 +202,32 @@ export function PrioridadeDivulgacao() {
               ))}
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
-              <label className="flex items-center gap-2 text-sm text-gray-600">
-                Faixa
-                <select
-                  value={faixa}
-                  onChange={(e) => setFaixa(e.target.value as "" | Faixa)}
-                  className="rounded-lg border border-gray-200 bg-superficie px-3 py-2 text-sm text-tinta focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
-                >
-                  <option value="">Todas</option>
-                  <option value="baixa">Baixa</option>
-                  <option value="media">Média</option>
-                  <option value="alta">Alta</option>
-                </select>
-              </label>
-              <label className="flex items-center gap-2 text-sm text-gray-600">
-                Ordenar
-                <select
-                  value={ordem}
-                  onChange={(e) => setOrdem(e.target.value as Ordem)}
-                  className="rounded-lg border border-gray-200 bg-superficie px-3 py-2 text-sm text-tinta focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
-                >
-                  {ORDENS.map((o) => (
-                    <option key={o.valor} value={o.valor}>
-                      {o.rotulo}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <label htmlFor="filtro_faixa">Faixa</label>
+                <Selecao
+                  id="filtro_faixa"
+                  compacto
+                  valor={faixa}
+                  onChange={(v) => setFaixa(v as "" | Faixa)}
+                  opcoes={[
+                    { valor: "", rotulo: "Todas" },
+                    { valor: "baixa", rotulo: "Baixa" },
+                    { valor: "media", rotulo: "Média" },
+                    { valor: "alta", rotulo: "Alta" },
+                  ]}
+                />
+              </div>
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <label htmlFor="filtro_ordem">Ordenar</label>
+                <Selecao
+                  id="filtro_ordem"
+                  compacto
+                  className="min-w-[13rem]"
+                  valor={ordem}
+                  onChange={(v) => setOrdem(v as Ordem)}
+                  opcoes={ORDENS.map((o) => ({ valor: o.valor, rotulo: o.rotulo }))}
+                />
+              </div>
             </div>
           </div>
         </section>

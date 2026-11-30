@@ -5,6 +5,7 @@ import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { Header } from "../components/Header";
 import { SeletorAnimal, type AnimalResumo } from "../components/SeletorAnimal";
+import { Selecao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
 
@@ -463,15 +464,17 @@ export function Adocao() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-tinta">Tipo do formulário</label>
-                <div className="relative">
-                  <select value={especieAdocao} onChange={(e) => setEspecieAdocao(e.target.value)} className={`${inputCls} cursor-pointer appearance-none pr-9`}>
-                    <option value="">Selecione...</option>
-                    <option value="canino">Canino</option>
-                    <option value="felino">Felino</option>
-                  </select>
-                  <i className="bi bi-chevron-down pointer-events-none absolute right-3 top-2.5 text-[20px] text-gray-400"></i>
-                </div>
+                <label htmlFor="especie_adocao" className="text-sm font-semibold text-tinta">Tipo do formulário</label>
+                <Selecao
+                  id="especie_adocao"
+                  valor={especieAdocao}
+                  onChange={setEspecieAdocao}
+                  opcoes={[
+                    { valor: "", rotulo: "Selecione..." },
+                    { valor: "canino", rotulo: "Canino" },
+                    { valor: "felino", rotulo: "Felino" },
+                  ]}
+                />
               </div>
             </div>
           </article>
@@ -572,14 +575,16 @@ export function Adocao() {
               )}
 
               <div className="flex flex-col gap-1.5 sm:col-span-1">
-                <label className="text-sm font-semibold text-tinta">Endereço onde ficará o animal</label>
-                <div className="relative">
-                  <select value={enderecoFicara} onChange={(e) => setEnderecoFicara(e.target.value)} className={`${inputCls} cursor-pointer appearance-none pr-9`}>
-                    <option value="mesmo">Mesmo do adotante</option>
-                    <option value="outro">Outro</option>
-                  </select>
-                  <i className="bi bi-chevron-down pointer-events-none absolute right-3 top-2.5 text-[20px] text-gray-400"></i>
-                </div>
+                <label htmlFor="endereco_ficara" className="text-sm font-semibold text-tinta">Endereço onde ficará o animal</label>
+                <Selecao
+                  id="endereco_ficara"
+                  valor={enderecoFicara}
+                  onChange={setEnderecoFicara}
+                  opcoes={[
+                    { valor: "mesmo", rotulo: "Mesmo do adotante" },
+                    { valor: "outro", rotulo: "Outro" },
+                  ]}
+                />
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-1">
