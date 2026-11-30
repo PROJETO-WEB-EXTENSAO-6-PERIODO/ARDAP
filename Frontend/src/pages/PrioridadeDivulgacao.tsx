@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { grupoEspecie, rotulo } from "../components/AnimalCard";
+import { Aviso } from "../components/Avisos";
 import { BarraPontuacao } from "../components/CartaoIA";
 import { FotoAnimal } from "../components/FotoAnimal";
 import { Header } from "../components/Header";
@@ -233,19 +234,13 @@ export function PrioridadeDivulgacao() {
         </section>
 
         {erro && (
-          <div
-            role="alert"
-            className="flex flex-col items-center gap-4 rounded-2xl border border-red-200 bg-red-50 p-10 text-center"
+          <Aviso
+            tipo="erro"
+            titulo="{erro}"
+            acao={{ rotulo: "Tentar novamente", onClick: () => void carregar() }}
           >
-            <p className="text-sm font-bold text-erro">{erro}</p>
-            <button
-              type="button"
-              onClick={() => void carregar()}
-              className="cursor-pointer rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido transition-all active:scale-95"
-            >
-              Tentar novamente
-            </button>
-          </div>
+            Verifique a conexão com o servidor e tente de novo.
+          </Aviso>
         )}
 
         {!itens && !erro && (

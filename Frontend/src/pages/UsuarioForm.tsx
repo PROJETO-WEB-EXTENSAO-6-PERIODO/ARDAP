@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { isAxiosError } from "axios";
 import { useNavigate, useParams } from "react-router-dom";
+import { Aviso, ErroCampo, emailValido } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
 import { Header } from "../components/Header";
 import { useAuth } from "../context/AuthContext";
@@ -23,6 +24,7 @@ export function UsuarioForm() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [tentou, setTentou] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -53,11 +55,34 @@ export function UsuarioForm() {
 
   const proprioUsuario = editando && carregado && emailOriginal === user?.email;
 
+  const exigeSenha = !editando || password !== "";
+  const erros = {
+    nome: !firstName.trim() ? "Informe o primeiro nome" : "",
+    sobrenome: !lastName.trim() ? "Informe o sobrenome" : "",
+    email: !email.trim() ? "Informe o e-mail" : !emailValido(email) ? "Informe um e-mail válido" : "",
+    senha: !exigeSenha
+      ? ""
+      : !password
+        ? "Informe a senha"
+        : password.length < 6
+          ? "A senha deve ter pelo menos 6 caracteres"
+          : "",
+    confirmacao: !exigeSenha
+      ? ""
+      : !confirmPassword
+        ? "Repita a senha"
+        : confirmPassword !== password
+          ? "As senhas não coincidem"
+          : "",
+  };
+  const mostrar = (campo: keyof typeof erros) => (tentou ? erros[campo] : "");
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    if (password !== confirmPassword) {
-      setError("As senhas não coincidem.");
+    setTentou(true);
+    if (Object.values(erros).some(Boolean)) {
+      setError("Confira os campos destacados.");
       return;
     }
     setLoading(true);
@@ -94,8 +119,10 @@ export function UsuarioForm() {
     }
   }
 
-  const inputClass =
-    "flex w-full items-center gap-2 rounded-lg border border-gray-200 bg-[#F8FAFC] px-3 py-2.5 text-sm text-gray-700 outline-none transition-colors focus-within:border-tinta focus-within:bg-superficie";
+  const inputBase =
+    "flex w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-sm text-gray-700 outline-none transition-colors focus-within:border-tinta focus-within:bg-superficie";
+  const inputClass = (erro: string) =>
+    `${inputBase} ${erro ? "border-red-400 bg-red-50" : "border-gray-200 bg-[#F8FAFC]"}`;
 
   return (
     <div className="min-h-screen bg-[#F3F4F8] flex flex-col">
@@ -148,9 +175,14 @@ export function UsuarioForm() {
             </div>
             
             {error && (
-              <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-erro">
+              <Aviso
+                tipo="erro"
+                titulo={carregado ? "Não foi possível salvar" : null}
+                onFechar={carregado ? () => setError("") : undefined}
+                className="mt-4"
+              >
                 {error}
-              </p>
+              </Aviso>
             )}
 
             {!carregado && !error && (
@@ -160,7 +192,7 @@ export function UsuarioForm() {
             )}
 
             {carregado && (
-            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+            <form noValidate onSubmit={handleSubmit} className="mt-6 space-y-5">
               <fieldset>
                 <legend className="mb-2 text-sm font-semibold">
                   Nome <span className="text-erro">*</span>
@@ -170,16 +202,16 @@ export function UsuarioForm() {
                     <span className="mb-1 block text-xs font-medium text-gray-600">
                       Primeiro nome
                     </span>
-                    <span className={inputClass}>
+                    <span className={inputClass(mostrar("nome"))}>
                       <i className="bi bi-person"></i>
                       <input
-                        required
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
                         placeholder="Ex: Mariana"
                         className="w-full bg-transparent outline-none placeholder:text-gray-400"
                       />
                     </span>
+                    {mostrar("nome") && <ErroCampo>{mostrar("nome")}</ErroCampo>}
                   </label>
                   <label className="block">
                     <span className="mb-1 block text-xs font-medium text-gray-600">
@@ -188,16 +220,16 @@ export function UsuarioForm() {
                         Sobrenome legal
                       </span>
                     </span>
-                    <span className={inputClass}>
+                    <span className={inputClass(mostrar("sobrenome"))}>
                       <i className="bi bi-person"></i>
                       <input
-                        required
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
                         placeholder="Ex: Costa"
                         className="w-full bg-transparent outline-none placeholder:text-gray-400"
                       />
                     </span>
+                    {mostrar("sobrenome") && <ErroCampo>{mostrar("sobrenome")}</ErroCampo>}
                   </label>
                 </div>
               </fieldset>
@@ -207,17 +239,17 @@ export function UsuarioForm() {
                   E-mail Institucional{" "}
                   <span className="text-erro">*</span>
                 </span>
-                <span className={inputClass}>
+                <span className={inputClass(mostrar("email"))}>
                   <i className="bi bi-envelope"></i>
                   <input
                     type="email"
-                    required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nome@ardap.org"
                     className="w-full bg-transparent outline-none placeholder:text-gray-400"
                   />
                 </span>
+                {mostrar("email") && <ErroCampo>{mostrar("email")}</ErroCampo>}
                 <span className="mt-1 block text-xs text-gray-500">
                   Utilizado para login, alertas de plantão e auditoria interna.
                 </span>
@@ -233,12 +265,10 @@ export function UsuarioForm() {
                       <span className="text-erro">*</span>
                     )}
                   </span>
-                  <span className={inputClass}>
+                  <span className={inputClass(mostrar("senha"))}>
                     <i className="bi bi-lock"></i>
                     <input
                       type={showPassword ? "text" : "password"}
-                      required={!editando || password !== ""}
-                      minLength={6}
                       maxLength={72}
                       autoComplete="new-password"
                       value={password}
@@ -263,18 +293,17 @@ export function UsuarioForm() {
                       ></i>
                     </button>
                   </span>
+                  {mostrar("senha") && <ErroCampo>{mostrar("senha")}</ErroCampo>}
                 </label>
                 <label className="block">
                   <span className="mb-1 block text-sm font-semibold">
                     Confirmar Senha{" "}
                     {!editando && <span className="text-erro">*</span>}
                   </span>
-                  <span className={inputClass}>
+                  <span className={inputClass(mostrar("confirmacao"))}>
                     <i className="bi bi-shield-lock"></i>
                     <input
                       type={showConfirm ? "text" : "password"}
-                      required={!editando || password !== ""}
-                      minLength={6}
                       maxLength={72}
                       autoComplete="new-password"
                       value={confirmPassword}
@@ -297,6 +326,7 @@ export function UsuarioForm() {
                       ></i>
                     </button>
                   </span>
+                  {mostrar("confirmacao") && <ErroCampo>{mostrar("confirmacao")}</ErroCampo>}
                 </label>
               </div>
 

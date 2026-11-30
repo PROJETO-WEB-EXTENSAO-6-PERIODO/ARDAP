@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { isAxiosError } from "axios";
 import { Link } from "react-router-dom";
+import { Aviso, ErroCampo } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
@@ -212,7 +213,7 @@ export function Eutanasia() {
       setFormError(
         typeof detalhe === "string"
           ? detalhe
-          : "Não foi possível salvar. Confira os dados e tente de novo.",
+          : "Confira os dados e tente de novo.",
       );
     } finally {
       setSaving(false);
@@ -253,26 +254,18 @@ export function Eutanasia() {
         </section>
 
         {success && (
-          <div className="flex items-center justify-between rounded-xl border border-green-300 bg-green-100 p-4 text-green-800 shadow-sm">
-            <div className="flex items-center gap-2.5">
-              <i className="bi bi-check-circle text-[22px]"></i>
-              <span className="text-sm font-medium">
-                Termo de eutanásia registrado com sucesso! Os dados foram salvos no sistema.
-              </span>
-            </div>
-            <button type="button" onClick={() => setSuccess(false)} className="p-1 hover:text-green-900" aria-label="Fechar aviso">
-              <i className="bi bi-x text-[18px]"></i>
-            </button>
-          </div>
+          <Aviso tipo="sucesso" titulo="Termo de eutanásia registrado com sucesso!" onFechar={() => setSuccess(false)}>
+            Os dados foram salvos no sistema.
+          </Aviso>
         )}
 
         {formError && (
-          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
+          <Aviso tipo="erro" titulo="Não foi possível salvar" onFechar={() => setFormError("")}>
             {formError}
-          </div>
+          </Aviso>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
           <SeletorAnimal animal={animal} onChange={vincularAnimal} />
 
           {/* Seção 1 – Dados do Animal */}
@@ -369,7 +362,7 @@ export function Eutanasia() {
                   className={inputCls}
                 />
                 {triedSubmit && !nomeResponsavel.trim() && (
-                  <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>
+                  <ErroCampo />
                 )}
               </div>
 
@@ -484,7 +477,7 @@ export function Eutanasia() {
             <div className="flex flex-col gap-1.5">
               <Toggle checked={declaracaoAceite} onChange={setDeclaracaoAceite} label="Aceito o termo de consentimento para eutanásia" />
               {triedSubmit && !declaracaoAceite && (
-                <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>
+                <ErroCampo />
               )}
             </div>
 

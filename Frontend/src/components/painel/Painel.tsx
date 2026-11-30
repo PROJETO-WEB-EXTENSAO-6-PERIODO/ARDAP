@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../../services/api";
+import { Aviso } from "../Avisos";
 import { Cartao, type Tabela } from "./Cartao";
 import {
   ESPECIES,
@@ -246,19 +247,8 @@ export function Painel() {
 
 function ErroPainel({ mensagem, onTentar }: { mensagem: string; onTentar: () => void }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 px-5 py-4" role="alert">
-      <span className="flex items-center gap-2 text-sm font-medium text-[#b42318]">
-        <i className="bi bi-exclamation-triangle"></i>
-        {mensagem}
-      </span>
-      <button
-        type="button"
-        onClick={onTentar}
-        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-solido px-3 py-2 text-xs font-semibold text-sobre-solido"
-      >
-        <i className="bi bi-arrow-clockwise"></i>
-        Tentar novamente
-      </button>
-    </div>
+    <Aviso tipo="erro" titulo="Não foi possível carregar o painel" acao={{ rotulo: "Tentar novamente", onClick: onTentar }}>
+      {mensagem}
+    </Aviso>
   );
 }

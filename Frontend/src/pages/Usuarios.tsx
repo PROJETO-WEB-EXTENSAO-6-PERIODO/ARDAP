@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Autoria, type Autor } from "../components/Autoria";
+import { Aviso } from "../components/Avisos";
 import { AvisoSucesso } from "../components/AvisoSucesso";
 import { Header } from "../components/Header";
 import { useAuth } from "../context/AuthContext";
@@ -121,21 +122,13 @@ export function Usuarios() {
         </section>
 
         {erro && (
-          <div
-            role="alert"
-            className="flex flex-col items-center gap-4 rounded-2xl border border-red-200 bg-red-50 p-10 text-center"
+          <Aviso
+            tipo="erro"
+            titulo="Não foi possível carregar os usuários."
+            acao={{ rotulo: "Tentar novamente", onClick: () => void carregar() }}
           >
-            <p className="text-sm font-bold text-erro">
-              Não foi possível carregar os usuários.
-            </p>
-            <button
-              type="button"
-              onClick={() => void carregar()}
-              className="cursor-pointer rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido"
-            >
-              Tentar novamente
-            </button>
-          </div>
+            Verifique a conexão com o servidor e tente de novo.
+          </Aviso>
         )}
 
         {!usuarios && !erro && (

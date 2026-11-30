@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { Aviso } from "../components/Avisos";
 import { BarraPontuacao } from "../components/CartaoIA";
 import { Header } from "../components/Header";
 import { Selecao } from "../components/Selecao";
@@ -206,11 +207,7 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
       </div>
 
       {erros.length > 0 && (
-        <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
-          <ul className="list-inside list-disc">
-            {erros.map((e) => <li key={e}>{e}</li>)}
-          </ul>
-        </div>
+        <Aviso tipo="erro" titulo="Faltam informações para calcular" itens={erros} />
       )}
 
       <button type="submit" disabled={enviando}
@@ -296,9 +293,7 @@ export function SobreModelo() {
         </section>
 
         {erro && (
-          <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
-            {erro}
-          </div>
+          <Aviso tipo="erro" titulo={null}>{erro}</Aviso>
         )}
 
         <Secao icone="bi-database" titulo="Quais dados a IA usa">

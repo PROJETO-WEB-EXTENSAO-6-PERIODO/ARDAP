@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { isAxiosError } from "axios";
 import { Link } from "react-router-dom";
+import { Aviso, emailValido, ErroCampo } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
@@ -187,6 +188,10 @@ export function Cirurgia() {
       setFormError("Informe o nome do proprietário/responsável.");
       return;
     }
+    if (email.trim() && !emailValido(email)) {
+      setFormError("Informe um e-mail válido ou deixe o campo em branco.");
+      return;
+    }
     if (!aceite) {
       setFormError("É necessário aceitar o termo de consentimento.");
       return;
@@ -228,7 +233,7 @@ export function Cirurgia() {
       setFormError(
         typeof detalhe === "string"
           ? detalhe
-          : "Não foi possível salvar. Confira os dados e tente de novo.",
+          : "Confira os dados e tente de novo.",
       );
     } finally {
       setSaving(false);
@@ -269,26 +274,18 @@ export function Cirurgia() {
         </section>
 
         {success && (
-          <div className="flex items-center justify-between rounded-xl border border-green-300 bg-green-100 p-4 text-green-800 shadow-sm">
-            <div className="flex items-center gap-2.5">
-              <i className="bi bi-check-circle text-[22px]"></i>
-              <span className="text-sm font-medium">
-                Termo de cirurgia registrado com sucesso! Os dados foram salvos no sistema.
-              </span>
-            </div>
-            <button type="button" onClick={() => setSuccess(false)} className="p-1 hover:text-green-900" aria-label="Fechar aviso">
-              <i className="bi bi-x text-[18px]"></i>
-            </button>
-          </div>
+          <Aviso tipo="sucesso" titulo="Termo de cirurgia registrado com sucesso!" onFechar={() => setSuccess(false)}>
+            Os dados foram salvos no sistema.
+          </Aviso>
         )}
 
         {formError && (
-          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
+          <Aviso tipo="erro" titulo="Não foi possível salvar" onFechar={() => setFormError("")}>
             {formError}
-          </div>
+          </Aviso>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
           <SeletorAnimal animal={animal} onChange={vincularAnimal} />
 
           {/* Seção 1 – Dados do Proprietário/Responsável */}
@@ -322,7 +319,7 @@ export function Cirurgia() {
                   className={inputCls}
                 />
                 {triedSubmit && !proprietario.trim() && (
-                  <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>
+                  <ErroCampo />
                 )}
               </div>
 
@@ -395,8 +392,9 @@ export function Cirurgia() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className={inputCls}
+                  className={triedSubmit && email.trim() && !emailValido(email) ? "w-full rounded-lg border border-red-400 bg-red-50 px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200" : inputCls}
                 />
+                {triedSubmit && email.trim() && !emailValido(email) && <ErroCampo>Informe um e-mail válido</ErroCampo>}
               </div>
             </div>
           </article>
@@ -500,7 +498,7 @@ export function Cirurgia() {
                   className={inputCls}
                 />
                 {triedSubmit && !procedimento.trim() && (
-                  <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>
+                  <ErroCampo />
                 )}
               </div>
             </div>
@@ -551,7 +549,7 @@ export function Cirurgia() {
             <div className="flex flex-col gap-1.5">
               <Toggle checked={aceite} onChange={setAceite} label="Aceito o termo de consentimento" />
               {triedSubmit && !aceite && (
-                <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>
+                <ErroCampo />
               )}
             </div>
 

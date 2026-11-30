@@ -2,6 +2,7 @@ import { useState } from "react";
 import { isAxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { Aviso, ErroCampo, emailValido } from "../components/Avisos";
 
 export function Login() {
   const { login, sessaoExpirada } = useAuth();
@@ -11,10 +12,15 @@ export function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [tentou, setTentou] = useState(false);
+  const erroEmail = !email.trim() ? "Informe o e-mail" : !emailValido(email) ? "Informe um e-mail válido" : "";
+  const erroSenha = !password ? "Informe a senha" : "";
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    setTentou(true);
+    if (erroEmail || erroSenha) return;
     setLoading(true);
     try {
       await login(email.trim(), password);
@@ -56,6 +62,7 @@ export function Login() {
         </p>
 
         <form
+          noValidate
           onSubmit={handleSubmit}
           className="mt-6 w-full max-w-md rounded-xl border-t-4 border-[#FFD900] bg-superficie p-8 shadow"
         >
@@ -65,35 +72,39 @@ export function Login() {
           </p>
 
           {sessaoExpirada && !error && (
-            <p
-              role="status"
-              className="mt-4 rounded-lg bg-[#FFF9DB] px-3 py-2 text-sm font-medium text-ouro"
-            >
-              Sua sessão expirou. Entre novamente.
-            </p>
+            <Aviso tipo="atencao" titulo="Sua sessão expirou" className="mt-4">
+              Entre novamente para continuar.
+            </Aviso>
           )}
 
           {error && (
-            <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-erro">
+            <Aviso tipo="erro" titulo="Não foi possível entrar" onFechar={() => setError("")} className="mt-4">
               {error}
-            </p>
+            </Aviso>
           )}
 
           <label className="mt-5 block text-sm font-semibold" htmlFor="email">
             E-mail
           </label>
-          <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 text-gray-500 focus-within:border-tinta">
+          <div
+            className={`mt-1 flex items-center gap-2 rounded-lg border px-3 text-gray-500 focus-within:border-tinta ${
+              tentou && erroEmail ? "border-red-400 bg-red-50" : ""
+            }`}
+          >
             <i className="bi bi-envelope"></i>
             <input
               id="email"
               type="email"
-              required
+              autoComplete="email"
+              aria-invalid={tentou && !!erroEmail}
+              aria-describedby={tentou && erroEmail ? "erro_email" : undefined}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="seu@email.com"
               className="w-full py-2 text-tinta outline-none placeholder:text-gray-400"
             />
           </div>
+          {tentou && erroEmail && <ErroCampo id="erro_email">{erroEmail}</ErroCampo>}
 
           <label
             className="mt-4 block text-sm font-semibold"
@@ -101,12 +112,18 @@ export function Login() {
           >
             Senha de acesso
           </label>
-          <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 text-gray-500 focus-within:border-tinta">
+          <div
+            className={`mt-1 flex items-center gap-2 rounded-lg border px-3 text-gray-500 focus-within:border-tinta ${
+              tentou && erroSenha ? "border-red-400 bg-red-50" : ""
+            }`}
+          >
             <i className="bi bi-key"></i>
             <input
               id="password"
               type={showPassword ? "text" : "password"}
-              required
+              autoComplete="current-password"
+              aria-invalid={tentou && !!erroSenha}
+              aria-describedby={tentou && erroSenha ? "erro_senha" : undefined}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••"
@@ -123,6 +140,7 @@ export function Login() {
               ></i>
             </button>
           </div>
+          {tentou && erroSenha && <ErroCampo id="erro_senha">{erroSenha}</ErroCampo>}
 
           <button
             type="submit"

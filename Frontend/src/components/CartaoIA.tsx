@@ -12,6 +12,7 @@ import {
   type PrevisaoAnimal,
   type ResumoModelo,
 } from "../services/ia";
+import { Aviso } from "./Avisos";
 
 export function BarraPontuacao({
   valor,
@@ -105,25 +106,13 @@ export function CartaoIA({ animalId }: { animalId: number }) {
       )}
 
       {erro && (
-        <div
-          role={erro.tentar ? "alert" : "status"}
-          className={`flex flex-col gap-3 rounded-xl p-4 text-sm sm:flex-row sm:items-center sm:justify-between ${
-            erro.tentar
-              ? "border border-red-200 bg-red-50 font-medium text-erro"
-              : "bg-gray-50 text-gray-600"
-          }`}
+        <Aviso
+          tipo={erro.tentar ? "erro" : "info"}
+          titulo={null}
+          acao={erro.tentar ? { rotulo: "Tentar novamente", onClick: () => void carregar() } : undefined}
         >
-          <span>{erro.texto}</span>
-          {erro.tentar && (
-            <button
-              type="button"
-              onClick={() => void carregar()}
-              className="cursor-pointer self-start rounded-lg bg-solido px-4 py-2 text-xs font-semibold text-sobre-solido active:scale-95"
-            >
-              Tentar novamente
-            </button>
-          )}
-        </div>
+          {erro.texto}
+        </Aviso>
       )}
 
       {previsao && faixa && (

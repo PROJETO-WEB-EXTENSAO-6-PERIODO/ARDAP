@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ErroCampo } from "./Avisos";
 import { FotoAnimal } from "./FotoAnimal";
 import { QuadroAssinatura } from "./QuadroAssinatura";
 import {
@@ -158,7 +159,7 @@ export function CampoAssinatura({
       </div>
 
       {aviso && <p className="text-xs text-gray-600">{aviso}</p>}
-      {invalido && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
+      {invalido && <ErroCampo />}
     </div>
   );
 }
