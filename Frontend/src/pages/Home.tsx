@@ -1,5 +1,5 @@
 import { Header } from "../components/Header";
-import { PainelRelatorios } from "../components/PainelRelatorios";
+import { Painel } from "../components/painel/Painel";
 import { useAuth } from "../context/AuthContext";
 
 export function Home() {
@@ -25,7 +25,7 @@ export function Home() {
           </h1>
         </section>
 
-        <PainelRelatorios />
+        <Painel />
       </main>
     </div>
   );
