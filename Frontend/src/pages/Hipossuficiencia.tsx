@@ -5,6 +5,7 @@ import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { Header } from "../components/Header";
+import { Selecao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { ARQUIVO_MAX_BYTES, lerBase64 } from "../services/arquivos";
 import { hojeISO } from "../services/datas";
@@ -62,6 +63,7 @@ const TIPOS_DOC = [
   { value: "rne", label: "RNE" },
   { value: "outro", label: "Outro" },
 ];
+const OPCOES_DOC = TIPOS_DOC.map((t) => ({ valor: t.value, rotulo: t.label }));
 
 export function Hipossuficiencia() {
   const [nomeRepresentante, setNomeRepresentante] = useState("");
@@ -302,12 +304,13 @@ export function Hipossuficiencia() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-tinta">Tipo do documento</label>
-                <select value={tipoDocumentoRepresentante} onChange={(e) => setTipoDocumentoRepresentante(e.target.value)} className={inputCls}>
-                  {TIPOS_DOC.map((t) => (
-                    <option key={t.value} value={t.value}>{t.label}</option>
-                  ))}
-                </select>
+                <label htmlFor="tipo_doc_representante" className="text-sm font-semibold text-tinta">Tipo do documento</label>
+                <Selecao
+                  id="tipo_doc_representante"
+                  valor={tipoDocumentoRepresentante}
+                  onChange={setTipoDocumentoRepresentante}
+                  opcoes={OPCOES_DOC}
+                />
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -346,12 +349,13 @@ export function Hipossuficiencia() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-tinta">Tipo do documento</label>
-                <select value={tipoDocumentoImigrante} onChange={(e) => setTipoDocumentoImigrante(e.target.value)} className={inputCls}>
-                  {TIPOS_DOC.map((t) => (
-                    <option key={t.value} value={t.value}>{t.label}</option>
-                  ))}
-                </select>
+                <label htmlFor="tipo_doc_imigrante" className="text-sm font-semibold text-tinta">Tipo do documento</label>
+                <Selecao
+                  id="tipo_doc_imigrante"
+                  valor={tipoDocumentoImigrante}
+                  onChange={setTipoDocumentoImigrante}
+                  opcoes={OPCOES_DOC}
+                />
               </div>
 
               <div className="flex flex-col gap-1.5">

@@ -191,7 +191,9 @@ export function SeletorAnimal({
             aria-expanded={aberto}
             aria-labelledby={`${idBase}-rotulo ${idBase}-valor`}
             onClick={() => (aberto ? setAberto(false) : abrir())}
-            className="flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg border border-gray-200 bg-superficie px-3 text-left text-sm focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
+            className={`flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg border bg-superficie px-3 text-left text-sm transition-colors hover:border-gray-300 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] ${
+              aberto ? "border-tinta ring-2 ring-[#FFD900]" : "border-gray-200"
+            }`}
           >
             {animal && <Miniatura animal={animal} />}
             <span
@@ -204,14 +206,14 @@ export function SeletorAnimal({
             </span>
             <i
               aria-hidden="true"
-              className={`bi bi-chevron-down text-gray-400 transition-transform ${
-                aberto ? "rotate-180" : ""
+              className={`bi bi-chevron-down text-gray-400 transition-transform duration-200 ${
+                aberto ? "rotate-180 text-tinta" : ""
               }`}
             ></i>
           </button>
 
           {aberto && (
-            <div className="absolute left-0 top-full z-20 mt-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-superficie shadow-lg">
+            <div className="absolute left-0 top-full z-30 mt-1.5 w-full overflow-hidden rounded-xl border border-gray-200 bg-superficie shadow-xl ring-1 ring-black/5">
               <div className="relative p-2.5">
                 <input
                   autoFocus
@@ -231,7 +233,7 @@ export function SeletorAnimal({
                   }}
                   onKeyDown={aoTeclar}
                   placeholder="Buscar pelo nome..."
-                  className="w-full rounded-md border border-gray-200 py-2 pl-3 pr-9 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none"
+                  className="w-full rounded-lg border border-gray-200 bg-superficie py-2 pl-3 pr-9 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
                 />
                 <i
                   aria-hidden="true"
@@ -266,7 +268,7 @@ export function SeletorAnimal({
                 id={`${idBase}-lista`}
                 role="listbox"
                 aria-label="Animais cadastrados"
-                className="max-h-64 overflow-y-auto"
+                className="max-h-64 overflow-y-auto px-1.5 pb-1.5"
               >
                 {visiveis.map((a, indice) => (
                   <li
@@ -277,8 +279,12 @@ export function SeletorAnimal({
                     onMouseDown={(e) => e.preventDefault()}
                     onMouseEnter={() => setAtivo(indice)}
                     onClick={() => escolher(a)}
-                    className={`flex cursor-pointer items-center gap-2.5 px-3 py-1.5 text-sm text-tinta ${
-                      indice === ativo ? "bg-gray-100" : ""
+                    className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm text-tinta transition-colors ${
+                      a.id === animal?.id
+                        ? "bg-[#FFD900]/20 font-semibold"
+                        : indice === ativo
+                          ? "bg-gray-100"
+                          : ""
                     }`}
                   >
                     <Miniatura animal={a} />

@@ -6,6 +6,7 @@ import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { Header } from "../components/Header";
 import { SeletorAnimal, rotuloEspecie, type AnimalResumo, type AnimalVinculado } from "../components/SeletorAnimal";
+import { Selecao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
 
@@ -473,16 +474,17 @@ export function Cirurgia() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-tinta">Sexo</label>
-                <select
-                  value={sexo}
-                  onChange={(e) => setSexo(e.target.value)}
-                  className={inputCls}
-                >
-                  <option value="">Selecione...</option>
-                  <option value="macho">Macho</option>
-                  <option value="femea">Fêmea</option>
-                </select>
+                <label htmlFor="sexo_animal" className="text-sm font-semibold text-tinta">Sexo</label>
+                <Selecao
+                  id="sexo_animal"
+                  valor={sexo}
+                  onChange={setSexo}
+                  opcoes={[
+                    { valor: "", rotulo: "Selecione..." },
+                    { valor: "macho", rotulo: "Macho" },
+                    { valor: "femea", rotulo: "Fêmea" },
+                  ]}
+                />
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">

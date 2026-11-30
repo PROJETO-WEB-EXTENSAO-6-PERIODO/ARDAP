@@ -5,6 +5,7 @@ import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { FotoAnimal } from "../components/FotoAnimal";
 import { Header } from "../components/Header";
+import { Selecao, type Opcao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { api } from "../services/api";
 import { lerBase64 } from "../services/arquivos";
@@ -132,6 +133,17 @@ export function Animais() {
   const [nome, setNome] = useState("");
   const [especie, setEspecie] = useState("");
   const [raca, setRaca] = useState("");
+  const racasDaEspecie = RACAS[especie] ?? [];
+  const opcoesRaca: Opcao[] = especie
+    ? [
+        { valor: "", rotulo: "Selecione a raça..." },
+        { valor: "SRD", rotulo: "SRD (sem raça definida)" },
+        ...racasDaEspecie.map((r) => ({ valor: r, rotulo: r })),
+        { valor: "Outra", rotulo: "Outra" },
+        // raca antiga, fora da lista: continua como opcao
+        ...(raca && !["SRD", "Outra", ...racasDaEspecie].includes(raca) ? [{ valor: raca, rotulo: raca }] : []),
+      ]
+    : [];
   const [sexo, setSexo] = useState("");
   const [idade, setIdade] = useState("");
   const [porte, setPorte] = useState("");
@@ -421,25 +433,15 @@ export function Animais() {
                   >
                     Espécie <span className="font-bold text-erro">*</span>
                   </label>
-                  <div className="relative">
-                    <select
-                      id="animal_species"
-                      required
-                      value={especie}
-                      onChange={(e) => {
-                        setEspecie(e.target.value);
-                        setRaca("");
-                      }}
-                      className={`${inputCls} cursor-pointer appearance-none pr-9`}
-                    >
-                      {ESPECIES.map((o) => (
-                        <option key={o.value} value={o.value}>
-                          {o.label}
-                        </option>
-                      ))}
-                    </select>
-                    <i className="bi bi-chevron-down pointer-events-none absolute right-3 top-2.5 text-[20px] text-gray-400"></i>
-                  </div>
+                  <Selecao
+                    id="animal_species"
+                    valor={especie}
+                    onChange={(v) => {
+                      setEspecie(v);
+                      setRaca("");
+                    }}
+                    opcoes={ESPECIES.map((o) => ({ valor: o.value, rotulo: o.label }))}
+                  />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
@@ -451,36 +453,14 @@ export function Animais() {
                     </label>
                     <span className="text-xs text-gray-500">(opcional)</span>
                   </div>
-                  <div className="relative">
-                    <select
-                      id="animal_breed"
-                      value={raca}
-                      onChange={(e) => setRaca(e.target.value)}
-                      disabled={!especie}
-                      className={`${inputCls} cursor-pointer appearance-none pr-9 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500`}
-                    >
-                      <option value="">
-                        {especie ? "Selecione a raça..." : "Escolha a espécie primeiro"}
-                      </option>
-                      {especie && (
-                        <>
-                          <option value="SRD">SRD (sem raça definida)</option>
-                          {(RACAS[especie] ?? []).map((r) => (
-                            <option key={r} value={r}>
-                              {r}
-                            </option>
-                          ))}
-                          <option value="Outra">Outra</option>
-                          {/* Raça antiga, fora da lista: mantém como opção. */}
-                          {raca &&
-                            !["SRD", "Outra", ...(RACAS[especie] ?? [])].includes(raca) && (
-                              <option value={raca}>{raca}</option>
-                            )}
-                        </>
-                      )}
-                    </select>
-                    <i className="bi bi-chevron-down pointer-events-none absolute right-3 top-2.5 text-[20px] text-gray-400"></i>
-                  </div>
+                  <Selecao
+                    id="animal_breed"
+                    valor={raca}
+                    onChange={setRaca}
+                    disabled={!especie}
+                    placeholder="Escolha a espécie primeiro"
+                    opcoes={opcoesRaca}
+                  />
                 </div>
               </div>
 
@@ -577,21 +557,12 @@ export function Animais() {
                   >
                     Porte
                   </label>
-                  <div className="relative">
-                    <select
-                      id="size"
-                      value={porte}
-                      onChange={(e) => setPorte(e.target.value)}
-                      className={`${inputCls} cursor-pointer appearance-none pr-8`}
-                    >
-                      {PORTES.map((o) => (
-                        <option key={o.value} value={o.value}>
-                          {o.label}
-                        </option>
-                      ))}
-                    </select>
-                    <i className="bi bi-chevron-down pointer-events-none absolute right-2.5 top-2.5 text-[20px] text-gray-400"></i>
-                  </div>
+                  <Selecao
+                    id="size"
+                    valor={porte}
+                    onChange={setPorte}
+                    opcoes={PORTES.map((o) => ({ valor: o.value, rotulo: o.label }))}
+                  />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label
@@ -746,21 +717,12 @@ export function Animais() {
                   </label>
                   <span className="text-xs text-gray-500">(opcional)</span>
                 </div>
-                <div className="relative">
-                  <select
-                    id="temperament"
-                    value={temperamento}
-                    onChange={(e) => setTemperamento(e.target.value)}
-                    className={`${inputCls} cursor-pointer appearance-none pr-8`}
-                  >
-                    {TEMPERAMENTOS.map((o) => (
-                      <option key={o.value} value={o.value}>
-                        {o.label}
-                      </option>
-                    ))}
-                  </select>
-                  <i className="bi bi-chevron-down pointer-events-none absolute right-2.5 top-2.5 text-[20px] text-gray-400"></i>
-                </div>
+                <Selecao
+                  id="temperament"
+                  valor={temperamento}
+                  onChange={setTemperamento}
+                  opcoes={TEMPERAMENTOS.map((o) => ({ valor: o.value, rotulo: o.label }))}
+                />
               </div>
 
               <div className="flex flex-col gap-1.5">

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { BarraPontuacao } from "../components/CartaoIA";
 import { Header } from "../components/Header";
+import { Selecao } from "../components/Selecao";
 import { api } from "../services/api";
 import {
   carregarResumo,
@@ -125,22 +126,30 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Espécie *
-          <select className={campo} value={form.especie} aria-invalid={erros.length > 0 && !form.especie}
-            onChange={(e) => alterar("especie", e.target.value)}>
-            <option value="">Selecione...</option>
-            <option value="cao">Cão</option>
-            <option value="gato">Gato</option>
-            <option value="outro">Outro</option>
-          </select>
+          <Selecao
+            valor={form.especie}
+            onChange={(v) => alterar("especie", v)}
+            invalido={erros.length > 0 && !form.especie}
+            opcoes={[
+              { valor: "", rotulo: "Selecione..." },
+              { valor: "cao", rotulo: "Cão" },
+              { valor: "gato", rotulo: "Gato" },
+              { valor: "outro", rotulo: "Outro" },
+            ]}
+          />
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Sexo *
-          <select className={campo} value={form.sexo} aria-invalid={erros.length > 0 && !form.sexo}
-            onChange={(e) => alterar("sexo", e.target.value)}>
-            <option value="">Selecione...</option>
-            <option value="macho">Macho</option>
-            <option value="femea">Fêmea</option>
-          </select>
+          <Selecao
+            valor={form.sexo}
+            onChange={(v) => alterar("sexo", v)}
+            invalido={erros.length > 0 && !form.sexo}
+            opcoes={[
+              { valor: "", rotulo: "Selecione..." },
+              { valor: "macho", rotulo: "Macho" },
+              { valor: "femea", rotulo: "Fêmea" },
+            ]}
+          />
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Idade estimada (anos) *
@@ -157,24 +166,32 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Origem *
-          <select className={campo} value={form.origem} aria-invalid={erros.length > 0 && !form.origem}
-            onChange={(e) => alterar("origem", e.target.value)}>
-            <option value="">Selecione...</option>
-            <option value="rua">Resgatado na rua</option>
-            <option value="tutor">Entregue pelo tutor</option>
-            <option value="abandono">Abandonado</option>
-          </select>
+          <Selecao
+            valor={form.origem}
+            onChange={(v) => alterar("origem", v)}
+            invalido={erros.length > 0 && !form.origem}
+            opcoes={[
+              { valor: "", rotulo: "Selecione..." },
+              { valor: "rua", rotulo: "Resgatado na rua" },
+              { valor: "tutor", rotulo: "Entregue pelo tutor" },
+              { valor: "abandono", rotulo: "Abandonado" },
+            ]}
+          />
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Condição de saúde *
-          <select className={campo} value={form.condicao} aria-invalid={erros.length > 0 && !form.condicao}
-            onChange={(e) => alterar("condicao", e.target.value)}>
-            <option value="">Selecione...</option>
-            <option value="saudavel">Saudável</option>
-            <option value="acidentado">Acidentado</option>
-            <option value="doente">Doente</option>
-            <option value="em_tratamento">Em tratamento</option>
-          </select>
+          <Selecao
+            valor={form.condicao}
+            onChange={(v) => alterar("condicao", v)}
+            invalido={erros.length > 0 && !form.condicao}
+            opcoes={[
+              { valor: "", rotulo: "Selecione..." },
+              { valor: "saudavel", rotulo: "Saudável" },
+              { valor: "acidentado", rotulo: "Acidentado" },
+              { valor: "doente", rotulo: "Doente" },
+              { valor: "em_tratamento", rotulo: "Em tratamento" },
+            ]}
+          />
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Raça
