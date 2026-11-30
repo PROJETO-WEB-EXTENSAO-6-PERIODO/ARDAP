@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Anexo } from "../components/AnexosHipossuficiencia";
+import { Aviso, emailValido, ErroCampo } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
@@ -179,6 +180,10 @@ export function Hipossuficiencia() {
       setFormError("Informe o nome do imigrante representado.");
       return;
     }
+    if ([emailRepresentante, emailImigrante].some((e) => e.trim() && !emailValido(e))) {
+      setFormError("Informe um e-mail válido ou deixe o campo em branco.");
+      return;
+    }
     if (!assinatura) {
       setFormError("O representante precisa assinar a declaração.");
       return;
@@ -215,8 +220,8 @@ export function Hipossuficiencia() {
       const detail = err?.response?.data?.detail;
       setFormError(
         detail
-          ? `Não foi possível salvar: ${detail}`
-          : "Não foi possível salvar. Confira os dados e tente de novo."
+          ? detail
+          : "Confira os dados e tente de novo."
       );
     } finally {
       setSaving(false);
@@ -257,26 +262,16 @@ export function Hipossuficiencia() {
         </section>
 
         {success && (
-          <div className="flex items-center justify-between rounded-xl border border-green-300 bg-green-100 p-4 text-green-800 shadow-sm">
-            <div className="flex items-center gap-2.5">
-              <i className="bi bi-check-circle text-[22px]"></i>
-              <span className="text-sm font-medium">
-                Declaração de hipossuficiência registrada com sucesso!
-              </span>
-            </div>
-            <button type="button" onClick={() => setSuccess(false)} className="p-1 hover:text-green-900" aria-label="Fechar aviso">
-              <i className="bi bi-x text-[18px]"></i>
-            </button>
-          </div>
+          <Aviso tipo="sucesso" titulo="Declaração de hipossuficiência registrada com sucesso!" onFechar={() => setSuccess(false)} />
         )}
 
         {formError && (
-          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
+          <Aviso tipo="erro" titulo="Não foi possível salvar" onFechar={() => setFormError("")}>
             {formError}
-          </div>
+          </Aviso>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
           {/* Seção 1 - Representante legal */}
           <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
             <div className="flex items-start justify-between">
@@ -300,7 +295,7 @@ export function Hipossuficiencia() {
                   Nome do representante <span className="font-bold text-erro">*</span>
                 </label>
                 <input type="text" value={nomeRepresentante} onChange={(e) => setNomeRepresentante(e.target.value)} placeholder="Nome completo" className={inputCls} />
-                {triedSubmit && !nomeRepresentante.trim() && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
+                {triedSubmit && !nomeRepresentante.trim() && <ErroCampo />}
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -320,7 +315,8 @@ export function Hipossuficiencia() {
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label className="text-sm font-semibold text-tinta">E-mail</label>
-                <input type="email" value={emailRepresentante} onChange={(e) => setEmailRepresentante(e.target.value)} className={inputCls} />
+                <input type="email" value={emailRepresentante} onChange={(e) => setEmailRepresentante(e.target.value)} className={triedSubmit && emailRepresentante.trim() && !emailValido(emailRepresentante) ? "w-full rounded-lg border border-red-400 bg-red-50 px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200" : inputCls} />
+                {triedSubmit && emailRepresentante.trim() && !emailValido(emailRepresentante) && <ErroCampo>Informe um e-mail válido</ErroCampo>}
               </div>
             </div>
           </article>
@@ -345,7 +341,7 @@ export function Hipossuficiencia() {
                   Nome do imigrante <span className="font-bold text-erro">*</span>
                 </label>
                 <input type="text" value={nomeImigrante} onChange={(e) => setNomeImigrante(e.target.value)} placeholder="Nome completo" className={inputCls} />
-                {triedSubmit && !nomeImigrante.trim() && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
+                {triedSubmit && !nomeImigrante.trim() && <ErroCampo />}
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -365,7 +361,8 @@ export function Hipossuficiencia() {
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label className="text-sm font-semibold text-tinta">E-mail</label>
-                <input type="email" value={emailImigrante} onChange={(e) => setEmailImigrante(e.target.value)} className={inputCls} />
+                <input type="email" value={emailImigrante} onChange={(e) => setEmailImigrante(e.target.value)} className={triedSubmit && emailImigrante.trim() && !emailValido(emailImigrante) ? "w-full rounded-lg border border-red-400 bg-red-50 px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200" : inputCls} />
+                {triedSubmit && emailImigrante.trim() && !emailValido(emailImigrante) && <ErroCampo>Informe um e-mail válido</ErroCampo>}
               </div>
             </div>
           </article>
@@ -448,6 +445,7 @@ export function Hipossuficiencia() {
                   onChange={setAssinatura}
                   urlSalva={urlAssinatura}
                   obrigatorio
+                  invalido={triedSubmit && !assinatura}
                 />
               </div>
 
@@ -465,11 +463,7 @@ export function Hipossuficiencia() {
                   onChange={(e) => escolherAnexos(Array.from(e.target.files ?? []))}
                   className="w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-transparent file:mr-3 file:rounded-md file:border-0 file:bg-solido file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-sobre-solido hover:file:bg-solido-2 disabled:opacity-60"
                 />
-                {anexoErro && (
-                  <p role="alert" className="text-xs font-medium text-erro">
-                    {anexoErro}
-                  </p>
-                )}
+                {anexoErro && <ErroCampo>{anexoErro}</ErroCampo>}
                 {totalAnexos > 0 && (
                   <ul className="mt-1 flex flex-col gap-1.5 text-sm text-tinta">
                     {anexosSalvos.map((a) => (

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../services/api";
 import { AnimalCard, grupoEspecie, rotulo, type Animal } from "./AnimalCard";
+import { Aviso } from "./Avisos";
 
 export function AnimaisCastrados({
   busca,
@@ -32,21 +33,13 @@ export function AnimaisCastrados({
 
   if (erro) {
     return (
-      <div
-        role="alert"
-        className="flex flex-col items-center gap-4 rounded-2xl border border-red-200 bg-red-50 p-10 text-center"
-      >
-        <p className="text-sm font-bold text-erro">
-          Não foi possível carregar os animais castrados.
-        </p>
-        <button
-          type="button"
-          onClick={() => void carregar()}
-          className="cursor-pointer rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido transition-all active:scale-95"
-        >
-          Tentar novamente
-        </button>
-      </div>
+      <Aviso
+            tipo="erro"
+            titulo="Não foi possível carregar os animais castrados."
+            acao={{ rotulo: "Tentar novamente", onClick: () => void carregar() }}
+          >
+            Verifique a conexão com o servidor e tente de novo.
+          </Aviso>
     );
   }
 

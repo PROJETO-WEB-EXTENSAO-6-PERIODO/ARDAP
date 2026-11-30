@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { isAxiosError } from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { Aviso, ErroCampo } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { FotoAnimal } from "../components/FotoAnimal";
@@ -197,6 +198,9 @@ export function Animais() {
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
   const [triedSubmit, setTriedSubmit] = useState(false);
+  const idadeInvalida =
+    idade !== "" && (!Number.isInteger(Number(idade)) || Number(idade) < 0 || Number(idade) > 40);
+  const pesoInvalido = peso !== "" && !(Number(peso) >= 0);
 
   function preencher(d: DadosRegistro) {
     setNome(d.nome ?? "");
@@ -223,15 +227,22 @@ export function Animais() {
     preencher,
   );
 
+  const pendencias = triedSubmit
+    ? [
+        ...(!foto && !editando ? ["Foto do animal"] : []),
+        ...(!especie ? ["Espécie"] : []),
+        ...(!sexo ? ["Sexo"] : []),
+        ...(idadeInvalida ? ["Idade estimada (0 a 40 anos)"] : []),
+        ...(pesoInvalido ? ["Peso (não pode ser negativo)"] : []),
+      ]
+    : [];
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setFormError("");
     setTriedSubmit(true);
-    if ((!foto && !editando) || !especie || !sexo) {
-      setFormError(editando
-          ? "Preencha os campos obrigatórios (Espécie e Sexo)."
-          : "Preencha os campos obrigatórios (Foto, Espécie e Sexo).",
-     );
+    if ((!foto && !editando) || !especie || !sexo || idadeInvalida || pesoInvalido) {
+      setFormError("Confira os campos destacados.");
       return;
     }
     setSaving(true);
@@ -267,7 +278,7 @@ export function Animais() {
       setFormError(
         typeof detalhe === "string"
           ? detalhe
-          : "Não foi possível salvar. Confira os dados e tente de novo.",
+          : "Confira os dados e tente de novo.",
       );
     } finally {
       setSaving(false);
@@ -315,12 +326,12 @@ export function Animais() {
         </section>
 
         {formError && (
-          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
+          <Aviso tipo="erro" titulo="Não foi possível salvar" itens={pendencias} onFechar={() => setFormError("")}>
             {formError}
-          </div>
+          </Aviso>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
               <div className="flex items-start justify-between">
@@ -352,7 +363,11 @@ export function Animais() {
                     {!editando && <span className="font-bold text-erro">*</span>}
                   </label>
                 </div>
-                <div className="flex items-center gap-4 rounded-xl border border-dashed border-gray-300 p-4">
+                <div
+                  className={`flex items-center gap-4 rounded-xl border border-dashed p-4 ${
+                    (triedSubmit && !foto && !editando) || fotoErro ? "border-red-400 bg-red-50" : "border-gray-300"
+                  }`}
+                >
                   <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gray-100 text-3xl text-gray-400">
                     {fotoPreview ? (
                       <img
@@ -376,7 +391,6 @@ export function Animais() {
                       ref={fotoInput}
                       id="animal_photo"
                       type="file"
-                      required={!editando && !foto}
                       accept={FOTO_TIPOS.join(",")}
                       onChange={(e) => escolherFoto(e.target.files?.[0])}
                       aria-describedby="animal_photo_help"
@@ -386,10 +400,10 @@ export function Animais() {
                       JPG, PNG ou WebP, até 5 MB.
                       {editando && " Sem escolher uma nova, a atual é mantida."}
                     </p>
-                    {fotoErro && (
-                      <p role="alert" className="text-xs font-medium text-erro">
-                        {fotoErro}
-                      </p>
+                    {fotoErro ? (
+                      <ErroCampo>{fotoErro}</ErroCampo>
+                    ) : (
+                      triedSubmit && !foto && !editando && <ErroCampo>Escolha uma foto do animal</ErroCampo>
                     )}
                     {foto && (
                       <button
@@ -496,9 +510,7 @@ export function Animais() {
                   ))}
                 </div>
                 {triedSubmit && !sexo && (
-                  <p className="mt-0.5 text-xs text-erro">
-                    Campo obrigatório
-                  </p>
+                  <ErroCampo />
                 )}
               </div>
             </article>
@@ -543,12 +555,13 @@ export function Animais() {
                       value={idade}
                       onChange={(e) => setIdade(e.target.value)}
                       placeholder="Ex: 2"
-                      className={`${inputCls} pr-14`}
+                      className={`${idadeInvalida ? "w-full rounded-lg border border-red-400 bg-red-50 px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200" : inputCls} pr-14`}
                     />
                     <span className="pointer-events-none absolute right-3.5 top-2.5 text-xs font-medium text-gray-500">
                       anos
                     </span>
                   </div>
+                  {idadeInvalida && <ErroCampo>Informe uma idade entre 0 e 40 anos</ErroCampo>}
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label
@@ -596,12 +609,13 @@ export function Animais() {
                       value={peso}
                       onChange={(e) => setPeso(e.target.value)}
                       placeholder="Ex: 12.5"
-                      className={`${inputCls} pr-10`}
+                      className={`${pesoInvalido ? "w-full rounded-lg border border-red-400 bg-red-50 px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200" : inputCls} pr-10`}
                     />
                     <span className="pointer-events-none absolute right-3.5 top-2.5 text-xs font-semibold text-gray-500">
                       kg
                     </span>
                   </div>
+                  {pesoInvalido && <ErroCampo>O peso não pode ser negativo</ErroCampo>}
                 </div>
               </div>
             </article>

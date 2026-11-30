@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { isAxiosError } from "axios";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Autorias, type Autor } from "../components/Autoria";
+import { Aviso } from "../components/Avisos";
 import { CartaoIA } from "../components/CartaoIA";
 import { FotoAnimal } from "../components/FotoAnimal";
 import { Header } from "../components/Header";
@@ -254,35 +255,13 @@ export function AnimalDetalhes() {
         </nav>
 
         {aviso && (
-          <div
-            role="status"
-            className="flex items-center justify-between rounded-xl border border-green-300 bg-green-100 p-4 text-green-800 shadow-sm"
-          >
-            <div className="flex items-center gap-2.5">
-              <i className="bi bi-check-circle text-[22px]"></i>
-              <span className="text-sm font-medium">
-                Animal cadastrado com sucesso! Os dados foram registrados no
-                sistema.
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setAviso(false)}
-              className="p-1 hover:text-green-900"
-              aria-label="Fechar aviso"
-            >
-              <i className="bi bi-x text-[18px]"></i>
-            </button>
-          </div>
+          <Aviso tipo="sucesso" titulo="Animal cadastrado com sucesso!" onFechar={() => setAviso(false)}>
+            Os dados foram registrados no sistema.
+          </Aviso>
         )}
 
         {erro && (
-          <div
-            role="alert"
-            className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro"
-          >
-            {erro}
-          </div>
+          <Aviso tipo="erro" titulo={null}>{erro}</Aviso>
         )}
 
         {!animal && !erro && (

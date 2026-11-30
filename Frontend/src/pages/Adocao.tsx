@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Aviso, ErroCampo } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
@@ -311,8 +312,8 @@ export function Adocao() {
       const detail = err?.response?.data?.detail;
       setFormError(
         detail
-          ? `Não foi possível salvar: ${detail}`
-          : "Não foi possível salvar. Confira os dados destacados e tente de novo."
+          ? detail
+          : "Confira os dados destacados e tente de novo."
       );
     } finally {
       setSaving(false);
@@ -354,33 +355,18 @@ export function Adocao() {
         </section>
 
         {success && (
-          <div className="flex items-center justify-between rounded-xl border border-green-300 bg-green-100 p-4 text-green-800 shadow-sm">
-            <div className="flex items-center gap-2.5">
-              <i className="bi bi-check-circle text-[22px]"></i>
-              <span className="text-sm font-medium">
-                Termo de adoção registrado com sucesso! Os dados foram salvos no sistema.
-              </span>
-            </div>
-            <button type="button" onClick={() => setSuccess(false)} className="p-1 hover:text-green-900" aria-label="Fechar aviso">
-              <i className="bi bi-x text-[18px]"></i>
-            </button>
-          </div>
+          <Aviso tipo="sucesso" titulo="Termo de adoção registrado com sucesso!" onFechar={() => setSuccess(false)}>
+            Os dados foram salvos no sistema.
+          </Aviso>
         )}
 
         {formError && (
-          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
+          <Aviso tipo="erro" titulo="Não foi possível salvar" itens={missingRequired} onFechar={() => setFormError("")}>
             {formError}
-            {missingRequired.length > 0 && (
-              <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs font-normal">
-                {missingRequired.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-            )}
-          </div>
+          </Aviso>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
           <SeletorAnimal
             animal={animal}
             onChange={setAnimal}
@@ -416,7 +402,7 @@ export function Adocao() {
                   <i className="bi bi-person pointer-events-none absolute left-3 top-2.5 text-[18px] text-gray-400"></i>
                   <input type="text" value={nomeAdotante} onChange={(e) => setNomeAdotante(e.target.value)} placeholder="Nome completo" className={`${fieldCls(triedSubmit && !nomeAdotante.trim())} pl-10`} />
                 </div>
-                {triedSubmit && !nomeAdotante.trim() && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
+                {triedSubmit && !nomeAdotante.trim() && <ErroCampo />}
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -434,8 +420,7 @@ export function Adocao() {
                   Endereço residencial <span className="font-bold text-erro">*</span>
                 </label>
                 <input type="text" value={enderecoResidencial} onChange={(e) => setEnderecoResidencial(e.target.value)} placeholder="Rua, número" className={fieldCls(triedSubmit && !enderecoResidencial.trim())} />
-                {triedSubmit && !enderecoResidencial.trim() && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
-                {triedSubmit && !enderecoResidencial.trim() && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
+                {triedSubmit && !enderecoResidencial.trim() && <ErroCampo />}
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -645,12 +630,12 @@ export function Adocao() {
 
             <div className="flex flex-col gap-1.5">
               <Toggle checked={aceiteDeclaracao} onChange={setAceiteDeclaracao} label="Aceito a declaração de responsabilidade (questionário)" />
-              {triedSubmit && !aceiteDeclaracao && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
+              {triedSubmit && !aceiteDeclaracao && <ErroCampo />}
             </div>
 
             <div className="flex flex-col gap-1.5">
               <Toggle checked={aceiteTermo} onChange={setAceiteTermo} label="Aceito o termo de adoção responsável" />
-              {triedSubmit && !aceiteTermo && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
+              {triedSubmit && !aceiteTermo && <ErroCampo />}
             </div>
 
             <div className="flex flex-col gap-1.5">

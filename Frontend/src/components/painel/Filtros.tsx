@@ -136,6 +136,7 @@ export function Filtros({
 
       {abrirDatas && (
         <form
+          noValidate
           className="mt-3 flex flex-wrap items-end gap-3 border-t border-gray-100 pt-3"
           onSubmit={(e) => {
             e.preventDefault();

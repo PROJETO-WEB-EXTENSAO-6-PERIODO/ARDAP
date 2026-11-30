@@ -3,6 +3,7 @@ import { isAxiosError } from "axios";
 import { Link, useParams } from "react-router-dom";
 import { AnexosHipossuficiencia } from "../components/AnexosHipossuficiencia";
 import { Autorias } from "../components/Autoria";
+import { Aviso } from "../components/Avisos";
 import { VerAssinatura } from "../components/CampoAssinatura";
 import { FotoRegistro } from "../components/FotoRegistro";
 import { Header } from "../components/Header";
@@ -174,12 +175,7 @@ export function RegistroDetalhes({ modulo }: { modulo: ModuloRegistro }) {
         </nav>
 
         {erro && (
-          <div
-            role="alert"
-            className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro"
-          >
-            {erro}
-          </div>
+          <Aviso tipo="erro" titulo={null}>{erro}</Aviso>
         )}
         {!registro && !erro && (
           <p role="status" className="text-sm text-gray-500">

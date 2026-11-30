@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Aviso } from "../components/Avisos";
 import { CampoAssinatura } from "../components/CampoAssinatura";
 import { Header } from "../components/Header";
 import {
@@ -79,16 +80,11 @@ export function MinhaAssinatura() {
           </div>
 
           {mensagem && (
-            <div
-              role={mensagem.tipo === "erro" ? "alert" : "status"}
-              className={`rounded-xl border p-3 text-sm font-medium ${
-                mensagem.tipo === "erro"
-                  ? "border-red-300 bg-red-50 text-erro"
-                  : "border-green-300 bg-green-100 text-green-800"
-              }`}
-            >
-              {mensagem.texto}
-            </div>
+            <Aviso
+              tipo={mensagem.tipo === "erro" ? "erro" : "sucesso"}
+              titulo={mensagem.texto}
+              onFechar={() => setMensagem(null)}
+            />
           )}
 
           {!carregado ? (

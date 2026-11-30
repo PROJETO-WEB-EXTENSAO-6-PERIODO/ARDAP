@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { baixarArquivo } from "../services/arquivos";
 import type { Registro } from "../services/registros";
+import { Aviso } from "./Avisos";
 
 export interface Anexo {
   id: number;
@@ -33,9 +34,9 @@ export function AnexosHipossuficiencia({ registro }: { registro: Registro }) {
         <h2 className="text-lg font-bold text-tinta">Documentos anexados</h2>
       </div>
       {erro && (
-        <p role="alert" className="text-sm font-medium text-erro">
+        <Aviso tipo="erro" titulo={null}>
           {erro}
-        </p>
+        </Aviso>
       )}
       {anexos.length === 0 ? (
         <p className="text-sm text-gray-500">Nenhum documento anexado.</p>

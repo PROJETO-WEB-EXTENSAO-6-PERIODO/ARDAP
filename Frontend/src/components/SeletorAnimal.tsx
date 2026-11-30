@@ -7,6 +7,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { Link } from "react-router-dom";
+import { ErroCampo } from "./Avisos";
 import { FotoAnimal } from "./FotoAnimal";
 import { api } from "../services/api";
 
@@ -328,7 +329,7 @@ export function SeletorAnimal({
           </div>
         )}
       </div>
-      {invalido && <p className="text-xs text-erro">Campo obrigatório</p>}
+      {invalido && <ErroCampo />}
     </div>
   );
 }

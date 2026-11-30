@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { isAxiosError } from "axios";
+import { Aviso } from "../components/Avisos";
 import { Header } from "../components/Header";
 import { RelatorioDocumento, type Relatorio } from "../components/RelatorioDocumento";
 import { api } from "../services/api";
@@ -264,30 +265,22 @@ export function Relatorios() {
         </section>
 
         {invalido && (
-          <p
-            role="alert"
-            className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm font-medium text-amber-900 print:hidden"
-          >
+          <Aviso tipo="atencao" titulo="Ajuste os filtros" className="print:hidden">
             {semModulos
               ? "Escolha ao menos um módulo."
               : "Informe um período em que a data inicial venha antes da final."}
-          </p>
+          </Aviso>
         )}
 
         {!invalido && erro && (
-          <div
-            role="alert"
-            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro print:hidden"
+          <Aviso
+            tipo="erro"
+            titulo="Não foi possível gerar o relatório"
+            acao={{ rotulo: "Tentar novamente", onClick: () => setTentativa((n) => n + 1) }}
+            className="print:hidden"
           >
             {erro}
-            <button
-              type="button"
-              onClick={() => setTentativa((n) => n + 1)}
-              className="cursor-pointer rounded-lg bg-solido px-4 py-2 font-semibold text-sobre-solido"
-            >
-              Tentar novamente
-            </button>
-          </div>
+          </Aviso>
         )}
 
         {!invalido && carregando && (

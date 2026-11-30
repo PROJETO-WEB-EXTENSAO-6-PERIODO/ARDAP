@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { isAxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
+import { Aviso } from "./Avisos";
 
 export function BotaoExcluir({
   rota,
@@ -72,12 +73,9 @@ export function BotaoExcluir({
           {descricao} Esta ação não pode ser desfeita.
         </p>
         {erro && (
-          <p
-            role="alert"
-            className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-erro"
-          >
+          <Aviso tipo="erro" titulo="Não foi possível excluir" className="mt-4">
             {erro}
-          </p>
+          </Aviso>
         )}
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <button
