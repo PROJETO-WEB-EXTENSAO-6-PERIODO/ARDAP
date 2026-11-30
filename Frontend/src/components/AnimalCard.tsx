@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { FUNDO_ESPECIE } from "../services/especies";
 import { formatarIdade } from "../services/idade";
 import { Autorias, type Autor } from "./Autoria";
 import { FotoAnimal } from "./FotoAnimal";
@@ -46,9 +47,9 @@ const LABELS: Record<string, string> = {
 };
 
 const VISUAL: Record<string, { emoji: string; fundo: string }> = {
-  cao: { emoji: "🐶", fundo: "bg-amber-100" },
-  gato: { emoji: "🐱", fundo: "bg-violet-100" },
-  outro: { emoji: "🐾", fundo: "bg-emerald-100" },
+  cao: { emoji: "🐶", fundo: FUNDO_ESPECIE.cao },
+  gato: { emoji: "🐱", fundo: FUNDO_ESPECIE.gato },
+  outro: { emoji: "🐾", fundo: FUNDO_ESPECIE.outro },
 };
 
 const TEMPERAMENTO: Record<string, string> = {
@@ -76,7 +77,7 @@ function Dado({ label, valor }: { label: string; valor: string | null }) {
       <dt className="text-[11px] font-medium text-gray-500">{label}</dt>
       <dd
         className={`truncate text-sm ${
-          valor ? "font-semibold text-[#1A1A1A]" : "text-gray-400"
+          valor ? "font-semibold text-tinta" : "text-gray-400"
         }`}
         title={valor ?? undefined}
       >
@@ -109,12 +110,12 @@ export function AnimalCard({ animal }: { animal: Animal }) {
   return (
     <Link
       to={`/animais/${animal.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-superficie shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tinta"
     >
       <div className={`flex items-center gap-4 p-5 ${visual.fundo}`}>
         <span
           aria-hidden="true"
-          className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-4xl shadow-sm transition-transform duration-200 group-hover:scale-105"
+          className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-superficie text-4xl shadow-sm transition-transform duration-200 group-hover:scale-105"
         >
           {animal.tem_foto ? (
             <FotoAnimal
@@ -128,13 +129,13 @@ export function AnimalCard({ animal }: { animal: Animal }) {
           )}
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-lg font-bold text-[#1A1A1A]" title={nome}>
+          <h2 className="truncate text-lg font-bold text-tinta" title={nome}>
             {nome}
           </h2>
           <p className="truncate text-sm text-gray-700">
             {[rotulo(animal.especie), animal.raca].filter(Boolean).join(" • ")}
           </p>
-          <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[#1A1A1A]">
+          <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-superficie px-2.5 py-0.5 text-xs font-semibold text-tinta">
             <i
               aria-hidden="true"
               className={`bi ${
@@ -187,7 +188,7 @@ export function AnimalCard({ animal }: { animal: Animal }) {
           <span className="text-gray-500">
             Nº {animal.id}
           </span>
-          <span className="inline-flex shrink-0 items-center gap-1 font-bold text-[#1A1A1A]">
+          <span className="inline-flex shrink-0 items-center gap-1 font-bold text-tinta">
             Ver ficha
             <i
               aria-hidden="true"

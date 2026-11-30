@@ -32,7 +32,7 @@ const MODULOS = [
 const MODULOS_PADRAO = MODULOS.map((m) => m.chave).filter((c) => c !== "hipossuficiencias");
 
 const campoCls =
-  "rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#1A1A1A] focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900]";
+  "rounded-lg border border-gray-200 bg-superficie px-3 py-2 text-sm text-tinta focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900]";
 
 function consulta(periodo: Periodo, modulos: string[]) {
   const params = new URLSearchParams({ inicio: periodo.inicio, fim: periodo.fim });
@@ -128,16 +128,16 @@ export function Relatorios() {
   const noFuturo = tipo !== "datas" && periodoDe(tipo, periodo.inicio, 1).inicio > hojeISO();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F2ED] print:min-h-0 print:bg-white">
+    <div className="flex min-h-screen flex-col bg-pagina print:min-h-0 print:bg-superficie">
       <div className="contents print:hidden">
         <Header />
       </div>
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8 print:block print:max-w-none print:p-0">
-        <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm print:hidden">
+        <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm print:hidden">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-[#1A1A1A]">
+              <h1 className="text-2xl font-bold tracking-tight text-tinta">
                 Relatório de atividades
               </h1>
               <p className="mt-1 text-sm text-gray-500">
@@ -149,7 +149,7 @@ export function Relatorios() {
                 type="button"
                 onClick={imprimir}
                 disabled={!pronto}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-[#1A1A1A] transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <i aria-hidden="true" className="bi bi-file-earmark-pdf"></i>
                 Exportar PDF
@@ -158,7 +158,7 @@ export function Relatorios() {
                 type="button"
                 onClick={() => void baixarExcel()}
                 disabled={!pronto || baixando}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <i aria-hidden="true" className="bi bi-file-earmark-excel"></i>
                 {baixando ? "Gerando..." : "Excel"}
@@ -176,7 +176,7 @@ export function Relatorios() {
                   onClick={() => escolherTipo(t.valor)}
                   className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                     tipo === t.valor
-                      ? "bg-[#1A1A1A] text-white"
+                      ? "bg-solido text-sobre-solido"
                       : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
@@ -218,7 +218,7 @@ export function Relatorios() {
                 </button>
                 <p
                   aria-live="polite"
-                  className="min-w-44 text-center text-sm font-bold text-[#1A1A1A] first-letter:uppercase"
+                  className="min-w-44 text-center text-sm font-bold text-tinta first-letter:uppercase"
                 >
                   {rotuloPeriodo(tipo, periodo)}
                 </p>
@@ -236,21 +236,21 @@ export function Relatorios() {
           </div>
 
           <fieldset className="flex flex-wrap gap-x-5 gap-y-2">
-            <legend className="mb-2 text-sm font-semibold text-[#1A1A1A]">Incluir</legend>
+            <legend className="mb-2 text-sm font-semibold text-tinta">Incluir</legend>
             {MODULOS.map((m) => (
               <label key={m.chave} className="flex cursor-pointer items-center gap-2 text-sm">
                 <input
                   type="checkbox"
                   checked={modulos.includes(m.chave)}
                   onChange={() => alternar(m.chave)}
-                  className="h-4 w-4 accent-[#1A1A1A]"
+                  className="h-4 w-4 accent-tinta"
                 />
                 {m.rotulo}
               </label>
             ))}
           </fieldset>
 
-          <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#1A1A1A]">
+          <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
             Observações (opcional)
             <textarea
               rows={3}
@@ -277,13 +277,13 @@ export function Relatorios() {
         {!invalido && erro && (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626] print:hidden"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro print:hidden"
           >
             {erro}
             <button
               type="button"
               onClick={() => setTentativa((n) => n + 1)}
-              className="cursor-pointer rounded-lg bg-[#1A1A1A] px-4 py-2 font-semibold text-white"
+              className="cursor-pointer rounded-lg bg-solido px-4 py-2 font-semibold text-sobre-solido"
             >
               Tentar novamente
             </button>

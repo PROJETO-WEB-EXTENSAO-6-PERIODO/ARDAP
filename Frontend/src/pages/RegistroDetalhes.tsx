@@ -7,8 +7,10 @@ import { VerAssinatura } from "../components/CampoAssinatura";
 import { FotoRegistro } from "../components/FotoRegistro";
 import { Header } from "../components/Header";
 import { api } from "../services/api";
+import { FUNDO_ESPECIE } from "../services/especies";
 import {
   detalhesDoAnimal,
+  grupoEspecie,
   nomeDoRegistro,
   type Item,
   type ModuloRegistro,
@@ -20,7 +22,7 @@ function Campo({ item }: { item: Item }) {
     return (
       <div className="flex min-w-0 flex-col gap-1 sm:col-span-2">
         <dt className="text-xs font-semibold text-gray-500">{item.label}</dt>
-        <dd className="flex h-32 items-center justify-center rounded-xl border border-gray-200 bg-white p-2">
+        <dd className="forcar-claro flex h-32 items-center justify-center rounded-xl border border-gray-200 bg-superficie p-2">
           <VerAssinatura valor={item.assinatura} url={item.url} descricao={item.label} />
         </dd>
       </div>
@@ -33,7 +35,7 @@ function Campo({ item }: { item: Item }) {
       {resposta ? (
         <dd
           className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-            item.resposta ? "bg-[#1A1A1A] text-white" : "bg-gray-200 text-gray-600"
+            item.resposta ? "bg-solido text-sobre-solido" : "bg-gray-200 text-gray-600"
           }`}
         >
           {item.resposta ? "Sim" : "Não"}
@@ -41,7 +43,7 @@ function Campo({ item }: { item: Item }) {
       ) : (
         <dd
           className={`max-w-full whitespace-pre-wrap break-words text-sm ${
-            item.texto ? "font-medium text-[#1A1A1A]" : "text-gray-400"
+            item.texto ? "font-medium text-tinta" : "text-gray-400"
           }`}
         >
           {item.texto || "Não informado"}
@@ -56,21 +58,21 @@ function Detalhes({ modulo, registro }: { modulo: ModuloRegistro; registro: Regi
 
   return (
     <>
-      <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
-        <div className="flex h-36 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FFF9DB] text-6xl">
+      <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm sm:flex-row sm:items-center">
+        <div className={`flex h-36 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xl text-6xl ${modulo.temAnimal ? FUNDO_ESPECIE[grupoEspecie(registro)] : "fundo-hipossuficiencia"}`}>
           <FotoRegistro modulo={modulo} registro={registro} />
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-sm text-gray-500">
             {modulo.titulo} • Registro nº {registro.id}
           </p>
-          <h1 className="mt-1 break-words text-2xl font-bold leading-tight tracking-tight text-[#1A1A1A]">
+          <h1 className="mt-1 break-words text-2xl font-bold leading-tight tracking-tight text-tinta">
             {modulo.temAnimal ? nomeDoRegistro(registro) : pessoa.nome}
           </h1>
           {modulo.temAnimal ? (
             <>
               <p className="text-sm text-gray-600">{detalhesDoAnimal(registro)}</p>
-              <p className="mt-2 break-words text-sm text-[#1A1A1A]">
+              <p className="mt-2 break-words text-sm text-tinta">
                 {pessoa.label}: <strong>{pessoa.nome}</strong>
               </p>
             </>
@@ -83,7 +85,7 @@ function Detalhes({ modulo, registro }: { modulo: ModuloRegistro; registro: Regi
         </div>
         <Link
           to={`/${modulo.rota}/${registro.id}/editar`}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-[#1A1A1A] transition-all hover:opacity-90 active:scale-95"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
         >
           <i aria-hidden="true" className="bi bi-pencil"></i>
           Editar
@@ -91,7 +93,7 @@ function Detalhes({ modulo, registro }: { modulo: ModuloRegistro; registro: Regi
         {registro.animal && (
           <Link
             to={`/animais/${registro.animal.id}`}
-            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white transition-all active:scale-95"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido transition-all active:scale-95"
           >
             Ver ficha do animal
           </Link>
@@ -102,13 +104,13 @@ function Detalhes({ modulo, registro }: { modulo: ModuloRegistro; registro: Regi
         {modulo.secoes(registro).map((secao) => (
           <article
             key={secao.titulo}
-            className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
+            className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                 <i aria-hidden="true" className={`bi ${secao.icone}`}></i>
               </div>
-              <h2 className="text-lg font-bold text-[#1A1A1A]">{secao.titulo}</h2>
+              <h2 className="text-lg font-bold text-tinta">{secao.titulo}</h2>
             </div>
             <dl className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {secao.itens.map((item) => (
@@ -154,7 +156,7 @@ export function RegistroDetalhes({ modulo }: { modulo: ModuloRegistro }) {
   }, [id, modulo.rota]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F2ED]">
+    <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
         <nav
@@ -163,18 +165,18 @@ export function RegistroDetalhes({ modulo }: { modulo: ModuloRegistro }) {
         >
           <Link
             to={`/${modulo.rota}/registros`}
-            className="font-medium transition-colors hover:text-[#1A1A1A]"
+            className="font-medium transition-colors hover:text-tinta"
           >
             <i aria-hidden="true" className="bi bi-arrow-left"></i> {modulo.titulo}
           </Link>
           <span className="text-gray-400">&gt;</span>
-          <span className="font-medium text-[#1A1A1A]">Registro</span>
+          <span className="font-medium text-tinta">Registro</span>
         </nav>
 
         {erro && (
           <div
             role="alert"
-            className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626]"
+            className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro"
           >
             {erro}
           </div>

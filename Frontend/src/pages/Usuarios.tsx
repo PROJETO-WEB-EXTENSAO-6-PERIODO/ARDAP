@@ -60,16 +60,16 @@ export function Usuarios() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F2ED]">
+    <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
         <AvisoSucesso />
 
-        <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+        <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-[#1A1A1A]">Usuários</h1>
+              <h1 className="text-2xl font-bold tracking-tight text-tinta">Usuários</h1>
               <p aria-live="polite" className="mt-1 text-sm text-gray-500">
                 {usuarios
                   ? `Mostrando ${visiveis.length} de ${usuarios.length} ${usuarios.length === 1 ? "usuário" : "usuários"}`
@@ -78,7 +78,7 @@ export function Usuarios() {
             </div>
             <Link
               to="/usuarios/novo"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-[#1A1A1A] transition-all hover:opacity-90 active:scale-95"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
             >
               <i aria-hidden="true" className="bi bi-person-plus"></i>
               Novo usuário
@@ -97,7 +97,7 @@ export function Usuarios() {
                 onChange={(e) => setBusca(e.target.value)}
                 aria-label="Buscar usuários"
                 placeholder="Buscar por nome ou e-mail..."
-                className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
+                className="w-full rounded-lg border border-gray-200 bg-superficie py-2.5 pl-10 pr-3.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
               />
             </div>
             <div role="group" aria-label="Filtrar por permissão" className="flex flex-wrap gap-2">
@@ -109,7 +109,7 @@ export function Usuarios() {
                   onClick={() => setPapel(filtro.valor)}
                   className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                     papel === filtro.valor
-                      ? "bg-[#1A1A1A] text-white"
+                      ? "bg-solido text-sobre-solido"
                       : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
@@ -125,13 +125,13 @@ export function Usuarios() {
             role="alert"
             className="flex flex-col items-center gap-4 rounded-2xl border border-red-200 bg-red-50 p-10 text-center"
           >
-            <p className="text-sm font-bold text-[#DC2626]">
+            <p className="text-sm font-bold text-erro">
               Não foi possível carregar os usuários.
             </p>
             <button
               type="button"
               onClick={() => void carregar()}
-              className="cursor-pointer rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white"
+              className="cursor-pointer rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido"
             >
               Tentar novamente
             </button>
@@ -145,13 +145,13 @@ export function Usuarios() {
         )}
 
         {usuarios && visiveis.length === 0 && (
-          <p className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center font-bold text-[#1A1A1A]">
+          <p className="rounded-2xl border border-dashed border-gray-300 bg-superficie p-12 text-center font-bold text-tinta">
             Nenhum usuário encontrado
           </p>
         )}
 
         {visiveis.length > 0 && (
-          <ul className="divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+          <ul className="divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-100 bg-superficie shadow-sm">
             {visiveis.map((u) => (
               <li
                 key={u.id}
@@ -160,12 +160,12 @@ export function Usuarios() {
                 <div className="flex min-w-0 flex-1 items-center gap-4">
                   <span
                     aria-hidden="true"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1A1A1A] text-sm font-bold text-white"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-solido text-sm font-bold text-sobre-solido"
                   >
                     {`${u.first_name[0] ?? ""}${u.second_name[0] ?? ""}`.toUpperCase()}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate font-bold text-[#1A1A1A]">
+                    <p className="truncate font-bold text-tinta">
                       {u.first_name} {u.second_name}
                       {u.email === user?.email && (
                         <span className="ml-2 text-xs font-medium text-gray-500">(você)</span>
@@ -190,7 +190,7 @@ export function Usuarios() {
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-semibold ${
                       u.role === "admin"
-                        ? "bg-[#FFD900] text-[#1A1A1A]"
+                        ? "bg-[#FFD900] text-sobre-ouro"
                         : "bg-gray-100 text-gray-600"
                     }`}
                   >
@@ -199,7 +199,7 @@ export function Usuarios() {
                   <Link
                     to={`/usuarios/${u.id}/editar`}
                     aria-label={`Editar ${u.first_name} ${u.second_name}`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-[#1A1A1A] transition-colors hover:bg-gray-50"
+                    className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-tinta transition-colors hover:bg-gray-50"
                   >
                     <i aria-hidden="true" className="bi bi-pencil"></i>
                     Editar

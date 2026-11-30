@@ -65,7 +65,7 @@ export interface Painel {
 }
 
 /**
- * Uma cor fixa por modulo em todo o painel. Conjunto e ordem passam no
+ * Uma cor fixa por modulo em todo o painel (valores claro e escuro em tema.css). Conjunto e ordem passam no
  * validador de paleta (dataviz): daltonismo entre vizinhas, croma e claridade.
  * Castracao indigo e cirurgia vinho; eutanasia ambar para nao encostar no indigo.
  * `subirEBom` decide a cor da variacao em relacao ao periodo anterior.
@@ -79,13 +79,13 @@ export const MODULOS: Array<{
   icone: string;
   subirEBom?: boolean;
 }> = [
-  { chave: "animais", rotulo: "Animais cadastrados", curto: "Animais", cor: "#257de0", rota: "/animais/cadastrados", icone: "bi-clipboard2-heart" },
-  { chave: "supatas", rotulo: "Resgates SUPATAS", curto: "SUPATAS", cor: "#f47230", rota: "/supatas/registros", icone: "bi-truck" },
-  { chave: "adocoes", rotulo: "Adoções", curto: "Adoções", cor: "#00b894", rota: "/adocoes/registradas", icone: "bi-house-heart", subirEBom: true },
-  { chave: "castracoes", rotulo: "Castrações", curto: "Castrações", cor: "#4f46e5", rota: "/castracoes/registros", icone: "bi-scissors", subirEBom: true },
-  { chave: "cirurgias", rotulo: "Cirurgias", curto: "Cirurgias", cor: "#9f1239", rota: "/cirurgias/registros", icone: "bi-bandaid" },
-  { chave: "hipossuficiencia", rotulo: "Hipossuficiência", curto: "Hipossuf.", cor: "#008a17", rota: "/hipossuficiencias/registros", icone: "bi-file-earmark-person" },
-  { chave: "eutanasia", rotulo: "Eutanásias", curto: "Eutanásias", cor: "#f2a600", rota: "/eutanasias/registros", icone: "bi-shield-plus" },
+  { chave: "animais", rotulo: "Animais cadastrados", curto: "Animais", cor: "var(--mod-animais)", rota: "/animais/cadastrados", icone: "bi-clipboard2-heart" },
+  { chave: "supatas", rotulo: "Resgates SUPATAS", curto: "SUPATAS", cor: "var(--mod-supatas)", rota: "/supatas/registros", icone: "bi-truck" },
+  { chave: "adocoes", rotulo: "Adoções", curto: "Adoções", cor: "var(--mod-adocoes)", rota: "/adocoes/registradas", icone: "bi-house-heart", subirEBom: true },
+  { chave: "castracoes", rotulo: "Castrações", curto: "Castrações", cor: "var(--mod-castracoes)", rota: "/castracoes/registros", icone: "bi-scissors", subirEBom: true },
+  { chave: "cirurgias", rotulo: "Cirurgias", curto: "Cirurgias", cor: "var(--mod-cirurgias)", rota: "/cirurgias/registros", icone: "bi-bandaid" },
+  { chave: "hipossuficiencia", rotulo: "Hipossuficiência", curto: "Hipossuf.", cor: "var(--mod-hipossuficiencia)", rota: "/hipossuficiencias/registros", icone: "bi-file-earmark-person" },
+  { chave: "eutanasia", rotulo: "Eutanásias", curto: "Eutanásias", cor: "var(--mod-eutanasia)", rota: "/eutanasias/registros", icone: "bi-shield-plus" },
 ];
 
 export const MODULO = Object.fromEntries(MODULOS.map((m) => [m.chave, m])) as Record<
@@ -95,18 +95,21 @@ export const MODULO = Object.fromEntries(MODULOS.map((m) => [m.chave, m])) as Re
 
 /** Tres primeiras cores da paleta: validadas para todos os pares. */
 export const ESPECIES: Array<{ chave: Especie; rotulo: string; plural: string; cor: string }> = [
-  { chave: "cao", rotulo: "Cão", plural: "Cães", cor: "#257de0" },
-  { chave: "gato", rotulo: "Gato", plural: "Gatos", cor: "#f47230" },
-  { chave: "outro", rotulo: "Outro", plural: "Outros", cor: "#00b894" },
+  { chave: "cao", rotulo: "Cão", plural: "Cães", cor: "var(--esp-cao)" },
+  { chave: "gato", rotulo: "Gato", plural: "Gatos", cor: "var(--esp-gato)" },
+  { chave: "outro", rotulo: "Outro", plural: "Outros", cor: "var(--esp-outro)" },
 ];
 
 export const TINTA = {
-  primaria: "#191919",
-  secundaria: "#666666",
-  grade: "#e7e7e7",
-  eixo: "#c2c2c2",
-  sobeBem: "#006c10",
-  desceMal: "#b42318",
+  cursor: "var(--t-cursor)",
+  neutro: "var(--t-neutro-dado)",
+  superficie: "var(--t-superficie)",
+  primaria: "var(--t-tinta)",
+  secundaria: "var(--t-suave)",
+  grade: "var(--t-grade)",
+  eixo: "var(--t-eixo)",
+  sobeBem: "var(--t-sobe-bem)",
+  desceMal: "var(--t-desce-mal)",
 };
 
 // ---------- formatos ----------

@@ -72,15 +72,15 @@ export function CartaoIA({ animalId }: { animalId: number }) {
   return (
     <section
       aria-labelledby="titulo-ia"
-      className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
+      className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFD900] text-[22px] text-[#1A1A1A]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFD900] text-[22px] text-sobre-ouro">
             <i aria-hidden="true" className="bi bi-stars"></i>
           </div>
           <div>
-            <h2 id="titulo-ia" className="text-lg font-bold text-[#1A1A1A]">
+            <h2 id="titulo-ia" className="text-lg font-bold text-tinta">
               Chance de adoção em 30 dias
             </h2>
             <p className="text-xs text-gray-500">
@@ -90,7 +90,7 @@ export function CartaoIA({ animalId }: { animalId: number }) {
         </div>
         <Link
           to="/ia/sobre"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1A1A1A] underline-offset-4 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-tinta underline-offset-4 hover:underline"
         >
           <i aria-hidden="true" className="bi bi-info-circle"></i>
           Como a IA calcula isso?
@@ -109,7 +109,7 @@ export function CartaoIA({ animalId }: { animalId: number }) {
           role={erro.tentar ? "alert" : "status"}
           className={`flex flex-col gap-3 rounded-xl p-4 text-sm sm:flex-row sm:items-center sm:justify-between ${
             erro.tentar
-              ? "border border-red-200 bg-red-50 font-medium text-[#DC2626]"
+              ? "border border-red-200 bg-red-50 font-medium text-erro"
               : "bg-gray-50 text-gray-600"
           }`}
         >
@@ -118,7 +118,7 @@ export function CartaoIA({ animalId }: { animalId: number }) {
             <button
               type="button"
               onClick={() => void carregar()}
-              className="cursor-pointer self-start rounded-lg bg-[#1A1A1A] px-4 py-2 text-xs font-semibold text-white active:scale-95"
+              className="cursor-pointer self-start rounded-lg bg-solido px-4 py-2 text-xs font-semibold text-sobre-solido active:scale-95"
             >
               Tentar novamente
             </button>
@@ -142,14 +142,14 @@ export function CartaoIA({ animalId }: { animalId: number }) {
             />
             <p className="text-sm text-gray-600">
               Pontuação do modelo:{" "}
-              <strong className="text-[#1A1A1A]">
+              <strong className="text-tinta">
                 {decimal(previsao.probabilidade)}
               </strong>{" "}
               (de 0 a 1).
               {taxaReal && (
                 <>
                   {" "}
-                  Nos testes, <strong className="text-[#1A1A1A]">
+                  Nos testes, <strong className="text-tinta">
                     {porcentagem(taxaReal.taxa_real)}
                   </strong>{" "}
                   dos animais nesta faixa foram adotados em até{" "}
@@ -160,7 +160,7 @@ export function CartaoIA({ animalId }: { animalId: number }) {
             <p className="text-sm text-gray-600">
               <i aria-hidden="true" className="bi bi-calendar3 mr-1.5"></i>
               No abrigo há{" "}
-              <strong className="text-[#1A1A1A]">
+              <strong className="text-tinta">
                 {previsao.dias_no_abrigo}{" "}
                 {previsao.dias_no_abrigo === 1 ? "dia" : "dias"}
               </strong>
@@ -184,7 +184,7 @@ export function CartaoIA({ animalId }: { animalId: number }) {
                     key={f.fator}
                     className="flex items-center justify-between gap-3 rounded-lg bg-[#f8f9ff] px-3 py-2 text-sm"
                   >
-                    <span className="flex items-center gap-2 text-[#1A1A1A]">
+                    <span className="flex items-center gap-2 text-tinta">
                       <i
                         aria-hidden="true"
                         className={`bi ${

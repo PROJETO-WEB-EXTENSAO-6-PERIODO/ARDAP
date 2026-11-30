@@ -12,8 +12,8 @@ import {
 
 const chip =
   "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors";
-const ativo = "bg-[#1A1A1A] text-white";
-const inativo = "bg-[#F1F1EE] text-[#444] hover:bg-[#E6E6E1]";
+const ativo = "bg-solido text-sobre-solido";
+const inativo = "bg-[#F1F1EE] text-media hover:bg-[#E6E6E1]";
 
 /** Uma linha de filtros acima de tudo o que eles controlam. */
 export function Filtros({
@@ -49,10 +49,10 @@ export function Filtros({
   }
 
   return (
-    <div className="sticky top-[65px] z-40 -mx-1 rounded-2xl border border-black/5 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
+    <div className="sticky top-[65px] z-40 -mx-1 rounded-2xl border border-borda-leve bg-superficie/95 px-4 py-3 shadow-sm backdrop-blur">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Período">
-          <i className="bi bi-calendar3 mr-1 text-[#666666]" aria-hidden="true"></i>
+          <i className="bi bi-calendar3 mr-1 text-suave" aria-hidden="true"></i>
           {PRESETS.map((p) => (
             <button
               key={p.valor}
@@ -82,7 +82,7 @@ export function Filtros({
         <div className="hidden h-6 w-px bg-gray-200 md:block"></div>
 
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Espécie">
-          <i className="bi bi-funnel mr-1 text-[#666666]" aria-hidden="true"></i>
+          <i className="bi bi-funnel mr-1 text-suave" aria-hidden="true"></i>
           <button
             type="button"
             aria-pressed={filtro.especie === null}
@@ -115,7 +115,7 @@ export function Filtros({
               }}
               title="Limpar filtros: voltar para 12 meses e todas as espécies"
               aria-label="Limpar filtros"
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-xs font-semibold text-[#444] transition-colors hover:bg-gray-50 hover:text-[#191919]"
+              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-superficie px-3 text-xs font-semibold text-media transition-colors hover:bg-gray-50 hover:text-tinta"
             >
               <i className="bi bi-x-circle"></i>
               Limpar
@@ -126,7 +126,7 @@ export function Filtros({
             onClick={onAtualizar}
             disabled={carregando}
             title="Buscar os números de novo"
-            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[#FFD900] px-3 text-xs font-bold text-[#1A1A1A] transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[#FFD900] px-3 text-xs font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
           >
             <i className={`bi bi-arrow-clockwise ${carregando ? "animate-spin" : ""}`}></i>
             {carregando ? "Atualizando..." : "Atualizar"}
@@ -142,30 +142,30 @@ export function Filtros({
             if (datasValidas) onChange({ ...filtro, preset: "datas", inicio, fim });
           }}
         >
-          <label className="flex flex-col gap-1 text-[11px] font-semibold text-[#666666]">
+          <label className="flex flex-col gap-1 text-[11px] font-semibold text-suave">
             De
             <input
               type="date"
               value={inicio}
               max={fim || hojeISO()}
               onChange={(e) => setInicio(e.target.value)}
-              className="h-8 rounded-lg border border-gray-200 px-2 text-xs text-[#191919] focus:border-[#1A1A1A] focus:outline-none"
+              className="h-8 rounded-lg border border-gray-200 px-2 text-xs text-tinta focus:border-tinta focus:outline-none"
             />
           </label>
-          <label className="flex flex-col gap-1 text-[11px] font-semibold text-[#666666]">
+          <label className="flex flex-col gap-1 text-[11px] font-semibold text-suave">
             Até
             <input
               type="date"
               value={fim}
               min={inicio}
               onChange={(e) => setFim(e.target.value)}
-              className="h-8 rounded-lg border border-gray-200 px-2 text-xs text-[#191919] focus:border-[#1A1A1A] focus:outline-none"
+              className="h-8 rounded-lg border border-gray-200 px-2 text-xs text-tinta focus:border-tinta focus:outline-none"
             />
           </label>
           <button
             type="submit"
             disabled={!datasValidas}
-            className="h-8 cursor-pointer rounded-lg bg-[#1A1A1A] px-3 text-xs font-semibold text-white disabled:opacity-50"
+            className="h-8 cursor-pointer rounded-lg bg-solido px-3 text-xs font-semibold text-sobre-solido disabled:opacity-50"
           >
             Aplicar
           </button>

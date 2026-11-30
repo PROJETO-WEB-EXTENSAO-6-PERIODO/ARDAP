@@ -44,10 +44,10 @@ function Resumo({ itens }: { itens: ItemPrioridade[] }) {
       {cartoes.map((c) => (
         <li
           key={c.titulo}
-          className={`flex flex-col gap-1 rounded-2xl border-2 bg-white p-4 shadow-sm ${c.classe}`}
+          className={`flex flex-col gap-1 rounded-2xl border-2 bg-superficie p-4 shadow-sm ${c.classe}`}
         >
           <span className="text-xs font-semibold text-gray-500">{c.titulo}</span>
-          <span className="text-3xl font-bold text-[#1A1A1A]">{c.valor}</span>
+          <span className="text-3xl font-bold text-tinta">{c.valor}</span>
           <span className="text-xs text-gray-500">{c.dica}</span>
         </li>
       ))}
@@ -63,7 +63,7 @@ function Linha({ item, posicao }: { item: ItemPrioridade; posicao: number }) {
     <li>
       <Link
         to={`/animais/${item.animal_id}`}
-        className="grid grid-cols-[auto_auto_1fr] items-center gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-[#1A1A1A] md:grid-cols-[auto_auto_1.4fr_1fr_1.2fr]"
+        className="grid grid-cols-[auto_auto_1fr] items-center gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-tinta md:grid-cols-[auto_auto_1.4fr_1fr_1.2fr]"
       >
         <span className="w-6 text-center text-sm font-bold text-gray-400">
           {posicao}
@@ -84,7 +84,7 @@ function Linha({ item, posicao }: { item: ItemPrioridade; posicao: number }) {
           )}
         </span>
         <div className="min-w-0">
-          <p className="flex items-center gap-2 truncate font-bold text-[#1A1A1A]">
+          <p className="flex items-center gap-2 truncate font-bold text-tinta">
             {nome}
             {item.atencao && (
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-semibold text-white">
@@ -108,7 +108,7 @@ function Linha({ item, posicao }: { item: ItemPrioridade; posicao: number }) {
             <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${faixa.classe}`}>
               {faixa.titulo}
             </span>
-            <span className="text-sm font-semibold text-[#1A1A1A]">
+            <span className="text-sm font-semibold text-tinta">
               {decimal(item.probabilidade)}
             </span>
           </div>
@@ -155,14 +155,14 @@ export function PrioridadeDivulgacao() {
   }, [itens, especie, faixa, ordem]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F2ED]">
+    <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
-        <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+        <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-[#1A1A1A]">
+              <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-tinta">
                 <i aria-hidden="true" className="bi bi-stars"></i>
                 Prioridade de divulgação
               </h1>
@@ -175,7 +175,7 @@ export function PrioridadeDivulgacao() {
             </div>
             <Link
               to="/ia/sobre"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-white px-4 py-2 text-sm font-semibold text-[#1A1A1A] transition-all hover:bg-gray-50 active:scale-95"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-superficie px-4 py-2 text-sm font-semibold text-tinta transition-all hover:bg-gray-50 active:scale-95"
             >
               <i aria-hidden="true" className="bi bi-info-circle"></i>
               Sobre o modelo
@@ -192,7 +192,7 @@ export function PrioridadeDivulgacao() {
                   onClick={() => setEspecie(e.valor)}
                   className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                     especie === e.valor
-                      ? "bg-[#1A1A1A] text-white"
+                      ? "bg-solido text-sobre-solido"
                       : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
@@ -206,7 +206,7 @@ export function PrioridadeDivulgacao() {
                 <select
                   value={faixa}
                   onChange={(e) => setFaixa(e.target.value as "" | Faixa)}
-                  className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#1A1A1A] focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
+                  className="rounded-lg border border-gray-200 bg-superficie px-3 py-2 text-sm text-tinta focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
                 >
                   <option value="">Todas</option>
                   <option value="baixa">Baixa</option>
@@ -219,7 +219,7 @@ export function PrioridadeDivulgacao() {
                 <select
                   value={ordem}
                   onChange={(e) => setOrdem(e.target.value as Ordem)}
-                  className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#1A1A1A] focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
+                  className="rounded-lg border border-gray-200 bg-superficie px-3 py-2 text-sm text-tinta focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
                 >
                   {ORDENS.map((o) => (
                     <option key={o.valor} value={o.valor}>
@@ -237,11 +237,11 @@ export function PrioridadeDivulgacao() {
             role="alert"
             className="flex flex-col items-center gap-4 rounded-2xl border border-red-200 bg-red-50 p-10 text-center"
           >
-            <p className="text-sm font-bold text-[#DC2626]">{erro}</p>
+            <p className="text-sm font-bold text-erro">{erro}</p>
             <button
               type="button"
               onClick={() => void carregar()}
-              className="cursor-pointer rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white transition-all active:scale-95"
+              className="cursor-pointer rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido transition-all active:scale-95"
             >
               Tentar novamente
             </button>
@@ -258,9 +258,9 @@ export function PrioridadeDivulgacao() {
         {itens && <Resumo itens={itens} />}
 
         {itens && visiveis.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center">
+          <div className="rounded-2xl border border-dashed border-gray-300 bg-superficie p-12 text-center">
             <span aria-hidden="true" className="text-4xl">🐾</span>
-            <p className="mt-3 font-bold text-[#1A1A1A]">
+            <p className="mt-3 font-bold text-tinta">
               {itens.length === 0
                 ? "Nenhum animal disponível para adoção"
                 : "Nenhum animal com esses filtros"}

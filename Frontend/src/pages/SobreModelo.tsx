@@ -34,8 +34,8 @@ function Secao({
   children: ReactNode;
 }) {
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-      <h2 className="flex items-center gap-3 text-lg font-bold text-[#1A1A1A]">
+    <section className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
+      <h2 className="flex items-center gap-3 text-lg font-bold text-tinta">
         <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[20px] text-gray-600">
           <i aria-hidden="true" className={`bi ${icone}`}></i>
         </span>
@@ -49,15 +49,15 @@ function Secao({
 function Numero({ valor, rotulo, dica }: { valor: string; rotulo: string; dica: string }) {
   return (
     <div className="flex flex-col gap-1 rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-4">
-      <span className="text-2xl font-bold text-[#1A1A1A]">{valor}</span>
-      <span className="text-sm font-semibold text-[#1A1A1A]">{rotulo}</span>
+      <span className="text-2xl font-bold text-tinta">{valor}</span>
+      <span className="text-sm font-semibold text-tinta">{rotulo}</span>
       <span className="text-xs text-gray-500">{dica}</span>
     </div>
   );
 }
 
 const campo =
-  "w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-[#1A1A1A] focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900] aria-[invalid=true]:border-red-400";
+  "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] aria-[invalid=true]:border-red-400";
 
 function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
   const [form, setForm] = useState({
@@ -123,7 +123,7 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
         Nada do que for digitado aqui é salvo.
       </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#1A1A1A]">
+        <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Espécie *
           <select className={campo} value={form.especie} aria-invalid={erros.length > 0 && !form.especie}
             onChange={(e) => alterar("especie", e.target.value)}>
@@ -133,7 +133,7 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
             <option value="outro">Outro</option>
           </select>
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#1A1A1A]">
+        <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Sexo *
           <select className={campo} value={form.sexo} aria-invalid={erros.length > 0 && !form.sexo}
             onChange={(e) => alterar("sexo", e.target.value)}>
@@ -142,20 +142,20 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
             <option value="femea">Fêmea</option>
           </select>
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#1A1A1A]">
+        <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Idade estimada (anos) *
           <input type="number" min={0} max={30} inputMode="numeric" className={campo}
             placeholder="0 = menos de 1 ano" value={form.idade}
             aria-invalid={erros.length > 0 && form.idade === ""}
             onChange={(e) => alterar("idade", e.target.value)} />
         </label>
-        <label className="flex items-center gap-2.5 self-end rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm font-semibold text-[#1A1A1A]">
+        <label className="flex items-center gap-2.5 self-end rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm font-semibold text-tinta">
           <input type="checkbox" checked={form.castrado}
             onChange={(e) => alterar("castrado", e.target.checked)}
-            className="h-4 w-4 accent-[#1A1A1A]" />
+            className="h-4 w-4 accent-tinta" />
           Castrado
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#1A1A1A]">
+        <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Origem *
           <select className={campo} value={form.origem} aria-invalid={erros.length > 0 && !form.origem}
             onChange={(e) => alterar("origem", e.target.value)}>
@@ -165,7 +165,7 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
             <option value="abandono">Abandonado</option>
           </select>
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#1A1A1A]">
+        <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Condição de saúde *
           <select className={campo} value={form.condicao} aria-invalid={erros.length > 0 && !form.condicao}
             onChange={(e) => alterar("condicao", e.target.value)}>
@@ -176,12 +176,12 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
             <option value="em_tratamento">Em tratamento</option>
           </select>
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#1A1A1A]">
+        <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Raça
           <input className={campo} maxLength={100} placeholder="Ex.: SRD, Poodle"
             value={form.raca} onChange={(e) => alterar("raca", e.target.value)} />
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#1A1A1A]">
+        <label className="flex flex-col gap-1.5 text-sm font-semibold text-tinta">
           Cor da pelagem
           <input className={campo} maxLength={100} placeholder="Ex.: Preto e branco"
             value={form.cor} onChange={(e) => alterar("cor", e.target.value)} />
@@ -189,7 +189,7 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
       </div>
 
       {erros.length > 0 && (
-        <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626]">
+        <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
           <ul className="list-inside list-disc">
             {erros.map((e) => <li key={e}>{e}</li>)}
           </ul>
@@ -197,7 +197,7 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
       )}
 
       <button type="submit" disabled={enviando}
-        className="inline-flex cursor-pointer items-center justify-center gap-2 self-start rounded-lg bg-[#FFD900] px-6 py-3 text-sm font-bold text-[#1A1A1A] transition-all hover:opacity-90 active:scale-95 disabled:opacity-60">
+        className="inline-flex cursor-pointer items-center justify-center gap-2 self-start rounded-lg bg-[#FFD900] px-6 py-3 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95 disabled:opacity-60">
         <i aria-hidden="true" className="bi bi-stars"></i>
         {enviando ? "Calculando..." : "Calcular chance"}
       </button>
@@ -210,7 +210,7 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
             </span>
             <BarraPontuacao valor={resultado.probabilidade} classe={faixa.barra} limites={resumo?.faixas} />
             <p className="text-sm text-gray-600">
-              Pontuação <strong className="text-[#1A1A1A]">{decimal(resultado.probabilidade)}</strong>.
+              Pontuação <strong className="text-tinta">{decimal(resultado.probabilidade)}</strong>.
               {taxa && <> Nos testes, {porcentagem(taxa.taxa_real)} dos animais nesta faixa foram adotados em até 30 dias.</>}
             </p>
           </div>
@@ -219,7 +219,7 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
               <li className="text-gray-600">Nenhum fator se destacou para este perfil.</li>
             )}
             {resultado.fatores.map((f) => (
-              <li key={f.fator} className="flex justify-between gap-3 rounded-lg bg-white px-3 py-2">
+              <li key={f.fator} className="flex justify-between gap-3 rounded-lg bg-superficie px-3 py-2">
                 <span>{FATORES[f.fator] ?? f.fator}</span>
                 <span className={`font-semibold ${f.impacto > 0 ? "text-green-700" : "text-red-700"}`}>
                   {impacto(f.impacto)}
@@ -248,20 +248,20 @@ export function SobreModelo() {
   const maiorImportancia = Math.max(...(resumo?.importancia.map((i) => i.valor) ?? [1]));
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F2ED]">
+    <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
 
       <main className="mx-auto flex w-full max-w-5xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
         <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-sm text-gray-500">
-          <Link to="/ia/prioridade" className="font-medium hover:text-[#1A1A1A]">
+          <Link to="/ia/prioridade" className="font-medium hover:text-tinta">
             Prioridade de divulgação
           </Link>
           <span className="text-gray-400">&gt;</span>
-          <span className="font-medium text-[#1A1A1A]">Sobre o modelo</span>
+          <span className="font-medium text-tinta">Sobre o modelo</span>
         </nav>
 
-        <section className="flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-[#1A1A1A]">
+        <section className="flex flex-col gap-3 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-tinta">
             <i aria-hidden="true" className="bi bi-stars"></i>
             Sobre o modelo de IA
           </h1>
@@ -279,7 +279,7 @@ export function SobreModelo() {
         </section>
 
         {erro && (
-          <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626]">
+          <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
             {erro}
           </div>
         )}
@@ -323,7 +323,7 @@ export function SobreModelo() {
                   <span className="text-xs text-gray-500">Pontuação {intervalo}</span>
                   {taxa && (
                     <span className="text-sm text-gray-700">
-                      <strong className="text-lg text-[#1A1A1A]">{porcentagem(taxa.taxa_real)}</strong>{" "}
+                      <strong className="text-lg text-tinta">{porcentagem(taxa.taxa_real)}</strong>{" "}
                       foram adotados em 30 dias nos testes
                     </span>
                   )}
@@ -392,9 +392,9 @@ export function SobreModelo() {
           <ul className="flex flex-col gap-2.5">
             {resumo?.importancia.map((i) => (
               <li key={i.feature} className="grid grid-cols-[9rem_1fr_3.5rem] items-center gap-3 text-sm">
-                <span className="text-[#1A1A1A]">{FEATURES[i.feature] ?? i.feature}</span>
+                <span className="text-tinta">{FEATURES[i.feature] ?? i.feature}</span>
                 <div className="h-2.5 rounded-full bg-gray-100">
-                  <div className="h-full rounded-full bg-[#1A1A1A]" style={{ width: `${(i.valor / maiorImportancia) * 100}%` }}></div>
+                  <div className="h-full rounded-full bg-solido" style={{ width: `${(i.valor / maiorImportancia) * 100}%` }}></div>
                 </div>
                 <span className="text-right text-xs text-gray-500">{decimal(i.valor, 3)}</span>
               </li>

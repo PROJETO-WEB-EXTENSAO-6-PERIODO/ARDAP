@@ -93,7 +93,7 @@ const FOTO_TIPOS = ["image/jpeg", "image/png", "image/webp"];
 const FOTO_MAX_BYTES = 5 * 1024 * 1024;
 
 const inputCls =
-  "w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
+  "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
 
 function Toggle({
   checked,
@@ -106,7 +106,7 @@ function Toggle({
 }) {
   return (
     <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-3">
-      <span className="text-sm font-medium text-[#1A1A1A]">{label}</span>
+      <span className="text-sm font-medium text-tinta">{label}</span>
       <button
         type="button"
         role="switch"
@@ -114,12 +114,12 @@ function Toggle({
         aria-label={label}
         onClick={() => onChange(!checked)}
         className={`relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors ${
-          checked ? "bg-[#1A1A1A]" : "bg-gray-200"
+          checked ? "bg-solido" : "bg-gray-200"
         }`}
       >
         <span
-          className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border border-gray-300 bg-white transition-all ${
-            checked ? "translate-x-full border-white" : ""
+          className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border border-gray-300 bg-superficie transition-all ${
+            checked ? "translate-x-full border-superficie" : ""
           }`}
         />
       </button>
@@ -267,7 +267,7 @@ export function Animais() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#EDF2FB]">
+    <div className="flex min-h-screen flex-col bg-pagina-azul">
       <Header />
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
@@ -277,23 +277,23 @@ export function Animais() {
         >
           <Link
             to="/home"
-            className="flex items-center gap-1 font-medium transition-colors hover:text-[#1A1A1A]"
+            className="flex items-center gap-1 font-medium transition-colors hover:text-tinta"
           >
             <i className="bi bi-house text-[16px]"></i>
             <span>Início</span>
           </Link>
           <span className="font-normal text-gray-400">&gt;</span>
-          <Link to="/animais" className="transition-colors hover:text-[#1A1A1A]">
+          <Link to="/animais" className="transition-colors hover:text-tinta">
             Animais
           </Link>
           <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-[#1A1A1A]">
+          <span className="font-medium text-tinta">
             {editando ? "Editar animal" : "Novo animal"}
           </span>
         </nav>
 
-        <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-          <h1 className="text-2xl font-bold leading-tight tracking-tight text-[#1A1A1A]">
+        <section className="rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
+          <h1 className="text-2xl font-bold leading-tight tracking-tight text-tinta">
             {editando ? `Editar Animal nº ${idEdicao}` : "Cadastro de Animal"}
           </h1>
           <p className="text-sm text-gray-500 md:text-base">
@@ -303,21 +303,21 @@ export function Animais() {
         </section>
 
         {formError && (
-          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626]">
+          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
             {formError}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                     <i className="bi bi-person-badge"></i>
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-[#1A1A1A]">
+                    <h2 className="text-lg font-bold text-tinta">
                       1. Identificação
                     </h2>
                     <p className="text-xs text-gray-500 md:text-sm">
@@ -325,7 +325,7 @@ export function Animais() {
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                   Obrigatório
                 </span>
               </div>
@@ -333,11 +333,11 @@ export function Animais() {
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="animal_photo"
                   >
                     Foto do animal{" "}
-                    {!editando && <span className="font-bold text-[#DC2626]">*</span>}
+                    {!editando && <span className="font-bold text-erro">*</span>}
                   </label>
                 </div>
                 <div className="flex items-center gap-4 rounded-xl border border-dashed border-gray-300 p-4">
@@ -368,14 +368,14 @@ export function Animais() {
                       accept={FOTO_TIPOS.join(",")}
                       onChange={(e) => escolherFoto(e.target.files?.[0])}
                       aria-describedby="animal_photo_help"
-                      className="w-full cursor-pointer text-sm text-gray-500 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#1A1A1A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+                      className="w-full cursor-pointer text-sm text-gray-500 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-solido file:px-4 file:py-2 file:text-sm file:font-semibold file:text-sobre-solido"
                     />
                     <p id="animal_photo_help" className="text-xs text-gray-500">
                       JPG, PNG ou WebP, até 5 MB.
                       {editando && " Sem escolher uma nova, a atual é mantida."}
                     </p>
                     {fotoErro && (
-                      <p role="alert" className="text-xs font-medium text-[#DC2626]">
+                      <p role="alert" className="text-xs font-medium text-erro">
                         {fotoErro}
                       </p>
                     )}
@@ -383,7 +383,7 @@ export function Animais() {
                       <button
                         type="button"
                         onClick={removerFoto}
-                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#DC2626] hover:underline"
+                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-erro hover:underline"
                       >
                         <i aria-hidden="true" className="bi bi-trash"></i>
                         Remover foto
@@ -396,7 +396,7 @@ export function Animais() {
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="animal_name"
                   >
                     Nome do Animal
@@ -416,10 +416,10 @@ export function Animais() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="animal_species"
                   >
-                    Espécie <span className="font-bold text-[#DC2626]">*</span>
+                    Espécie <span className="font-bold text-erro">*</span>
                   </label>
                   <div className="relative">
                     <select
@@ -444,7 +444,7 @@ export function Animais() {
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
                     <label
-                      className="text-sm font-semibold text-[#1A1A1A]"
+                      className="text-sm font-semibold text-tinta"
                       htmlFor="animal_breed"
                     >
                       Raça
@@ -485,8 +485,8 @@ export function Animais() {
               </div>
 
               <div className="flex flex-col gap-1.5 pt-1">
-                <span className="text-sm font-semibold text-[#1A1A1A]">
-                  Sexo <span className="font-bold text-[#DC2626]">*</span>
+                <span className="text-sm font-semibold text-tinta">
+                  Sexo <span className="font-bold text-erro">*</span>
                 </span>
                 <div className="grid grid-cols-2 gap-3">
                   {[
@@ -497,7 +497,7 @@ export function Animais() {
                       key={o.value}
                       className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-200 p-2.5 transition-colors hover:bg-gray-50 ${
                         sexo === o.value
-                          ? "border-[#1A1A1A] bg-[#f8f9ff] ring-1 ring-[#1A1A1A]"
+                          ? "border-tinta bg-[#f8f9ff] ring-1 ring-tinta"
                           : ""
                       }`}
                     >
@@ -507,30 +507,30 @@ export function Animais() {
                         value={o.value}
                         checked={sexo === o.value}
                         onChange={(e) => setSexo(e.target.value)}
-                        className="h-4 w-4 accent-[#1A1A1A]"
+                        className="h-4 w-4 accent-tinta"
                       />
-                      <span className="text-sm font-medium text-[#1A1A1A]">
+                      <span className="text-sm font-medium text-tinta">
                         {o.label}
                       </span>
                     </label>
                   ))}
                 </div>
                 {triedSubmit && !sexo && (
-                  <p className="mt-0.5 text-xs text-[#DC2626]">
+                  <p className="mt-0.5 text-xs text-erro">
                     Campo obrigatório
                   </p>
                 )}
               </div>
             </article>
 
-            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                     <i className="bi bi-activity"></i>
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-[#1A1A1A]">
+                    <h2 className="text-lg font-bold text-tinta">
                       2. Características físicas
                     </h2>
                     <p className="text-xs text-gray-500 md:text-sm">
@@ -538,7 +538,7 @@ export function Animais() {
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                   Opcional
                 </span>
               </div>
@@ -547,7 +547,7 @@ export function Animais() {
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
                     <label
-                      className="text-sm font-semibold text-[#1A1A1A]"
+                      className="text-sm font-semibold text-tinta"
                       htmlFor="age_years"
                     >
                       Idade estimada
@@ -572,7 +572,7 @@ export function Animais() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="size"
                   >
                     Porte
@@ -595,7 +595,7 @@ export function Animais() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="coat_color"
                   >
                     Cor do pelo
@@ -611,7 +611,7 @@ export function Animais() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="weight"
                   >
                     Peso
@@ -635,20 +635,20 @@ export function Animais() {
               </div>
             </article>
 
-            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                     <i className="bi bi-heart-pulse"></i>
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-[#1A1A1A]">3. Saúde</h2>
+                    <h2 className="text-lg font-bold text-tinta">3. Saúde</h2>
                     <p className="text-xs text-gray-500 md:text-sm">
                       Triagem veterinária e tratamentos em curso
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                   Saúde
                 </span>
               </div>
@@ -679,7 +679,7 @@ export function Animais() {
               {medicacao && (
                 <div className="flex flex-col gap-1.5">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="medication_details"
                   >
                     Descrição da medicação
@@ -696,14 +696,14 @@ export function Animais() {
               )}
             </article>
 
-            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                     <i className="bi bi-geo-alt"></i>
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-[#1A1A1A]">
+                    <h2 className="text-lg font-bold text-tinta">
                       4. Origem e observações
                     </h2>
                     <p className="text-xs text-gray-500 md:text-sm">
@@ -711,7 +711,7 @@ export function Animais() {
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                   Histórico
                 </span>
               </div>
@@ -719,7 +719,7 @@ export function Animais() {
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="rescue_origin"
                   >
                     Origem do resgate
@@ -739,7 +739,7 @@ export function Animais() {
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="temperament"
                   >
                     Temperamento
@@ -766,7 +766,7 @@ export function Animais() {
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="observations"
                   >
                     Observações
@@ -785,12 +785,12 @@ export function Animais() {
             </article>
           </div>
 
-          <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm ${
+          <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm ${
               editando ? "sm:grid-cols-3" : "sm:grid-cols-2"
             }`}>
             <Link
               to={cancelarPara}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-white px-6 py-3 text-center text-sm font-medium text-[#1A1A1A] transition-all hover:bg-gray-50 active:scale-95"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-superficie px-6 py-3 text-center text-sm font-medium text-tinta transition-all hover:bg-gray-50 active:scale-95"
             >
               Cancelar
             </Link>
@@ -808,18 +808,18 @@ export function Animais() {
             <button
               type="submit"
               disabled={saving}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-[#1A1A1A] shadow-sm transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-sobre-ouro shadow-sm transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
             >
               <span>{saving ? "Salvando..." : editando ? "Salvar alterações" : "Cadastrar Animal"}</span>
               {!saving && (
-                <i className="bi bi-arrow-right text-[18px] text-[#1A1A1A]"></i>
+                <i className="bi bi-arrow-right text-[18px] text-tinta"></i>
               )}
             </button>
           </div>
         </form>
       </main>
 
-      <footer className="mt-auto w-full border-t bg-white">
+      <footer className="mt-auto w-full border-t bg-superficie">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 md:flex-row md:px-8">
           <div className="flex flex-col items-center gap-1 text-center md:flex-row md:text-left">
             <span className="text-xs font-bold">ARDAP • Paulo Afonso/BA</span>
@@ -829,11 +829,11 @@ export function Animais() {
             </span>
           </div>
           <nav className="flex items-center gap-4 text-xs text-gray-500">
-            <span className="transition-colors hover:text-[#6f5d00]">
+            <span className="transition-colors hover:text-ouro">
               Políticas de Segurança
             </span>
             <span className="text-gray-300">•</span>
-            <span className="transition-colors hover:text-[#6f5d00]">
+            <span className="transition-colors hover:text-ouro">
               Manual do Voluntário
             </span>
           </nav>

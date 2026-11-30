@@ -23,12 +23,17 @@ const TIPOS = [
 
 const EIXO = { fontSize: 11, fill: TINTA.secundaria };
 
+/** Fundo suave na cor do tipo; funciona com cor em variavel CSS. */
+function tom(cor: string, porcento: number) {
+  return `color-mix(in srgb, ${cor} ${porcento}%, transparent)`;
+}
+
 function Bloco({ titulo, subtitulo, children }: { titulo: string; subtitulo?: string; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-black/5 bg-[#FBFBF9] p-4">
+    <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-borda-leve bg-[#FBFBF9] p-4">
       <div>
-        <p className="text-[13px] font-bold text-[#191919]">{titulo}</p>
-        {subtitulo && <p className="mt-0.5 text-[11px] text-[#666666]">{subtitulo}</p>}
+        <p className="text-[13px] font-bold text-tinta">{titulo}</p>
+        {subtitulo && <p className="mt-0.5 text-[11px] text-suave">{subtitulo}</p>}
       </div>
       {children}
     </div>
@@ -49,16 +54,16 @@ function Indicador({
   variacao?: ReactNode;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-black/5 bg-white p-3.5 shadow-sm">
+    <div className="flex items-start gap-3 rounded-xl border border-borda-leve bg-superficie p-3.5 shadow-sm">
       <span
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[17px]"
-        style={{ backgroundColor: cor ? `${cor}26` : "#F1F1EE", color: cor ? TINTA.primaria : "#666666" }}
+        style={{ backgroundColor: cor ? tom(cor, 15) : "var(--color-gray-100)", color: cor ? TINTA.primaria : TINTA.secundaria }}
       >
         <i className={`bi ${icone}`}></i>
       </span>
       <div className="min-w-0">
-        <p className="text-2xl font-bold leading-none text-[#191919]">{numero(valor)}</p>
-        <p className="mt-1 text-[11px] text-[#666666]">{rotulo}</p>
+        <p className="text-2xl font-bold leading-none text-tinta">{numero(valor)}</p>
+        <p className="mt-1 text-[11px] text-suave">{rotulo}</p>
         {variacao && <div className="mt-1">{variacao}</div>}
       </div>
     </div>
@@ -121,7 +126,7 @@ function Ritmo({ painel, onAproximar }: { painel: Painel; onAproximar: (inicio: 
           />
           <YAxis allowDecimals={false} tick={EIXO} tickLine={false} axisLine={false} width={28} />
           <Tooltip
-            cursor={{ fill: "rgba(25,25,25,0.05)" }}
+            cursor={{ fill: TINTA.cursor }}
             content={({ active, payload }) => {
               const p = payload?.[0]?.payload as (typeof dados)[number] | undefined;
               if (!active || !p) return null;
@@ -166,10 +171,10 @@ function Bairros({ itens }: { itens: Painel["procedimentos"]["porBairro"] }) {
         return (
           <li
             key={item.rotulo}
-            className="grid grid-cols-[minmax(0,8.5rem)_1fr_2.5rem] items-center gap-3 rounded-md px-1 py-0.5 hover:bg-white"
+            className="grid grid-cols-[minmax(0,8.5rem)_1fr_2.5rem] items-center gap-3 rounded-md px-1 py-0.5 hover:bg-superficie"
             title={`${item.rotulo}: ${item.castracoes} castrações e ${item.cirurgias} cirurgias`}
           >
-            <span className={`truncate text-xs ${secundario ? "italic text-[#666666]" : "text-[#333]"}`}>
+            <span className={`truncate text-xs ${secundario ? "italic text-suave" : "text-media"}`}>
               {item.rotulo}
             </span>
             <span className="flex h-2.5 gap-0.5" style={{ width: `${(item.total / maximo) * 100}%` }}>
@@ -180,14 +185,14 @@ function Bairros({ itens }: { itens: Painel["procedimentos"]["porBairro"] }) {
                     className="h-full first:rounded-l-[2px] last:rounded-r-[4px]"
                     style={{
                       flexGrow: item[t.chave],
-                      backgroundColor: secundario ? "#c2c2c2" : t.cor,
+                      backgroundColor: secundario ? TINTA.neutro : t.cor,
                       minWidth: 3,
                     }}
                   ></span>
                 ) : null,
               )}
             </span>
-            <span className="text-right text-xs font-bold tabular-nums text-[#191919]">{numero(item.total)}</span>
+            <span className="text-right text-xs font-bold tabular-nums text-tinta">{numero(item.total)}</span>
           </li>
         );
       })}
@@ -207,11 +212,11 @@ function Especies({ painel }: { painel: Painel }) {
         return (
           <div key={t.chave} className="flex flex-col gap-1.5">
             <div className="flex items-baseline justify-between text-xs">
-              <span className="flex items-center gap-1.5 font-semibold text-[#191919]">
+              <span className="flex items-center gap-1.5 font-semibold text-tinta">
                 <span className="h-2 w-2 rounded-full" style={{ backgroundColor: t.cor }}></span>
                 {t.plural}
               </span>
-              <span className="text-[#666666]">{numero(total)} no período</span>
+              <span className="text-suave">{numero(total)} no período</span>
             </div>
             {total === 0 ? (
               <span className="h-2 rounded-full bg-[#EDEDEA]"></span>
@@ -229,10 +234,10 @@ function Especies({ painel }: { painel: Painel }) {
                 )}
               </span>
             )}
-            <span className="flex flex-wrap gap-x-3 text-[11px] text-[#666666]">
+            <span className="flex flex-wrap gap-x-3 text-[11px] text-suave">
               {especies.map((e) => (
                 <span key={e.chave}>
-                  <b className="font-semibold text-[#191919]">{numero(dados[e.chave])}</b>{" "}
+                  <b className="font-semibold text-tinta">{numero(dados[e.chave])}</b>{" "}
                   {e.plural.toLowerCase()}
                 </span>
               ))}
@@ -251,7 +256,7 @@ function Tabela({ itens }: { itens: Painel["procedimentos"]["ultimos"] }) {
     <div className="overflow-x-auto">
       <table className="w-full text-left text-xs">
         <thead>
-          <tr className="text-[11px] uppercase tracking-wide text-[#666666]">
+          <tr className="text-[11px] uppercase tracking-wide text-suave">
             <th className="pb-2 pr-3 font-semibold">Animal</th>
             <th className="px-3 pb-2 font-semibold">Tipo</th>
             <th className="hidden px-3 pb-2 font-semibold md:table-cell">Procedimento</th>
@@ -268,11 +273,11 @@ function Tabela({ itens }: { itens: Painel["procedimentos"]["ultimos"] }) {
                 <td className="py-2 pr-3">
                   <Link
                     to={`/${item.rota}/${item.id}`}
-                    className="flex items-center gap-2.5 font-semibold text-[#191919]"
+                    className="flex items-center gap-2.5 font-semibold text-tinta"
                   >
                     <span
                       className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold"
-                      style={{ backgroundColor: `${tipo.cor}33` }}
+                      style={{ backgroundColor: tom(tipo.cor, 20) }}
                     >
                       {item.animal.slice(0, 1).toUpperCase()}
                     </span>
@@ -281,17 +286,17 @@ function Tabela({ itens }: { itens: Painel["procedimentos"]["ultimos"] }) {
                 </td>
                 <td className="px-3 py-2">
                   <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold text-[#191919]"
-                    style={{ backgroundColor: `${tipo.cor}26` }}
+                    className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold text-tinta"
+                    style={{ backgroundColor: tom(tipo.cor, 15) }}
                   >
                     <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: tipo.cor }}></span>
                     {tipo.rotulo}
                   </span>
                 </td>
-                <td className="hidden max-w-[200px] truncate px-3 py-2 text-[#444] md:table-cell">{item.procedimento}</td>
-                <td className="hidden max-w-[160px] truncate px-3 py-2 text-[#444] sm:table-cell">{item.tutor}</td>
-                <td className="hidden max-w-[140px] truncate px-3 py-2 text-[#444] lg:table-cell">{item.bairro}</td>
-                <td className="whitespace-nowrap py-2 pl-3 text-right tabular-nums text-[#666666]">
+                <td className="hidden max-w-[200px] truncate px-3 py-2 text-media md:table-cell">{item.procedimento}</td>
+                <td className="hidden max-w-[160px] truncate px-3 py-2 text-media sm:table-cell">{item.tutor}</td>
+                <td className="hidden max-w-[140px] truncate px-3 py-2 text-media lg:table-cell">{item.bairro}</td>
+                <td className="whitespace-nowrap py-2 pl-3 text-right tabular-nums text-suave">
                   {dataLonga(item.data)}
                 </td>
               </tr>

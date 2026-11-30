@@ -57,7 +57,7 @@ export function Login() {
 
         <form
           onSubmit={handleSubmit}
-          className="mt-6 w-full max-w-md rounded-xl border-t-4 border-[#FFD900] bg-white p-8 shadow"
+          className="mt-6 w-full max-w-md rounded-xl border-t-4 border-[#FFD900] bg-superficie p-8 shadow"
         >
           <h2 className="text-lg font-bold">Bem-vindo!</h2>
           <p className="text-sm text-gray-500">
@@ -67,14 +67,14 @@ export function Login() {
           {sessaoExpirada && !error && (
             <p
               role="status"
-              className="mt-4 rounded-lg bg-[#FFF9DB] px-3 py-2 text-sm font-medium text-[#6f5d00]"
+              className="mt-4 rounded-lg bg-[#FFF9DB] px-3 py-2 text-sm font-medium text-ouro"
             >
               Sua sessão expirou. Entre novamente.
             </p>
           )}
 
           {error && (
-            <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-[#DC2626]">
+            <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-erro">
               {error}
             </p>
           )}
@@ -82,7 +82,7 @@ export function Login() {
           <label className="mt-5 block text-sm font-semibold" htmlFor="email">
             E-mail
           </label>
-          <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 text-gray-500 focus-within:border-[#1A1A1A]">
+          <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 text-gray-500 focus-within:border-tinta">
             <i className="bi bi-envelope"></i>
             <input
               id="email"
@@ -91,7 +91,7 @@ export function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="seu@email.com"
-              className="w-full py-2 text-[#1F2937] outline-none placeholder:text-gray-400"
+              className="w-full py-2 text-tinta outline-none placeholder:text-gray-400"
             />
           </div>
 
@@ -101,7 +101,7 @@ export function Login() {
           >
             Senha de acesso
           </label>
-          <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 text-gray-500 focus-within:border-[#1A1A1A]">
+          <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 text-gray-500 focus-within:border-tinta">
             <i className="bi bi-key"></i>
             <input
               id="password"
@@ -110,7 +110,7 @@ export function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••"
-              className="w-full py-2 text-[#1F2937] outline-none placeholder:text-gray-400"
+              className="w-full py-2 text-tinta outline-none placeholder:text-gray-400"
             />
             <button
               type="button"
@@ -127,11 +127,11 @@ export function Login() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-[#1A1A1A] py-3 font-bold text-white disabled:opacity-60"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-solido py-3 font-bold text-sobre-solido disabled:opacity-60"
           >
             {loading ? "Entrando..." : "Entrar no Sistema"}
             {!loading && (
-              <i className="bi bi-arrow-right text-[#FFD900]"></i>
+              <i className="bi bi-arrow-right text-[#FFD900] dark:text-sobre-solido"></i>
             )}
           </button>
         </form>

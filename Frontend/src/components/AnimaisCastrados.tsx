@@ -36,13 +36,13 @@ export function AnimaisCastrados({
         role="alert"
         className="flex flex-col items-center gap-4 rounded-2xl border border-red-200 bg-red-50 p-10 text-center"
       >
-        <p className="text-sm font-bold text-[#DC2626]">
+        <p className="text-sm font-bold text-erro">
           Não foi possível carregar os animais castrados.
         </p>
         <button
           type="button"
           onClick={() => void carregar()}
-          className="cursor-pointer rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white transition-all active:scale-95"
+          className="cursor-pointer rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido transition-all active:scale-95"
         >
           Tentar novamente
         </button>
@@ -74,9 +74,9 @@ export function AnimaisCastrados({
         {animais.length === 1 ? "animal castrado" : "animais castrados"} sem termo no sistema.
       </p>
       {visiveis.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-gray-300 bg-superficie p-12 text-center">
           <i aria-hidden="true" className="bi bi-scissors text-4xl text-gray-400"></i>
-          <p className="mt-3 font-bold text-[#1A1A1A]">
+          <p className="mt-3 font-bold text-tinta">
             {animais.length === 0 ? "Nenhum animal castrado sem termo" : "Nenhum animal encontrado"}
           </p>
         </div>

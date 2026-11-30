@@ -28,8 +28,8 @@ function tabelaDeRankings(grupos: Array<{ nome: string; itens: ItemRanking[] }>)
 function Numero({ valor, rotulo }: { valor: number; rotulo: string }) {
   return (
     <div className="rounded-xl bg-[#F6F6F3] px-3 py-2">
-      <p className="text-lg font-bold text-[#191919]">{numero(valor)}</p>
-      <p className="text-[11px] text-[#666666]">{rotulo}</p>
+      <p className="text-lg font-bold text-tinta">{numero(valor)}</p>
+      <p className="text-[11px] text-suave">{rotulo}</p>
     </div>
   );
 }
@@ -85,7 +85,7 @@ export function Painel() {
         {erro ? (
           <ErroPainel mensagem={erro} onTentar={() => setVersao((v) => v + 1)} />
         ) : (
-          <div className="flex items-center justify-center gap-3 py-20 text-sm text-[#666666]">
+          <div className="flex items-center justify-center gap-3 py-20 text-sm text-suave">
             <span className="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-[#1A1A1A]"></span>
             Carregando o painel...
           </div>
@@ -232,7 +232,7 @@ export function Painel() {
           </Cartao>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-black/5 bg-white px-5 py-3 text-xs text-[#666666] shadow-sm">
+        <footer className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-borda-leve bg-superficie px-5 py-3 text-xs text-suave shadow-sm">
           <span className="flex items-center gap-2">
             <i className="bi bi-clock-history"></i>
             Atualizado em {new Date(dados.geradoEm).toLocaleString("pt-BR")}
@@ -254,7 +254,7 @@ function ErroPainel({ mensagem, onTentar }: { mensagem: string; onTentar: () => 
       <button
         type="button"
         onClick={onTentar}
-        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#1A1A1A] px-3 py-2 text-xs font-semibold text-white"
+        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-solido px-3 py-2 text-xs font-semibold text-sobre-solido"
       >
         <i className="bi bi-arrow-clockwise"></i>
         Tentar novamente
