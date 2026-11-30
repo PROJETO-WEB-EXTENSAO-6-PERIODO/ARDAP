@@ -13,6 +13,7 @@ from app.models.user import User
 
 class Eutanasia(Base):
     __tablename__ = "eutanasia"
+    CAMPOS_ASSINATURA = ("assinatura_responsavel",)
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 

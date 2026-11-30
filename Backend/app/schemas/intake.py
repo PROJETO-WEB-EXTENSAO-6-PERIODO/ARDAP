@@ -1,7 +1,8 @@
 from datetime import date, datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, computed_field
 
+from app.core import assinaturas
 from app.schemas.animal import AnimalResumoOut
 from app.schemas.user import AutorOut
 
@@ -31,8 +32,8 @@ class SupatasIntakeIn(BaseModel):
     recebido_por: str | None = Field(default=None, max_length=150)
     data_recebimento: date | None = None
     cpf_responsavel_supatas: str | None = Field(default=None, max_length=20)
-    assinatura_responsavel_supatas: str | None = None
-    assinatura_recebimento_ardap: str | None = None
+    assinatura_responsavel_supatas: assinaturas.CampoAssinatura = None
+    assinatura_recebimento_ardap: assinaturas.CampoAssinatura = None
 
 
 class SupatasIntakeOut(BaseModel):
@@ -60,6 +61,16 @@ class SupatasIntakeOut(BaseModel):
     cpf_responsavel_supatas: str | None
     assinatura_responsavel_supatas: str | None
     assinatura_recebimento_ardap: str | None
+
+    @computed_field
+    @property
+    def assinatura_responsavel_supatas_url(self) -> str | None:
+        return assinaturas.url(self.assinatura_responsavel_supatas)
+
+    @computed_field
+    @property
+    def assinatura_recebimento_ardap_url(self) -> str | None:
+        return assinaturas.url(self.assinatura_recebimento_ardap)
 
     class Config:
         from_attributes = True

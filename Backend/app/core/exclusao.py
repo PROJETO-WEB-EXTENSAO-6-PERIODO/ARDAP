@@ -5,6 +5,7 @@ from sqlalchemy import delete, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core import assinaturas
 from app.models.adocao import Adocao
 from app.models.animal import Animal
 from app.models.castracao import Castracao
@@ -30,6 +31,7 @@ COM_AUTORIA = [
 
 
 def excluir_registro(db: Session, registro) -> None:
+    arquivos = assinaturas.chaves(registro)
     try:
         db.delete(registro)
         db.commit()
@@ -39,17 +41,24 @@ def excluir_registro(db: Session, registro) -> None:
             status_code=status.HTTP_409_CONFLICT,
             detail="Não é possível excluir: existem registros vinculados.",
         ) from erro
+    assinaturas.apagar(arquivos)
 
 
 def excluir_animal(db: Session, animal: Animal) -> None:
     """Exclui o animal e todos os formularios dele, na mesma transacao."""
+    arquivos: list[str] = []
     for modelo, _ in COM_ANIMAL:
+        campos = [getattr(modelo, c) for c in getattr(modelo, "CAMPOS_ASSINATURA", ())]
+        if campos:
+            linhas = db.execute(select(*campos).where(modelo.animal_id == animal.id))
+            arquivos.extend(valor for linha in linhas for valor in linha)
         db.execute(
             delete(modelo)
             .where(modelo.animal_id == animal.id)
             .execution_options(synchronize_session=False)
         )
     excluir_registro(db, animal)
+    assinaturas.apagar(arquivos)
 
 
 def validar_exclusao_usuario(db: Session, user: User) -> None:

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { isAxiosError } from "axios";
 import { Link, useParams } from "react-router-dom";
 import { Autorias } from "../components/Autoria";
+import { VerAssinatura } from "../components/CampoAssinatura";
 import { FotoAnimal } from "../components/FotoAnimal";
 import { Header } from "../components/Header";
 import {
@@ -25,6 +26,25 @@ function Campo({ label, valor }: { label: string; valor: string | null }) {
         }`}
       >
         {valor || "Não informado"}
+      </dd>
+    </div>
+  );
+}
+
+function Assinatura({
+  label,
+  valor,
+  url,
+}: {
+  label: string;
+  valor: string | null;
+  url: string | null;
+}) {
+  return (
+    <div className="flex min-w-0 flex-col gap-1">
+      <dt className="text-xs font-semibold text-gray-500">{label}</dt>
+      <dd className="flex h-32 items-center justify-center rounded-xl border border-gray-200 bg-white p-2">
+        <VerAssinatura valor={valor} url={url} descricao={label} />
       </dd>
     </div>
   );
@@ -201,9 +221,22 @@ function Detalhes({ adocao }: { adocao: TermoAdocao }) {
           />
           <Resposta label="Aceitou o termo de adoção" valor={adocao.aceite_termo} />
         </dl>
-        <dl className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <Campo label="Assinatura do adotante" valor={adocao.assinatura_adotante} />
-          <Campo label="Assinatura da ARDAP" valor={adocao.assinatura_ardap} />
+        <dl className="grid grid-cols-1 gap-5">
+          <Campo label="Relatório / Observações" valor={adocao.observacoes} />
+        </dl>
+        <dl className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <Assinatura
+            label="Assinatura do adotante"
+            valor={adocao.assinatura_adotante}
+            url={adocao.assinatura_adotante_url}
+          />
+          <Assinatura
+            label="Assinatura da ARDAP"
+            valor={adocao.assinatura_ardap}
+            url={adocao.assinatura_ardap_url}
+          />
+        </dl>
+        <dl className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Campo label="Local" valor={adocao.local_assinatura} />
           <Campo label="Data" valor={formatarData(adocao.data_assinatura)} />
         </dl>

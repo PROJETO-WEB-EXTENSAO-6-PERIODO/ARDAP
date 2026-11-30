@@ -24,7 +24,8 @@ copy .env.example .env   # preencha DB_* e SECRET_KEY
 uvicorn app.main:app --reload
 ```
 
-Banco que já existia: executar `db/alter_hipossuficiencia_anexos.sql`.
+Banco que já existia: executar `db/alter_hipossuficiencia_anexos.sql` e
+`db/alter_assinaturas.sql`.
 
 ## Produção
 

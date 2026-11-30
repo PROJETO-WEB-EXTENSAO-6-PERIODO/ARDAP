@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core import armazenamento
+from app.core import armazenamento, assinaturas
 from app.core.database import get_db
 from app.core.deps import get_current_user
 from app.core.edicao import editar_registro
@@ -67,6 +67,11 @@ def create_hipossuficiencia(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
+    with assinaturas.gravando(data, Hipossuficiencia.CAMPOS_ASSINATURA) as data:
+        return _criar_hipossuficiencia(db, data, user)
+
+
+def _criar_hipossuficiencia(db: Session, data: HipossuficienciaIn, user: User):
     anexos = _salvar_anexos(data.anexos_novos)
     paths = [a.path for a in anexos]
     hipossuficiencia = Hipossuficiencia(

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { isAxiosError } from "axios";
 import { Link } from "react-router-dom";
 import { BotaoExcluir } from "../components/BotaoExcluir";
+import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { Header } from "../components/Header";
 import { SeletorAnimal, rotuloEspecie, type AnimalResumo, type AnimalVinculado } from "../components/SeletorAnimal";
@@ -97,6 +98,7 @@ export function Castracao() {
 
   const [aceite, setAceite] = useState(false);
   const [assinatura, setAssinatura] = useState("");
+  const [urlAssinatura, setUrlAssinatura] = useState<string | null>(null);
   const [localAssinatura, setLocalAssinatura] = useState("");
   const [dataAssinatura, setDataAssinatura] = useState("");
 
@@ -139,6 +141,7 @@ export function Castracao() {
     setProcedimento("");
     setAceite(false);
     setAssinatura("");
+    setUrlAssinatura(null);
     setDataAssinatura(hojeISO());
     setTriedSubmit(false);
     setFormError("");
@@ -163,6 +166,7 @@ export function Castracao() {
     setProcedimento(d.procedimento ?? "");
     setAceite(true);
     setAssinatura(d.assinatura_responsavel ?? "");
+    setUrlAssinatura(d.assinatura_responsavel_url ?? null);
     setLocalAssinatura(d.local_assinatura ?? "");
     setDataAssinatura(d.data_assinatura ?? "");
   }
@@ -186,8 +190,8 @@ export function Castracao() {
       setFormError("É necessário aceitar o termo de consentimento.");
       return;
     }
-    if (!assinatura.trim()) {
-      setFormError("Informe a assinatura do responsável.");
+    if (!assinatura) {
+      setFormError("O responsável precisa assinar o termo.");
       return;
     }
 
@@ -210,7 +214,7 @@ export function Castracao() {
         pelagem: pelagem.trim() || null,
         sexo: sexo || null,
         procedimento: procedimento.trim() || null,
-        assinatura_responsavel: assinatura.trim() || null,
+        assinatura_responsavel: assinatura || null,
         local_assinatura: localAssinatura.trim() || null,
         data_assinatura: dataAssinatura || null,
       });
@@ -563,20 +567,16 @@ export function Castracao() {
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">
-                  Assinatura do responsável{" "}
-                  <span className="font-bold text-[#DC2626]">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={assinatura}
-                  onChange={(e) => setAssinatura(e.target.value)}
-                  className={inputCls}
+              <div className="sm:col-span-2">
+                <CampoAssinatura
+                  rotulo="Assinatura do responsável"
+                  valor={assinatura}
+                  onChange={setAssinatura}
+                  urlSalva={urlAssinatura}
+                  obrigatorio
+                  invalido={triedSubmit && !assinatura}
+                  funcionario
                 />
-                {triedSubmit && !assinatura.trim() && (
-                  <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>
-                )}
               </div>
 
               <div className="flex flex-col gap-1.5">

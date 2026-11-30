@@ -11,6 +11,7 @@ import { Eutanasia } from "./pages/Eutanasia";
 import { Hipossuficiencia } from "./pages/Hipossuficiencia";
 import { Home } from "./pages/Home";
 import { Login } from "./pages/Login";
+import { MinhaAssinatura } from "./pages/MinhaAssinatura";
 import { Modulos } from "./pages/Modulos";
 import { Relatorios } from "./pages/Relatorios";
 import { UsuarioForm } from "./pages/UsuarioForm";
@@ -100,6 +101,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <SobreModelo />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/minha-assinatura"
+            element={
+              <ProtectedRoute>
+                <MinhaAssinatura />
               </ProtectedRoute>
             }
           />

@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
+from app.core import assinaturas
 from app.core.animal_vinculo import validar_animal, validar_nao_adotado
 from app.core.database import get_db
 from app.core.deps import get_current_user
@@ -37,7 +38,16 @@ def create_adocao(
 ):
     validar_animal(db, data.animal_id)
     validar_nao_adotado(db, data.animal_id)
-    adocao = Adocao(
+    with assinaturas.gravando(data, Adocao.CAMPOS_ASSINATURA) as data:
+        adocao = _novo_termo(data, user)
+        db.add(adocao)
+        db.commit()
+    db.refresh(adocao)
+    return adocao
+
+
+def _novo_termo(data: AdocaoIn, user: User) -> Adocao:
+    return Adocao(
         animal_id=data.animal_id,
         funcionario_id=user.id,
         especie_adocao=data.especie_adocao,
@@ -70,15 +80,12 @@ def create_adocao(
         ciencia_vacinacao=data.ciencia_vacinacao,
         aceite_declaracao=data.aceite_declaracao,
         aceite_termo=data.aceite_termo,
+        observacoes=data.observacoes,
         assinatura_adotante=data.assinatura_adotante,
         assinatura_ardap=data.assinatura_ardap,
         local_assinatura=data.local_assinatura,
         data_assinatura=data.data_assinatura,
     )
-    db.add(adocao)
-    db.commit()
-    db.refresh(adocao)
-    return adocao
 
 
 @router.get("/adocoes", response_model=list[AdocaoOut])

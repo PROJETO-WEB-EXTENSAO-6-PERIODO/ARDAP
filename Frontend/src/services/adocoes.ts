@@ -41,8 +41,11 @@ export interface TermoAdocao {
   ciencia_vacinacao: boolean;
   aceite_declaracao: boolean;
   aceite_termo: boolean;
+  observacoes: string | null;
   assinatura_adotante: string | null;
+  assinatura_adotante_url: string | null;
   assinatura_ardap: string | null;
+  assinatura_ardap_url: string | null;
   local_assinatura: string | null;
   data_assinatura: string | null;
   created_at: string | null;

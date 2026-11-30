@@ -12,7 +12,8 @@ export type Registro = {
 
 export type Item =
   | { label: string; texto: string | null }
-  | { label: string; resposta: boolean };
+  | { label: string; resposta: boolean }
+  | { label: string; assinatura: string | null; url: string | null };
 
 export interface Secao {
   icone: string;
@@ -46,6 +47,10 @@ function campo(r: Registro, label: string, chave: string): Item {
 
 function data(r: Registro, label: string, chave: string): Item {
   return { label, texto: formatarData(txt(r, chave)) };
+}
+
+function assinatura(r: Registro, label: string, chave: string): Item {
+  return { label, assinatura: txt(r, chave), url: txt(r, `${chave}_url`) };
 }
 
 function resposta(r: Registro, label: string, chave: string): Item {
@@ -159,7 +164,7 @@ function procedimentoCirurgico(
         titulo: "Procedimento e autorização",
         itens: [
           campo(r, "Procedimento", "procedimento"),
-          campo(r, "Assinatura do responsável", "assinatura_responsavel"),
+          assinatura(r, "Assinatura do responsável", "assinatura_responsavel"),
           campo(r, "Local", "local_assinatura"),
           data(r, "Data", "data_assinatura"),
         ],
@@ -226,10 +231,10 @@ export const MODULOS_REGISTRO: ModuloRegistro[] = [
         titulo: "Assinaturas e recebimento",
         itens: [
           { label: "CPF do responsável SUPATAS", texto: formatarCpf(txt(r, "cpf_responsavel_supatas")) },
-          campo(r, "Assinatura SUPATAS", "assinatura_responsavel_supatas"),
+          assinatura(r, "Assinatura SUPATAS", "assinatura_responsavel_supatas"),
           campo(r, "Recebido por", "recebido_por"),
           data(r, "Data do recebimento", "data_recebimento"),
-          campo(r, "Assinatura ARDAP", "assinatura_recebimento_ardap"),
+          assinatura(r, "Assinatura ARDAP", "assinatura_recebimento_ardap"),
         ],
       },
     ],
@@ -303,7 +308,7 @@ export const MODULOS_REGISTRO: ModuloRegistro[] = [
         icone: "bi-pen",
         titulo: "Assinatura",
         itens: [
-          campo(r, "Assinatura do representante", "assinatura_representante"),
+          assinatura(r, "Assinatura do representante", "assinatura_representante"),
           campo(r, "Local", "local_declaracao"),
           data(r, "Data", "data_declaracao"),
 
@@ -365,7 +370,7 @@ export const MODULOS_REGISTRO: ModuloRegistro[] = [
         titulo: "Autorização",
         itens: [
           resposta(r, "Aceitou o termo de consentimento", "declaracao_aceite"),
-          campo(r, "Assinatura do responsável", "assinatura_responsavel"),
+          assinatura(r, "Assinatura do responsável", "assinatura_responsavel"),
           campo(r, "Local", "local_declaracao"),
           data(r, "Data", "data_declaracao"),
         ],

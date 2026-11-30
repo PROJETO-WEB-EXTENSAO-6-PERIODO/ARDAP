@@ -9,6 +9,7 @@ from app.core.database import Base
 
 class User(Base):
     __tablename__ = "users"
+    CAMPOS_ASSINATURA = ("assinatura_path",)
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     first_name: Mapped[str] = mapped_column(String(100))
@@ -18,6 +19,7 @@ class User(Base):
     role: Mapped[str] = mapped_column(
         Enum("admin", "funcionario", name="role_enum"), default="funcionario"
     )
+    assinatura_path: Mapped[str | None] = mapped_column(String(255), nullable=True)
     funcionario_id: Mapped[int | None] = mapped_column(nullable=True)
     alterado_por_id: Mapped[int | None] = mapped_column(nullable=True)
     funcionario: Mapped["User | None"] = relationship(

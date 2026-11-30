@@ -2,8 +2,9 @@
 
 from datetime import date, datetime
 
-from pydantic import Base64Bytes, BaseModel, Field
+from pydantic import Base64Bytes, BaseModel, Field, computed_field
 
+from app.core import assinaturas
 from app.schemas.user import AutorOut
 
 
@@ -26,7 +27,7 @@ class HipossuficienciaCampos(BaseModel):
     local_declaracao: str | None = Field(default=None, max_length=100)
     data_declaracao: date | None = None
 
-    assinatura_representante: str | None = None
+    assinatura_representante: assinaturas.CampoAssinatura = None
 
 
 class AnexoIn(BaseModel):
@@ -73,6 +74,11 @@ class HipossuficienciaOut(BaseModel):
     assinatura_representante: str | None
     anexo_documentos: str | None
     anexos: list[AnexoOut]
+
+    @computed_field
+    @property
+    def assinatura_representante_url(self) -> str | None:
+        return assinaturas.url(self.assinatura_representante)
 
     class Config:
         from_attributes = True

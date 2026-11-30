@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BotaoExcluir } from "../components/BotaoExcluir";
+import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { Header } from "../components/Header";
 import { SeletorAnimal, type AnimalResumo } from "../components/SeletorAnimal";
@@ -82,8 +83,11 @@ export function Adocao() {
 
   const [aceiteDeclaracao, setAceiteDeclaracao] = useState(false);
   const [aceiteTermo, setAceiteTermo] = useState(false);
+  const [observacoes, setObservacoes] = useState("");
   const [assinaturaAdotante, setAssinaturaAdotante] = useState("");
+  const [urlAssinaturaAdotante, setUrlAssinaturaAdotante] = useState<string | null>(null);
   const [assinaturaArdap, setAssinaturaArdap] = useState("");
+  const [urlAssinaturaArdap, setUrlAssinaturaArdap] = useState<string | null>(null);
   const [localAssinatura, setLocalAssinatura] = useState("");
   const [dataAssinatura, setDataAssinatura] = useState("");
 
@@ -97,7 +101,7 @@ export function Adocao() {
     if (!animal) missingRequired.push("Animal adotado");
     if (!nomeAdotante.trim()) missingRequired.push("Nome do adotante");
     if (!enderecoResidencial.trim()) missingRequired.push("Endereço residencial");
-    if (!assinaturaAdotante.trim()) missingRequired.push("Assinatura do adotante");
+    if (!assinaturaAdotante) missingRequired.push("Assinatura do adotante");
     if (!aceiteDeclaracao) missingRequired.push("Aceite da declaração");
     if (!aceiteTermo) missingRequired.push("Aceite do termo de adoção");
   }
@@ -138,8 +142,11 @@ export function Adocao() {
     setLocalNaCasa("");
     setAceiteDeclaracao(false);
     setAceiteTermo(false);
+    setObservacoes("");
     setAssinaturaAdotante("");
+    setUrlAssinaturaAdotante(null);
     setAssinaturaArdap("");
+    setUrlAssinaturaArdap(null);
     setDataAssinatura(hojeISO());
     setTriedSubmit(false);
     setFormError("");
@@ -210,8 +217,11 @@ export function Adocao() {
     setLocalNaCasa(d.local_na_casa ?? "");
     setAceiteDeclaracao(d.aceite_declaracao === true);
     setAceiteTermo(d.aceite_termo === true);
+    setObservacoes(d.observacoes ?? "");
     setAssinaturaAdotante(d.assinatura_adotante ?? "");
+    setUrlAssinaturaAdotante(d.assinatura_adotante_url ?? null);
     setAssinaturaArdap(d.assinatura_ardap ?? "");
+    setUrlAssinaturaArdap(d.assinatura_ardap_url ?? null);
     setLocalAssinatura(d.local_assinatura ?? "");
     setDataAssinatura(d.data_assinatura ?? "");
   }
@@ -247,8 +257,8 @@ export function Adocao() {
       setFormError("É necessário aceitar o termo de adoção.");
       return;
     }
-    if (!assinaturaAdotante.trim()) {
-      setFormError("Informe a assinatura do adotante.");
+    if (!assinaturaAdotante) {
+      setFormError("O adotante precisa assinar o termo.");
       return;
     }
 
@@ -286,8 +296,9 @@ export function Adocao() {
         ciencia_vacinacao: cienciaVacinacao,
         aceite_declaracao: aceiteDeclaracao,
         aceite_termo: aceiteTermo,
-        assinatura_adotante: assinaturaAdotante.trim() || null,
-        assinatura_ardap: assinaturaArdap.trim() || null,
+        observacoes: observacoes.trim() || null,
+        assinatura_adotante: assinaturaAdotante || null,
+        assinatura_ardap: assinaturaArdap || null,
         local_assinatura: localAssinatura.trim() || null,
         data_assinatura: dataAssinatura || null,
       });
@@ -643,19 +654,30 @@ export function Adocao() {
               </label>
               <textarea
                 rows={4}
-                value={assinaturaArdap}
-                onChange={(e) => setAssinaturaArdap(e.target.value)}
+                value={observacoes}
+                onChange={(e) => setObservacoes(e.target.value)}
                 placeholder="Observações pertinentes, parecer inicial, condições visíveis no ato da adoção..."
                 className={inputCls}
               />
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Assinatura do adotante</label>
-                <input type="text" value={assinaturaAdotante} onChange={(e) => setAssinaturaAdotante(e.target.value)} className={fieldCls(triedSubmit && !assinaturaAdotante.trim())} />
-                {triedSubmit && !assinaturaAdotante.trim() && <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>}
-              </div>
+              <CampoAssinatura
+                rotulo="Assinatura do adotante"
+                valor={assinaturaAdotante}
+                onChange={setAssinaturaAdotante}
+                urlSalva={urlAssinaturaAdotante}
+                obrigatorio
+                invalido={triedSubmit && !assinaturaAdotante}
+              />
+
+              <CampoAssinatura
+                rotulo="Assinatura da ARDAP"
+                valor={assinaturaArdap}
+                onChange={setAssinaturaArdap}
+                urlSalva={urlAssinaturaArdap}
+                funcionario
+              />
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-[#1A1A1A]">Local</label>

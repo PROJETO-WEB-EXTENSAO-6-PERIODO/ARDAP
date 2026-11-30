@@ -3,8 +3,9 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, computed_field
 
+from app.core import assinaturas
 from app.schemas.animal import AnimalResumoOut
 from app.schemas.user import AutorOut
 
@@ -30,7 +31,7 @@ class CirurgiaIn(BaseModel):
 
     procedimento: str | None = Field(default=None, max_length=255)
 
-    assinatura_responsavel: str | None = None
+    assinatura_responsavel: assinaturas.CampoAssinatura = None
     local_assinatura: str | None = Field(default=None, max_length=100)
     data_assinatura: date | None = None
 
@@ -61,6 +62,11 @@ class CirurgiaOut(BaseModel):
     assinatura_responsavel: str | None
     local_assinatura: str | None
     data_assinatura: date | None
+
+    @computed_field
+    @property
+    def assinatura_responsavel_url(self) -> str | None:
+        return assinaturas.url(self.assinatura_responsavel)
 
     class Config:
         from_attributes = True
