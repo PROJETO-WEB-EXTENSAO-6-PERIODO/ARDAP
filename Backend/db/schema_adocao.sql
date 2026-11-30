@@ -51,8 +51,9 @@ CREATE TABLE IF NOT EXISTS termo_adocao (
     ciencia_vacinacao BOOLEAN NOT NULL DEFAULT FALSE,
     aceite_declaracao BOOLEAN NOT NULL DEFAULT FALSE,
     aceite_termo BOOLEAN NOT NULL DEFAULT FALSE,
+    observacoes TEXT,
 
-    -- Assinatura / local / data (p.1 e p.2)
+    -- Assinatura / local / data (p.1 e p.2); assinatura desenhada = chave do PNG
     assinatura_adotante TEXT,
     assinatura_ardap TEXT,
     local_assinatura VARCHAR(100),

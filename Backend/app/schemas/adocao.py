@@ -3,8 +3,9 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, computed_field
 
+from app.core import assinaturas
 from app.schemas.animal import AnimalResumoOut
 from app.schemas.user import AutorOut
 
@@ -44,9 +45,10 @@ class AdocaoIn(BaseModel):
     ciencia_vacinacao: bool = False
     aceite_declaracao: bool = False
     aceite_termo: bool = False
+    observacoes: str | None = None
 
-    assinatura_adotante: str | None = None
-    assinatura_ardap: str | None = None
+    assinatura_adotante: assinaturas.CampoAssinatura = None
+    assinatura_ardap: assinaturas.CampoAssinatura = None
     local_assinatura: str | None = Field(default=None, max_length=100)
     data_assinatura: date | None = None
 
@@ -89,10 +91,21 @@ class AdocaoOut(BaseModel):
     ciencia_vacinacao: bool
     aceite_declaracao: bool
     aceite_termo: bool
+    observacoes: str | None
     assinatura_adotante: str | None
     assinatura_ardap: str | None
     local_assinatura: str | None
     data_assinatura: date | None
+
+    @computed_field
+    @property
+    def assinatura_adotante_url(self) -> str | None:
+        return assinaturas.url(self.assinatura_adotante)
+
+    @computed_field
+    @property
+    def assinatura_ardap_url(self) -> str | None:
+        return assinaturas.url(self.assinatura_ardap)
 
     class Config:
         from_attributes = True

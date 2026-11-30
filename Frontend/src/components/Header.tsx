@@ -85,7 +85,11 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-4 w-1/10">
-          <div className="flex items-center gap-2 border-l border-gray-200 pl-3">
+          <button
+            onClick={() => navigate("/minha-assinatura")}
+            title="Minha assinatura"
+            className="flex cursor-pointer items-center gap-2 border-l border-gray-200 pl-3 text-left transition-opacity hover:opacity-80"
+          >
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1A1A1A] text-xs font-bold text-white">
               {initials}
             </span>
@@ -95,7 +99,7 @@ export function Header() {
                 {user?.role === "admin" ? "Admin" : "Funcionário"}
               </span>
             </span>
-          </div>
+          </button>
           <button
             onClick={handleLogout}
             title="Encerrar sessão"

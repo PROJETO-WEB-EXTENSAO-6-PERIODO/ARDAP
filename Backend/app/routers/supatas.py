@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core import assinaturas
 from app.core.animal_vinculo import validar_animal
 from app.core.database import get_db
 from app.core.deps import get_current_user
@@ -27,29 +28,30 @@ def create_supatas_intake(
     user: User = Depends(get_current_user),
 ):
     validar_animal(db, data.animal_id)
-    intake = SupatasIntake(
-        animal_id=data.animal_id,
-        orgao_solicitante=data.orgao_solicitante,
-        nome_responsavel_encaminhamento=data.nome_responsavel_encaminhamento,
-        data_encaminhamento=data.data_encaminhamento,
-        especie=data.especie,
-        especie_outro=data.especie_outro,
-        sexo=data.sexo,
-        nome_animal=data.nome_animal,
-        situacao_animal=data.situacao_animal,
-        situacao_animal_outros_desc=data.situacao_animal_outros_desc,
-        local_recolhimento=data.local_recolhimento,
-        nome_resgatista=data.nome_resgatista,
-        relatorio=data.relatorio,
-        recebido_por=data.recebido_por,
-        data_recebimento=data.data_recebimento,
-        cpf_responsavel_supatas=data.cpf_responsavel_supatas,
-        assinatura_responsavel_supatas=data.assinatura_responsavel_supatas,
-        assinatura_recebimento_ardap=data.assinatura_recebimento_ardap,
-        funcionario_id=user.id,
-    )
-    db.add(intake)
-    db.commit()
+    with assinaturas.gravando(data, SupatasIntake.CAMPOS_ASSINATURA) as data:
+        intake = SupatasIntake(
+            animal_id=data.animal_id,
+            orgao_solicitante=data.orgao_solicitante,
+            nome_responsavel_encaminhamento=data.nome_responsavel_encaminhamento,
+            data_encaminhamento=data.data_encaminhamento,
+            especie=data.especie,
+            especie_outro=data.especie_outro,
+            sexo=data.sexo,
+            nome_animal=data.nome_animal,
+            situacao_animal=data.situacao_animal,
+            situacao_animal_outros_desc=data.situacao_animal_outros_desc,
+            local_recolhimento=data.local_recolhimento,
+            nome_resgatista=data.nome_resgatista,
+            relatorio=data.relatorio,
+            recebido_por=data.recebido_por,
+            data_recebimento=data.data_recebimento,
+            cpf_responsavel_supatas=data.cpf_responsavel_supatas,
+            assinatura_responsavel_supatas=data.assinatura_responsavel_supatas,
+            assinatura_recebimento_ardap=data.assinatura_recebimento_ardap,
+            funcionario_id=user.id,
+        )
+        db.add(intake)
+        db.commit()
     db.refresh(intake)
     return intake
 

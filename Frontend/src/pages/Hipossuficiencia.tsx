@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Anexo } from "../components/AnexosHipossuficiencia";
 import { BotaoExcluir } from "../components/BotaoExcluir";
+import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { Header } from "../components/Header";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
@@ -81,6 +82,7 @@ export function Hipossuficiencia() {
   const [localDeclaracao, setLocalDeclaracao] = useState("");
   const [dataDeclaracao, setDataDeclaracao] = useState("");
   const [assinatura, setAssinatura] = useState("");
+  const [urlAssinatura, setUrlAssinatura] = useState<string | null>(null);
   const [anexosSalvos, setAnexosSalvos] = useState<Anexo[]>([]);
   const [anexoFiles, setAnexoFiles] = useState<File[]>([]);
   const [anexoErro, setAnexoErro] = useState("");
@@ -113,6 +115,7 @@ export function Hipossuficiencia() {
     setLocalDeclaracao("Paulo Afonso");
     setDataDeclaracao(hojeISO());
     setAssinatura("");
+    setUrlAssinatura(null);
     setAnexosSalvos([]);
     setAnexoFiles([]);
     setAnexoErro("");
@@ -136,6 +139,7 @@ export function Hipossuficiencia() {
     setLocalDeclaracao(d.local_declaracao ?? "");
     setDataDeclaracao(d.data_declaracao ?? "");
     setAssinatura(d.assinatura_representante ?? "");
+    setUrlAssinatura(d.assinatura_representante_url ?? null);
     setAnexosSalvos(d.anexos ?? []);
   }
 
@@ -173,8 +177,8 @@ export function Hipossuficiencia() {
       setFormError("Informe o nome do imigrante representado.");
       return;
     }
-    if (!assinatura.trim()) {
-      setFormError("Informe a assinatura do representante.");
+    if (!assinatura) {
+      setFormError("O representante precisa assinar a declaração.");
       return;
     }
 
@@ -195,7 +199,7 @@ export function Hipossuficiencia() {
         outro_motivo: outroMotivo.trim() || null,
         local_declaracao: localDeclaracao.trim() || null,
         data_declaracao: dataDeclaracao || null,
-        assinatura_representante: assinatura.trim() || null,
+        assinatura_representante: assinatura || null,
         anexos_novos: await Promise.all(
           anexoFiles.map(async (f) => ({ nome: f.name, conteudo: await lerBase64(f) })),
         ),
@@ -433,9 +437,14 @@ export function Hipossuficiencia() {
                 <input type="date" value={dataDeclaracao} onChange={(e) => setDataDeclaracao(e.target.value)} className={inputCls} />
               </div>
 
-              <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Assinatura do representante</label>
-                <input type="text" value={assinatura} onChange={(e) => setAssinatura(e.target.value)} className={inputCls} />
+              <div className="sm:col-span-2">
+                <CampoAssinatura
+                  rotulo="Assinatura do representante"
+                  valor={assinatura}
+                  onChange={setAssinatura}
+                  urlSalva={urlAssinatura}
+                  obrigatorio
+                />
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">

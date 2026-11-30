@@ -3,8 +3,9 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, computed_field
 
+from app.core import assinaturas
 from app.schemas.animal import AnimalResumoOut
 from app.schemas.user import AutorOut
 
@@ -31,7 +32,7 @@ class EutanasiaIn(BaseModel):
     declaracao_aceite: Literal[True]
     local_declaracao: str | None = Field(default=None, max_length=100)
     data_declaracao: date | None = None
-    assinatura_responsavel: str | None = None
+    assinatura_responsavel: assinaturas.CampoAssinatura = None
 
 
 class EutanasiaOut(BaseModel):
@@ -60,6 +61,11 @@ class EutanasiaOut(BaseModel):
     local_declaracao: str | None
     data_declaracao: date | None
     assinatura_responsavel: str | None
+
+    @computed_field
+    @property
+    def assinatura_responsavel_url(self) -> str | None:
+        return assinaturas.url(self.assinatura_responsavel)
 
     class Config:
         from_attributes = True

@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(150) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,          -- sempre hash bcrypt, nunca texto puro
     role ENUM('admin', 'funcionario') NOT NULL DEFAULT 'funcionario',
+    assinatura_path VARCHAR(255),            -- assinatura salva (PNG no armazenamento)
     funcionario_id INT,                      -- quem cadastrou
     alterado_por_id INT,                     -- quem alterou por ultimo
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { isAxiosError } from "axios";
 import { Link } from "react-router-dom";
 import { BotaoExcluir } from "../components/BotaoExcluir";
+import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { Header } from "../components/Header";
 import { SeletorAnimal, type AnimalResumo, type AnimalVinculado } from "../components/SeletorAnimal";
@@ -38,10 +39,12 @@ export function Supatas() {
 
   const [cpfResponsavel, setCpfResponsavel] = useState("");
   const [assinaturaSupatas, setAssinaturaSupatas] = useState("");
+  const [urlAssinaturaSupatas, setUrlAssinaturaSupatas] = useState<string | null>(null);
 
   const [recebidoPor, setRecebidoPor] = useState("");
   const [dataRecebimento, setDataRecebimento] = useState("");
   const [assinaturaArdap, setAssinaturaArdap] = useState("");
+  const [urlAssinaturaArdap, setUrlAssinaturaArdap] = useState<string | null>(null);
 
   const [formError, setFormError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -89,7 +92,9 @@ export function Supatas() {
     setRelatorio("");
     setCpfResponsavel("");
     setAssinaturaSupatas("");
+    setUrlAssinaturaSupatas(null);
     setAssinaturaArdap("");
+    setUrlAssinaturaArdap(null);
     setDataRecebimento(hojeISO());
     setTriedSubmit(false);
     setFormError("");
@@ -121,7 +126,9 @@ export function Supatas() {
     setDataRecebimento(d.data_recebimento ?? "");
     setCpfResponsavel(d.cpf_responsavel_supatas ?? "");
     setAssinaturaSupatas(d.assinatura_responsavel_supatas ?? "");
+    setUrlAssinaturaSupatas(d.assinatura_responsavel_supatas_url ?? null);
     setAssinaturaArdap(d.assinatura_recebimento_ardap ?? "");
+    setUrlAssinaturaArdap(d.assinatura_recebimento_ardap_url ?? null);
   }
 
   const { idEdicao, editando, carregado, erroCarga, salvar, cancelarPara } = useEdicao(
@@ -171,8 +178,8 @@ export function Supatas() {
       setFormError("Informe o CPF do responsável SUPATAS.");
       return;
     }
-    if (!assinaturaSupatas.trim()) {
-      setFormError("Informe a assinatura do servidor SUPATAS.");
+    if (!assinaturaSupatas) {
+      setFormError("O servidor SUPATAS precisa assinar.");
       return;
     }
 
@@ -198,8 +205,8 @@ export function Supatas() {
         cpf_responsavel_supatas: cpfResponsavel.replace(/\D/g, "")
           ? cpfResponsavel.trim()
           : null,
-        assinatura_responsavel_supatas: assinaturaSupatas.trim() || null,
-        assinatura_recebimento_ardap: assinaturaArdap.trim() || null,
+        assinatura_responsavel_supatas: assinaturaSupatas || null,
+        assinatura_recebimento_ardap: assinaturaArdap || null,
       });
       if (editado) return;
       setSuccess(true);
@@ -714,19 +721,14 @@ export function Supatas() {
               )}
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-[#1A1A1A]">
-                Assinatura do Servidor SUPATAS{" "}
-                <span className="font-bold text-[#DC2626]">*</span>
-              </label>
-              <input
-                type="text"
-                value={assinaturaSupatas}
-                onChange={(e) => setAssinaturaSupatas(e.target.value)}
-                placeholder="Nome e assinatura do servidor SUPATAS"
-                className={inputCls}
-              />
-            </div>
+            <CampoAssinatura
+              rotulo="Assinatura do Servidor SUPATAS"
+              valor={assinaturaSupatas}
+              onChange={setAssinaturaSupatas}
+              urlSalva={urlAssinaturaSupatas}
+              obrigatorio
+              invalido={triedSubmit && !assinaturaSupatas}
+            />
           </article>
 
           {/* Seção 5 – Assinatura de Recebimento (ARDAP) */}
@@ -792,38 +794,14 @@ export function Supatas() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-[#1A1A1A]">
-                Assinatura do Recebedor ARDAP{" "}
-                <span className="font-bold text-[#DC2626]">*</span>
-              </label>
-              <div className="relative w-full h-36 bg-[#f8f9ff] rounded-xl overflow-hidden shadow-inner flex items-center justify-center border border-gray-200">
-                <div className="absolute bottom-6 left-8 right-8 h-px bg-gray-300 opacity-25 pointer-events-none"></div>
-                <div className="absolute bottom-2 text-center w-full pointer-events-none">
-                  <span className="font-label-sm text-secondary opacity-60">
-                    Assine na linha acima para validar o protocolo de
-                    recebimento
-                  </span>
-                </div>
-                <input
-                  type="text"
-                  value={assinaturaArdap}
-                  onChange={(e) => setAssinaturaArdap(e.target.value)}
-                  placeholder="Assinatura do recebedor ARDAP"
-                  className="w-full bg-transparent border-0 outline-none text-center text-[#1A1A1A] font-medium"
-                />
-              </div>
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setAssinaturaArdap("")}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-secondary hover:text-error hover:bg-red-50 text-label-md font-label-md transition-colors"
-                >
-                  <i className="bi bi-eraser text-[16px]"></i>
-                  Limpar Assinatura
-                </button>
-              </div>
-            </div>
+            <CampoAssinatura
+              rotulo="Assinatura do Recebedor ARDAP"
+              valor={assinaturaArdap}
+              onChange={setAssinaturaArdap}
+              urlSalva={urlAssinaturaArdap}
+              obrigatorio
+              funcionario
+            />
           </article>
 
           <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm ${

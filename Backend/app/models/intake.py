@@ -14,6 +14,7 @@ from app.models.user import User
 
 class SupatasIntake(Base):
     __tablename__ = "supatas_intake"
+    CAMPOS_ASSINATURA = ("assinatura_responsavel_supatas", "assinatura_recebimento_ardap")
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     animal_id: Mapped[int | None] = mapped_column(nullable=True)

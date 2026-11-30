@@ -15,6 +15,7 @@ from app.models.user import User
 
 class Adocao(Base):
     __tablename__ = "termo_adocao"
+    CAMPOS_ASSINATURA = ("assinatura_adotante", "assinatura_ardap")
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
@@ -79,6 +80,8 @@ class Adocao(Base):
     ciencia_vacinacao: Mapped[bool] = mapped_column(Boolean, default=False)
     aceite_declaracao: Mapped[bool] = mapped_column(Boolean, default=False)
     aceite_termo: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    observacoes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     assinatura_adotante: Mapped[str | None] = mapped_column(Text, nullable=True)
     assinatura_ardap: Mapped[str | None] = mapped_column(Text, nullable=True)

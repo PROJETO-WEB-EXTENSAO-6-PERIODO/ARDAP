@@ -3,6 +3,7 @@ import { isAxiosError } from "axios";
 import { Link, useParams } from "react-router-dom";
 import { AnexosHipossuficiencia } from "../components/AnexosHipossuficiencia";
 import { Autorias } from "../components/Autoria";
+import { VerAssinatura } from "../components/CampoAssinatura";
 import { FotoRegistro } from "../components/FotoRegistro";
 import { Header } from "../components/Header";
 import { api } from "../services/api";
@@ -15,6 +16,16 @@ import {
 } from "../services/registros";
 
 function Campo({ item }: { item: Item }) {
+  if ("assinatura" in item) {
+    return (
+      <div className="flex min-w-0 flex-col gap-1 sm:col-span-2">
+        <dt className="text-xs font-semibold text-gray-500">{item.label}</dt>
+        <dd className="flex h-32 items-center justify-center rounded-xl border border-gray-200 bg-white p-2">
+          <VerAssinatura valor={item.assinatura} url={item.url} descricao={item.label} />
+        </dd>
+      </div>
+    );
+  }
   const resposta = "resposta" in item;
   return (
     <div className="flex min-w-0 flex-col items-start gap-1">

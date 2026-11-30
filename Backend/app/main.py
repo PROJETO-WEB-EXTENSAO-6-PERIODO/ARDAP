@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core import miniaturas
 from app.core.config import settings
 from app.ia import modelo as modelo_ia
-from app.routers import adocao, animais, arquivos, auth, castracao, cirurgia, contagens, eutanasia, hipossuficiencia, ia, relatorio_atividades, relatorios, supatas, users
+from app.routers import adocao, animais, arquivos, auth, castracao, cirurgia, contagens, eutanasia, hipossuficiencia, ia, minha_assinatura, relatorio_atividades, relatorios, supatas, users
 
 log = logging.getLogger(__name__)
 
@@ -57,6 +57,7 @@ app.include_router(eutanasia.router)
 app.include_router(hipossuficiencia.router)
 app.include_router(relatorios.router)
 app.include_router(relatorio_atividades.router)
+app.include_router(minha_assinatura.router)
 app.include_router(users.router)
 app.include_router(supatas.router)
 app.include_router(animais.router)

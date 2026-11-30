@@ -3,6 +3,7 @@
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from app.core import assinaturas
 from app.core.animal_vinculo import validar_animal
 from app.models.user import User
 
@@ -14,12 +15,13 @@ def editar_registro(
 
     O autor do cadastro (funcionario_id) nao muda.
     """
-    novos = data.model_dump()
-    if "animal_id" in novos and novos["animal_id"] != registro.animal_id:
-        validar_animal(db, novos["animal_id"])
-    for campo, valor in novos.items():
-        setattr(registro, campo, valor)
-    registro.alterado_por_id = user.id
-    db.commit()
+    if "animal_id" in type(data).model_fields and data.animal_id != registro.animal_id:
+        validar_animal(db, data.animal_id)
+    campos = getattr(registro, "CAMPOS_ASSINATURA", ())
+    with assinaturas.gravando(data, campos, registro) as data:
+        for campo, valor in data.model_dump().items():
+            setattr(registro, campo, valor)
+        registro.alterado_por_id = user.id
+        db.commit()
     db.refresh(registro)
     return registro

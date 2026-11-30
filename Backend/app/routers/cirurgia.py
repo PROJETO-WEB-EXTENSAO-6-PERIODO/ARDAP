@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core import assinaturas
 from app.core.animal_vinculo import validar_animal
 from app.core.database import get_db
 from app.core.deps import get_current_user
@@ -27,30 +28,31 @@ def create_cirurgia(
     user: User = Depends(get_current_user),
 ):
     validar_animal(db, data.animal_id)
-    cirurgia = Cirurgia(
-        animal_id=data.animal_id,
-        funcionario_id=user.id,
-        proprietario_responsavel=data.proprietario_responsavel,
-        cpf_cnpj=data.cpf_cnpj,
-        endereco=data.endereco,
-        numero=data.numero,
-        complemento=data.complemento,
-        bairro=data.bairro,
-        ba_telefones=data.ba_telefones,
-        email=data.email,
-        nome_animal=data.nome_animal,
-        idade_real=data.idade_real,
-        especie=data.especie,
-        raca=data.raca,
-        pelagem=data.pelagem,
-        sexo=data.sexo,
-        procedimento=data.procedimento,
-        assinatura_responsavel=data.assinatura_responsavel,
-        local_assinatura=data.local_assinatura,
-        data_assinatura=data.data_assinatura,
-    )
-    db.add(cirurgia)
-    db.commit()
+    with assinaturas.gravando(data, Cirurgia.CAMPOS_ASSINATURA) as data:
+        cirurgia = Cirurgia(
+            animal_id=data.animal_id,
+            funcionario_id=user.id,
+            proprietario_responsavel=data.proprietario_responsavel,
+            cpf_cnpj=data.cpf_cnpj,
+            endereco=data.endereco,
+            numero=data.numero,
+            complemento=data.complemento,
+            bairro=data.bairro,
+            ba_telefones=data.ba_telefones,
+            email=data.email,
+            nome_animal=data.nome_animal,
+            idade_real=data.idade_real,
+            especie=data.especie,
+            raca=data.raca,
+            pelagem=data.pelagem,
+            sexo=data.sexo,
+            procedimento=data.procedimento,
+            assinatura_responsavel=data.assinatura_responsavel,
+            local_assinatura=data.local_assinatura,
+            data_assinatura=data.data_assinatura,
+        )
+        db.add(cirurgia)
+        db.commit()
     db.refresh(cirurgia)
     return cirurgia
 

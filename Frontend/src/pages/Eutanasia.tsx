@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { isAxiosError } from "axios";
 import { Link } from "react-router-dom";
 import { BotaoExcluir } from "../components/BotaoExcluir";
+import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { Header } from "../components/Header";
 import { SeletorAnimal, rotuloEspecie, type AnimalResumo, type AnimalVinculado } from "../components/SeletorAnimal";
@@ -84,6 +85,7 @@ export function Eutanasia() {
   const [localDeclaracao, setLocalDeclaracao] = useState("");
   const [dataDeclaracao, setDataDeclaracao] = useState("");
   const [assinatura, setAssinatura] = useState("");
+  const [urlAssinatura, setUrlAssinatura] = useState<string | null>(null);
 
   const [formError, setFormError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -125,6 +127,7 @@ export function Eutanasia() {
     setLocalDeclaracao("Paulo Afonso");
     setDataDeclaracao(hojeISO());
     setAssinatura("");
+    setUrlAssinatura(null);
     setTriedSubmit(false);
     setFormError("");
   }
@@ -149,6 +152,7 @@ export function Eutanasia() {
     setLocalDeclaracao(d.local_declaracao ?? "");
     setDataDeclaracao(d.data_declaracao ?? "");
     setAssinatura(d.assinatura_responsavel ?? "");
+    setUrlAssinatura(d.assinatura_responsavel_url ?? null);
   }
 
   const { idEdicao, editando, carregado, erroCarga, salvar, cancelarPara } = useEdicao(
@@ -170,8 +174,8 @@ export function Eutanasia() {
       setFormError("É necessário aceitar o termo de consentimento.");
       return;
     }
-    if (!assinatura.trim()) {
-      setFormError("Informe a assinatura do responsável.");
+    if (!assinatura) {
+      setFormError("O responsável precisa assinar o termo.");
       return;
     }
 
@@ -196,7 +200,7 @@ export function Eutanasia() {
         declaracao_aceite: declaracaoAceite,
         local_declaracao: localDeclaracao.trim() || null,
         data_declaracao: dataDeclaracao || null,
-        assinatura_responsavel: assinatura.trim() || null,
+        assinatura_responsavel: assinatura || null,
       });
       if (editado) return;
       setSuccess(true);
@@ -490,20 +494,16 @@ export function Eutanasia() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">
-                  Assinatura do responsável{" "}
-                  <span className="font-bold text-[#DC2626]">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={assinatura}
-                  onChange={(e) => setAssinatura(e.target.value)}
-                  className={inputCls}
+              <div className="sm:col-span-2">
+                <CampoAssinatura
+                  rotulo="Assinatura do responsável"
+                  valor={assinatura}
+                  onChange={setAssinatura}
+                  urlSalva={urlAssinatura}
+                  obrigatorio
+                  invalido={triedSubmit && !assinatura}
+                  funcionario
                 />
-                {triedSubmit && !assinatura.trim() && (
-                  <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>
-                )}
               </div>
 
               <div className="flex flex-col gap-1.5">
