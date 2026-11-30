@@ -7,6 +7,7 @@ import { AvisoSucesso } from "../components/AvisoSucesso";
 import { Header } from "../components/Header";
 import { formatarData } from "../services/adocoes";
 import { api } from "../services/api";
+import { FUNDO_ESPECIE } from "../services/especies";
 import {
   detalhesDoAnimal,
   grupoEspecie,
@@ -37,21 +38,21 @@ function RegistroCard({ modulo, registro }: { modulo: ModuloRegistro; registro: 
   return (
     <Link
       to={`/${modulo.rota}/${registro.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-superficie shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tinta"
     >
-      <div className="flex items-center gap-4 bg-[#FFF9DB] p-5">
-        <span className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-4xl shadow-sm">
+      <div className={`flex items-center gap-4 p-5 ${modulo.temAnimal ? FUNDO_ESPECIE[grupoEspecie(registro)] : "fundo-hipossuficiencia"}`}>
+        <span className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-superficie text-4xl shadow-sm">
           <FotoRegistro modulo={modulo} registro={registro} />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-lg font-bold text-[#1A1A1A]" title={titulo}>
+          <h2 className="truncate text-lg font-bold text-tinta" title={titulo}>
             {titulo}
           </h2>
           <p className="truncate text-sm text-gray-600">
             {modulo.temAnimal ? detalhesDoAnimal(registro) : pessoa.label}
           </p>
           {data && (
-            <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[#1A1A1A]">
+            <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-superficie px-2.5 py-0.5 text-xs font-semibold text-tinta">
               <i aria-hidden="true" className="bi bi-calendar3"></i>
               {data}
             </span>
@@ -63,7 +64,7 @@ function RegistroCard({ modulo, registro }: { modulo: ModuloRegistro; registro: 
         {modulo.temAnimal && (
           <div className="min-w-0">
             <p className="text-[11px] font-medium text-gray-500">{pessoa.label}</p>
-            <p className="truncate font-bold text-[#1A1A1A]" title={pessoa.nome}>
+            <p className="truncate font-bold text-tinta" title={pessoa.nome}>
               {pessoa.nome}
             </p>
           </div>
@@ -77,7 +78,7 @@ function RegistroCard({ modulo, registro }: { modulo: ModuloRegistro; registro: 
               </dt>
               <dd
                 title={linha.valor ?? undefined}
-                className={`min-w-0 truncate ${linha.valor ? "text-[#1A1A1A]" : "text-gray-400"}`}
+                className={`min-w-0 truncate ${linha.valor ? "text-tinta" : "text-gray-400"}`}
               >
                 {linha.valor || "Não informado"}
               </dd>
@@ -90,7 +91,7 @@ function RegistroCard({ modulo, registro }: { modulo: ModuloRegistro; registro: 
             Registro nº {registro.id}
             {modulo.temAnimal && !registro.animal && " • Sem vínculo"}
           </span>
-          <span className="inline-flex shrink-0 items-center gap-1 font-bold text-[#1A1A1A]">
+          <span className="inline-flex shrink-0 items-center gap-1 font-bold text-tinta">
             Ver registro
             <i
               aria-hidden="true"
@@ -146,15 +147,15 @@ export function ListaRegistros({ modulo }: { modulo: ModuloRegistro }) {
   const fim = modulo.feminino ? "a" : "o";
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F2ED]">
+    <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
         <AvisoSucesso />
-        <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+        <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-[#1A1A1A]">
+              <h1 className="text-2xl font-bold tracking-tight text-tinta">
                 {modulo.titulo}
               </h1>
               <p aria-live="polite" className="mt-1 text-sm text-gray-500">
@@ -167,7 +168,7 @@ export function ListaRegistros({ modulo }: { modulo: ModuloRegistro }) {
             </div>
             <Link
               to={`/${modulo.rota}`}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-[#1A1A1A] transition-all hover:opacity-90 active:scale-95"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
             >
               <i aria-hidden="true" className="bi bi-plus-lg"></i>
               {modulo.novo}
@@ -193,8 +194,8 @@ export function ListaRegistros({ modulo }: { modulo: ModuloRegistro }) {
                   }
                   className={`-mb-px cursor-pointer border-b-2 pb-2.5 text-sm font-semibold transition-colors ${
                     abaCastrados === aba.castrados
-                      ? "border-[#1A1A1A] text-[#1A1A1A]"
-                      : "border-transparent text-gray-500 hover:text-[#1A1A1A]"
+                      ? "border-tinta text-tinta"
+                      : "border-transparent text-gray-500 hover:text-tinta"
                   }`}
                 >
                   {aba.rotulo}
@@ -221,7 +222,7 @@ export function ListaRegistros({ modulo }: { modulo: ModuloRegistro }) {
                     ? "Buscar por animal, responsável ou nº do registro..."
                     : "Buscar por nome ou nº do registro..."
                 }
-                className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
+                className="w-full rounded-lg border border-gray-200 bg-superficie py-2.5 pl-10 pr-3.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
               />
             </div>
             {modulo.temAnimal && (
@@ -238,7 +239,7 @@ export function ListaRegistros({ modulo }: { modulo: ModuloRegistro }) {
                     onClick={() => setEspecie(filtro.valor)}
                     className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                       especie === filtro.valor
-                        ? "bg-[#1A1A1A] text-white"
+                        ? "bg-solido text-sobre-solido"
                         : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                     }`}
                   >
@@ -259,13 +260,13 @@ export function ListaRegistros({ modulo }: { modulo: ModuloRegistro }) {
             role="alert"
             className="flex flex-col items-center gap-4 rounded-2xl border border-red-200 bg-red-50 p-10 text-center"
           >
-            <p className="text-sm font-bold text-[#DC2626]">
+            <p className="text-sm font-bold text-erro">
               Não foi possível carregar os registros.
             </p>
             <button
               type="button"
               onClick={() => void carregar()}
-              className="cursor-pointer rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white transition-all active:scale-95"
+              className="cursor-pointer rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido transition-all active:scale-95"
             >
               Tentar novamente
             </button>
@@ -283,9 +284,9 @@ export function ListaRegistros({ modulo }: { modulo: ModuloRegistro }) {
         )}
 
         {!abaCastrados && registros && visiveis.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center">
+          <div className="rounded-2xl border border-dashed border-gray-300 bg-superficie p-12 text-center">
             <i aria-hidden="true" className={`bi ${modulo.icone} text-4xl text-gray-400`}></i>
-            <p className="mt-3 font-bold text-[#1A1A1A]">
+            <p className="mt-3 font-bold text-tinta">
               {registros.length === 0
                 ? `${nenhum} ${modulo.singular} registrad${fim} ainda`
                 : `${nenhum} ${modulo.singular} encontrad${fim}`}

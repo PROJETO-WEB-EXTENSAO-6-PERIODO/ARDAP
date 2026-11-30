@@ -36,7 +36,7 @@ export function MenuRegistros() {
         type="button"
         aria-expanded={aberto}
         onClick={() => setAberto(!aberto)}
-        className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-[#1A1A1A] transition-colors hover:text-gray-600"
+        className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-tinta transition-colors hover:text-gray-600"
       >
         Registros
         <i
@@ -46,13 +46,13 @@ export function MenuRegistros() {
       </button>
 
       {aberto && (
-        <ul className="absolute right-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
+        <ul className="absolute right-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-lg border border-gray-200 bg-superficie py-1 shadow-lg">
           {MODULOS_REGISTRO.map((modulo) => (
             <li key={modulo.rota}>
               <Link
                 to={`/${modulo.rota}/registros`}
                 onClick={() => setAberto(false)}
-                className="flex items-center gap-2.5 px-4 py-2 text-sm text-[#1A1A1A] hover:bg-gray-100"
+                className="flex items-center gap-2.5 px-4 py-2 text-sm text-tinta hover:bg-gray-100"
               >
                 <i aria-hidden="true" className={`bi ${modulo.icone} text-gray-500`}></i>
                 {modulo.titulo}

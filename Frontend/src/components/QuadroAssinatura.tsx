@@ -69,7 +69,7 @@ export function QuadroAssinatura({
 
   return (
     <div
-      className={`relative h-48 w-full overflow-hidden rounded-xl border bg-white shadow-inner ${
+      className={`forcar-claro relative h-48 w-full overflow-hidden rounded-xl border bg-superficie shadow-inner ${
         invalido ? "border-red-400 bg-red-50" : "border-gray-300"
       }`}
     >

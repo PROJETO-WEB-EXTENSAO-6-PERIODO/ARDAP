@@ -80,7 +80,7 @@ function listar(itens: string[]) {
 function Secao({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <section className="mt-9 print:mt-7">
-      <h2 className="mb-4 flex break-after-avoid items-center gap-3 text-base font-bold text-[#1A1A1A]">
+      <h2 className="mb-4 flex break-after-avoid items-center gap-3 text-base font-bold text-tinta">
         <span aria-hidden="true" className="h-5 w-1.5 rounded-full bg-[#FFD900]"></span>
         {titulo}
       </h2>
@@ -100,7 +100,7 @@ function CartaoNumero({ modulo }: { modulo: ModuloRelatorio }) {
       </div>
       <p className="mt-1 text-3xl font-bold leading-none tabular-nums">{numero(modulo.total)}</p>
       <p className="mt-2 text-[11px] text-gray-600">
-        <strong className="text-[#1A1A1A]">{diferenca(modulo.total, modulo.anterior)}</strong> em
+        <strong className="text-tinta">{diferenca(modulo.total, modulo.anterior)}</strong> em
         relação ao período anterior ({numero(modulo.anterior)})
       </p>
     </li>
@@ -115,7 +115,7 @@ function Barras({ titulo, linhas, total, multipla }: {
 }) {
   return (
     <div className="break-inside-avoid">
-      <h4 className="mb-2 text-xs font-bold text-[#1A1A1A]">
+      <h4 className="mb-2 text-xs font-bold text-tinta">
         {titulo}
         {multipla && <span className="font-normal text-gray-500"> (de {numero(total)})</span>}
       </h4>
@@ -165,7 +165,7 @@ function MiniGrafico({ titulo, meses, valores }: {
               <span className="text-[8px] font-semibold leading-tight text-gray-700">{valor}</span>
             )}
             <div
-              className="rounded-t-sm bg-[#1A1A1A]"
+              className="rounded-t-sm bg-solido"
               style={{ height: `${(valor / maximo) * 78}%` }}
             ></div>
           </div>
@@ -184,7 +184,7 @@ function Tabela({ cabecalho, linhas }: { cabecalho: string[]; linhas: Array<Arra
     <div className="overflow-x-auto rounded-xl border border-gray-200 print:overflow-visible">
       <table className="w-full border-collapse text-xs">
         <thead>
-          <tr className="bg-[#1A1A1A] text-white">
+          <tr className="bg-solido text-sobre-solido">
             {cabecalho.map((titulo, i) => (
               <th
                 key={titulo}
@@ -283,12 +283,12 @@ export function RelatorioDocumento({
   const numerar = (titulo: string) => `${++secao}. ${titulo}`;
 
   return (
-    <article className="mx-auto w-full max-w-[210mm] overflow-hidden rounded-sm bg-white text-[#1A1A1A] shadow-md [page:relatorio] [print-color-adjust:exact] print:max-w-none print:rounded-none print:shadow-none">
-      <header className="flex items-center gap-5 bg-[#1A1A1A] px-6 py-7 text-white sm:px-12 print:rounded-xl print:px-7 print:py-6">
+    <article className="forcar-claro mx-auto w-full max-w-[210mm] overflow-hidden rounded-sm bg-superficie text-tinta shadow-md [page:relatorio] [print-color-adjust:exact] print:max-w-none print:rounded-none print:shadow-none">
+      <header className="flex items-center gap-5 bg-solido px-6 py-7 text-sobre-solido sm:px-12 print:rounded-xl print:px-7 print:py-6">
         <img
           src="/logo-ardap.png"
           alt=""
-          className="h-20 w-20 shrink-0 rounded-xl bg-white object-cover p-1"
+          className="h-20 w-20 shrink-0 rounded-xl bg-superficie object-cover p-1"
         />
         <div className="min-w-0">
           <p className="text-xs font-semibold text-[#FFD900]">
@@ -432,7 +432,7 @@ export function RelatorioDocumento({
 
         <div className="break-inside-avoid">
           <aside className="mt-9 rounded-xl bg-[#FAFAF7] p-4 text-[11px] leading-relaxed text-gray-600 print:mt-7">
-            <strong className="text-[#1A1A1A]">Como ler este relatório.</strong> Vale a data do
+            <strong className="text-tinta">Como ler este relatório.</strong> Vale a data do
             termo; quando ela falta, a do cadastro no sistema. Animais que já chegaram castrados
             não contam como castração. Nas tabelas “de N”, um registro pode aparecer em mais de
             uma linha.
@@ -441,7 +441,7 @@ export function RelatorioDocumento({
           </aside>
 
           <footer className="mt-16 flex flex-wrap items-end justify-between gap-8 text-xs print:mt-14">
-            <div className="w-64 border-t border-[#1A1A1A] pt-1.5 text-center">
+            <div className="w-64 border-t border-tinta pt-1.5 text-center">
               Responsável pela ARDAP
             </div>
             <p className="text-right text-gray-600">

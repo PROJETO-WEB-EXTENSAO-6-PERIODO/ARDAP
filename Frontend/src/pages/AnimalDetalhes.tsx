@@ -64,7 +64,7 @@ function Campo({ label, valor }: { label: string; valor: string | null }) {
       <dt className="text-xs font-semibold text-gray-500">{label}</dt>
       <dd
         className={`whitespace-pre-wrap break-words text-sm ${
-          valor ? "font-medium text-[#1A1A1A]" : "text-gray-400"
+          valor ? "font-medium text-tinta" : "text-gray-400"
         }`}
       >
         {valor || "Não informado"}
@@ -76,10 +76,10 @@ function Campo({ label, valor }: { label: string; valor: string | null }) {
 function Situacao({ label, ativo }: { label: string; ativo: boolean }) {
   return (
     <div className="flex items-center justify-between gap-2 rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-3">
-      <dt className="text-sm font-medium text-[#1A1A1A]">{label}</dt>
+      <dt className="text-sm font-medium text-tinta">{label}</dt>
       <dd
         className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-          ativo ? "bg-[#1A1A1A] text-white" : "bg-gray-200 text-gray-600"
+          ativo ? "bg-solido text-sobre-solido" : "bg-gray-200 text-gray-600"
         }`}
       >
         {ativo ? "Sim" : "Não"}
@@ -98,12 +98,12 @@ function Cartao({
   children: ReactNode;
 }) {
   return (
-    <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+    <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
           <i className={`bi ${icone}`}></i>
         </div>
-        <h2 className="text-lg font-bold text-[#1A1A1A]">{titulo}</h2>
+        <h2 className="text-lg font-bold text-tinta">{titulo}</h2>
       </div>
       {children}
     </article>
@@ -113,7 +113,7 @@ function Cartao({
 function Detalhes({ animal }: { animal: Animal }) {
   return (
     <>
-      <section className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         {animal.tem_foto && (
           <FotoAnimal
             src={animal.foto_url}
@@ -122,7 +122,7 @@ function Detalhes({ animal }: { animal: Animal }) {
           />
         )}
         <div className="min-w-0 flex-1">
-          <h1 className="break-words text-2xl font-bold leading-tight tracking-tight text-[#1A1A1A]">
+          <h1 className="break-words text-2xl font-bold leading-tight tracking-tight text-tinta">
             {animal.nome || "Animal sem nome"}
           </h1>
           <p className="text-sm text-gray-500 md:text-base">
@@ -130,12 +130,12 @@ function Detalhes({ animal }: { animal: Animal }) {
           </p>
           <Autorias registro={animal} />
         </div>
-        <span className="inline-flex shrink-0 items-center self-start rounded-full bg-[#FFD900] px-3 py-1.5 text-xs font-medium text-[#1A1A1A] sm:self-auto">
+        <span className="inline-flex shrink-0 items-center self-start rounded-full bg-[#FFD900] px-3 py-1.5 text-xs font-medium text-sobre-ouro sm:self-auto">
           {rotulo(animal.especie)} • {rotulo(animal.sexo)}
         </span>
         <Link
           to={`/animais/${animal.id}/editar`}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-[#1A1A1A] transition-all hover:opacity-90 active:scale-95"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
         >
           <i aria-hidden="true" className="bi bi-pencil"></i>
           Editar
@@ -230,7 +230,7 @@ export function AnimalDetalhes() {
   }, [id]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#EDF2FB]">
+    <div className="flex min-h-screen flex-col bg-pagina-azul">
       <Header />
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
@@ -240,17 +240,17 @@ export function AnimalDetalhes() {
         >
           <Link
             to="/home"
-            className="flex items-center gap-1 font-medium transition-colors hover:text-[#1A1A1A]"
+            className="flex items-center gap-1 font-medium transition-colors hover:text-tinta"
           >
             <i className="bi bi-house text-[16px]"></i>
             <span>Início</span>
           </Link>
           <span className="font-normal text-gray-400">&gt;</span>
-          <Link to="/animais/cadastrados" className="transition-colors hover:text-[#1A1A1A]">
+          <Link to="/animais/cadastrados" className="transition-colors hover:text-tinta">
             Animais
           </Link>
           <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-[#1A1A1A]">Detalhes do animal</span>
+          <span className="font-medium text-tinta">Detalhes do animal</span>
         </nav>
 
         {aviso && (
@@ -279,7 +279,7 @@ export function AnimalDetalhes() {
         {erro && (
           <div
             role="alert"
-            className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626]"
+            className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro"
           >
             {erro}
           </div>
@@ -291,23 +291,23 @@ export function AnimalDetalhes() {
 
         {animal && <Detalhes animal={animal} />}
 
-        <div className="grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:grid-cols-2">
+        <div className="grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm sm:grid-cols-2">
           <Link
             to="/home"
-            className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-white px-6 py-3 text-center text-sm font-medium text-[#1A1A1A] transition-all hover:bg-gray-50 active:scale-95"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-superficie px-6 py-3 text-center text-sm font-medium text-tinta transition-all hover:bg-gray-50 active:scale-95"
           >
             Voltar ao início
           </Link>
           <Link
             to="/animais"
-            className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-[#1A1A1A] shadow-sm transition-all hover:opacity-90 active:scale-95"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-sobre-ouro shadow-sm transition-all hover:opacity-90 active:scale-95"
           >
             Cadastrar outro animal
           </Link>
         </div>
       </main>
 
-      <footer className="mt-auto w-full border-t bg-white">
+      <footer className="mt-auto w-full border-t bg-superficie">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 md:flex-row md:px-8">
           <div className="flex flex-col items-center gap-1 text-center md:flex-row md:text-left">
             <span className="text-xs font-bold">ARDAP • Paulo Afonso/BA</span>
@@ -317,11 +317,11 @@ export function AnimalDetalhes() {
             </span>
           </div>
           <nav className="flex items-center gap-4 text-xs text-gray-500">
-            <span className="transition-colors hover:text-[#6f5d00]">
+            <span className="transition-colors hover:text-ouro">
               Políticas de Segurança
             </span>
             <span className="text-gray-300">•</span>
-            <span className="transition-colors hover:text-[#6f5d00]">
+            <span className="transition-colors hover:text-ouro">
               Manual do Voluntário
             </span>
           </nav>

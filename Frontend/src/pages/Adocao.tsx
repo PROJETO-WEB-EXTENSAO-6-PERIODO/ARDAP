@@ -9,11 +9,11 @@ import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
 
 const inputCls =
-  "w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
+  "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
 
 function fieldCls(hasError: boolean) {
   return hasError
-    ? "w-full rounded-lg border border-red-400 bg-red-50 px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors"
+    ? "w-full rounded-lg border border-red-400 bg-red-50 px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors"
     : inputCls;
 }
 
@@ -28,7 +28,7 @@ function Toggle({
 }) {
   return (
     <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-2">
-      <span className="text-xs font-medium text-[#1A1A1A]">{label}</span>
+      <span className="text-xs font-medium text-tinta">{label}</span>
       <button
         type="button"
         role="switch"
@@ -36,12 +36,12 @@ function Toggle({
         aria-label={label}
         onClick={() => onChange(!checked)}
         className={`relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors ${
-          checked ? "bg-[#1A1A1A]" : "bg-gray-200"
+          checked ? "bg-solido" : "bg-gray-200"
         }`}
       >
         <span
-          className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border border-gray-300 bg-white transition-all ${
-            checked ? "translate-x-full border-white" : ""
+          className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border border-gray-300 bg-superficie transition-all ${
+            checked ? "translate-x-full border-superficie" : ""
           }`}
         />
       </button>
@@ -323,30 +323,30 @@ export function Adocao() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#EDF2FB]">
+    <div className="flex min-h-screen flex-col bg-pagina-azul">
       <Header />
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-4 px-4 py-6 md:px-8 md:py-8">
         <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-sm text-gray-500">
-          <Link to="/home" className="flex items-center gap-1 font-medium transition-colors hover:text-[#1A1A1A]">
+          <Link to="/home" className="flex items-center gap-1 font-medium transition-colors hover:text-tinta">
             <i className="bi bi-house text-[16px]"></i>
             <span>Início</span>
           </Link>
           <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-[#1A1A1A]">Termo de Adoção</span>
+          <span className="font-medium text-tinta">Termo de Adoção</span>
         </nav>
 
         {/* Cabeçalho do formulário */}
-        <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
           <div className="flex flex-col">
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-[#1A1A1A]">
+            <h1 className="text-2xl font-bold leading-tight tracking-tight text-tinta">
               Termo de Adoção Responsável
             </h1>
             {editando && (
-              <p className="mt-1 text-sm font-semibold text-[#1A1A1A]">
+              <p className="mt-1 text-sm font-semibold text-tinta">
                 Editando o registro nº {idEdicao}
               </p>
             )}
-            <p className="mt-1 text-sm text-[#6f5d00] font-semibold">
+            <p className="mt-1 text-sm text-ouro font-semibold">
               ARDAP – Associação Recanto dos Animais em Perigo
             </p>
           </div>
@@ -367,7 +367,7 @@ export function Adocao() {
         )}
 
         {formError && (
-          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626]">
+          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
             {formError}
             {missingRequired.length > 0 && (
               <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs font-normal">
@@ -390,80 +390,80 @@ export function Adocao() {
           />
 
           {/* Seção 1 - Dados do Adotante */}
-          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                   <i className="bi bi-person"></i>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">Dados do Adotante</h2>
+                  <h2 className="text-lg font-bold text-tinta">Dados do Adotante</h2>
                   <p className="text-xs text-gray-500 md:text-sm">Identificação e endereço</p>
                 </div>
               </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                 Campos Obrigatórios *
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <div className="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-3">
-                <label className="text-sm font-semibold text-[#1A1A1A]">
-                  Nome do adotante <span className="font-bold text-[#DC2626]">*</span>
+                <label className="text-sm font-semibold text-tinta">
+                  Nome do adotante <span className="font-bold text-erro">*</span>
                 </label>
                 <div className="relative">
                   <i className="bi bi-person pointer-events-none absolute left-3 top-2.5 text-[18px] text-gray-400"></i>
                   <input type="text" value={nomeAdotante} onChange={(e) => setNomeAdotante(e.target.value)} placeholder="Nome completo" className={`${fieldCls(triedSubmit && !nomeAdotante.trim())} pl-10`} />
                 </div>
-                {triedSubmit && !nomeAdotante.trim() && <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>}
+                {triedSubmit && !nomeAdotante.trim() && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">RG</label>
+                <label className="text-sm font-semibold text-tinta">RG</label>
                 <input type="text" value={rg} onChange={(e) => setRg(onlyDigits(e.target.value, 9))} placeholder="Identidade" className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">CPF</label>
+                <label className="text-sm font-semibold text-tinta">CPF</label>
                 <input type="text" value={cpf} onChange={(e) => setCpf(maskCPF(e.target.value))} placeholder="000.000.000-00" className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-3">
-                <label className="text-sm font-semibold text-[#1A1A1A]">
-                  Endereço residencial <span className="font-bold text-[#DC2626]">*</span>
+                <label className="text-sm font-semibold text-tinta">
+                  Endereço residencial <span className="font-bold text-erro">*</span>
                 </label>
                 <input type="text" value={enderecoResidencial} onChange={(e) => setEnderecoResidencial(e.target.value)} placeholder="Rua, número" className={fieldCls(triedSubmit && !enderecoResidencial.trim())} />
-                {triedSubmit && !enderecoResidencial.trim() && <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>}
-                {triedSubmit && !enderecoResidencial.trim() && <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>}
+                {triedSubmit && !enderecoResidencial.trim() && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
+                {triedSubmit && !enderecoResidencial.trim() && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Bairro</label>
+                <label className="text-sm font-semibold text-tinta">Bairro</label>
                 <input type="text" value={bairro} onChange={(e) => setBairro(e.target.value)} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Cidade</label>
+                <label className="text-sm font-semibold text-tinta">Cidade</label>
                 <input type="text" value={cidade} onChange={(e) => setCidade(e.target.value)} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">CEP</label>
+                <label className="text-sm font-semibold text-tinta">CEP</label>
                 <input type="text" value={cep} onChange={(e) => setCep(maskCEP(e.target.value))} placeholder="00000-000" className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Telefone</label>
+                <label className="text-sm font-semibold text-tinta">Telefone</label>
                 <input type="text" value={telefone} onChange={(e) => setTelefone(maskTelefone(e.target.value))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Instagram</label>
+                <label className="text-sm font-semibold text-tinta">Instagram</label>
                 <input type="text" value={instagram} onChange={(e) => setInstagram(e.target.value)} placeholder="@usuario" className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Tipo do formulário</label>
+                <label className="text-sm font-semibold text-tinta">Tipo do formulário</label>
                 <div className="relative">
                   <select value={especieAdocao} onChange={(e) => setEspecieAdocao(e.target.value)} className={`${inputCls} cursor-pointer appearance-none pr-9`}>
                     <option value="">Selecione...</option>
@@ -477,18 +477,18 @@ export function Adocao() {
           </article>
 
           {/* Seção 2 - Questionário */}
-          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                   <i className="bi bi-clipboard-check"></i>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">Questionário de Adoção</h2>
+                  <h2 className="text-lg font-bold text-tinta">Questionário de Adoção</h2>
                   <p className="text-xs text-gray-500 md:text-sm">Condições do adotante e do lar</p>
                 </div>
               </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                 Questionário
               </span>
             </div>
@@ -516,7 +516,7 @@ export function Adocao() {
               )}
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">No caso de precisar viajar, com quem esse animal ficará?</label>
+                <label className="text-sm font-semibold text-tinta">No caso de precisar viajar, com quem esse animal ficará?</label>
                 <input type="text" value={viajarQuem} onChange={(e) => setViajarQuem(e.target.value)} className={inputCls} />
               </div>
 
@@ -529,7 +529,7 @@ export function Adocao() {
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Qual alimentação você irá oferecer ao animal?</label>
+                <label className="text-sm font-semibold text-tinta">Qual alimentação você irá oferecer ao animal?</label>
                 <input type="text" value={alimentacao} onChange={(e) => setAlimentacao(e.target.value)} className={inputCls} />
               </div>
 
@@ -544,14 +544,14 @@ export function Adocao() {
           </article>
 
           {/* Seção 3 - Endereço onde ficará */}
-          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                   <i className="bi bi-geo-alt"></i>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">Endereço onde ficará o animal</h2>
+                  <h2 className="text-lg font-bold text-tinta">Endereço onde ficará o animal</h2>
                   <p className="text-xs text-gray-500 md:text-sm">Local de guarda</p>
                 </div>
               </div>
@@ -566,13 +566,13 @@ export function Adocao() {
               </div>
               {maisAnimaisCasa && (
                 <div className="flex flex-col gap-1.5 sm:col-span-2">
-                  <label className="text-sm font-semibold text-[#1A1A1A]">Quantos?</label>
+                  <label className="text-sm font-semibold text-tinta">Quantos?</label>
                   <input type="number" value={quantosMaisAnimais} onChange={(e) => setQuantosMaisAnimais(e.target.value)} className={inputCls} />
                 </div>
               )}
 
               <div className="flex flex-col gap-1.5 sm:col-span-1">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Endereço onde ficará o animal</label>
+                <label className="text-sm font-semibold text-tinta">Endereço onde ficará o animal</label>
                 <div className="relative">
                   <select value={enderecoFicara} onChange={(e) => setEnderecoFicara(e.target.value)} className={`${inputCls} cursor-pointer appearance-none pr-9`}>
                     <option value="mesmo">Mesmo do adotante</option>
@@ -583,13 +583,13 @@ export function Adocao() {
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-1">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Local na casa (onde o animal ficará)</label>
+                <label className="text-sm font-semibold text-tinta">Local na casa (onde o animal ficará)</label>
                 <input type="text" value={localNaCasa} onChange={(e) => setLocalNaCasa(e.target.value)} className={inputCls} />
               </div>
 
               {enderecoFicara === "outro" && (
                 <div className="flex flex-col gap-1.5 sm:col-span-2">
-                  <label className="text-sm font-semibold text-[#1A1A1A]">Qual endereço?</label>
+                  <label className="text-sm font-semibold text-tinta">Qual endereço?</label>
                   <input type="text" value={enderecoFicaraOutro} onChange={(e) => setEnderecoFicaraOutro(e.target.value)} className={inputCls} />
                 </div>
               )}
@@ -597,25 +597,25 @@ export function Adocao() {
           </article>
 
           {/* Seção 4 - Declarações e assinatura */}
-          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                   <i className="bi bi-file-earmark-text"></i>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">Declarações e Assinatura</h2>
+                  <h2 className="text-lg font-bold text-tinta">Declarações e Assinatura</h2>
                   <p className="text-xs text-gray-500 md:text-sm">Termo oficial</p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                 <i className="bi bi-file-earmark-text"></i>
                 Termo Oficial
               </span>
             </div>
 
-            <div className="rounded-xl bg-[#f8f9ff] p-4 text-[#1A1A1A] flex flex-col gap-2.5 shadow-inner">
-              <div className="flex items-center gap-2 text-[#6f5d00] font-semibold text-sm">
+            <div className="rounded-xl bg-[#f8f9ff] p-4 text-tinta flex flex-col gap-2.5 shadow-inner">
+              <div className="flex items-center gap-2 text-ouro font-semibold text-sm">
                 <i className="bi bi-balance-scale text-[18px]"></i>
                 <span>Termo Oficial de Adoção Responsável</span>
               </div>
@@ -640,16 +640,16 @@ export function Adocao() {
 
             <div className="flex flex-col gap-1.5">
               <Toggle checked={aceiteDeclaracao} onChange={setAceiteDeclaracao} label="Aceito a declaração de responsabilidade (questionário)" />
-              {triedSubmit && !aceiteDeclaracao && <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>}
+              {triedSubmit && !aceiteDeclaracao && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
             </div>
 
             <div className="flex flex-col gap-1.5">
               <Toggle checked={aceiteTermo} onChange={setAceiteTermo} label="Aceito o termo de adoção responsável" />
-              {triedSubmit && !aceiteTermo && <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>}
+              {triedSubmit && !aceiteTermo && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-[#1A1A1A]">
+              <label className="text-sm font-semibold text-tinta">
                 Relatório / Observações
               </label>
               <textarea
@@ -680,23 +680,23 @@ export function Adocao() {
               />
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Local</label>
+                <label className="text-sm font-semibold text-tinta">Local</label>
                 <input type="text" value={localAssinatura} onChange={(e) => setLocalAssinatura(e.target.value)} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Data</label>
+                <label className="text-sm font-semibold text-tinta">Data</label>
                 <input type="date" value={dataAssinatura} onChange={(e) => setDataAssinatura(e.target.value)} className={inputCls} />
               </div>
             </div>
           </article>
 
-          <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm ${
+          <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm ${
               editando ? "sm:grid-cols-3" : "sm:grid-cols-2"
             }`}>
             <Link
               to={cancelarPara}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-white px-6 py-3 text-center text-sm font-medium text-[#1A1A1A] transition-all hover:bg-gray-50 active:scale-95"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-superficie px-6 py-3 text-center text-sm font-medium text-tinta transition-all hover:bg-gray-50 active:scale-95"
             >
               Cancelar
             </Link>
@@ -712,11 +712,11 @@ export function Adocao() {
             <button
               type="submit"
               disabled={saving}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-[#1A1A1A] shadow-sm transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-sobre-ouro shadow-sm transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
             >
               <span>{saving ? "Salvando..." : editando ? "Salvar alterações" : "Salvar Termo de Adoção"}</span>
               {!saving && (
-                <i className="bi bi-arrow-right text-[18px] text-[#1A1A1A]"></i>
+                <i className="bi bi-arrow-right text-[18px] text-tinta"></i>
               )}
             </button>
           </div>

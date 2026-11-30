@@ -26,7 +26,7 @@ import {
 } from "./dados";
 
 const EIXO = { fontSize: 11, fill: TINTA.secundaria };
-const CURSOR_BARRA = { fill: "rgba(25,25,25,0.05)" };
+const CURSOR_BARRA = { fill: TINTA.cursor };
 
 function eixoY() {
   return (
@@ -171,7 +171,7 @@ export function Movimentacao({ painel }: { painel: Painel }) {
           <button
             type="button"
             onClick={() => setOcultas(new Set())}
-            className="h-8 cursor-pointer rounded-lg px-2.5 text-xs font-medium text-[#666666] hover:bg-gray-50 hover:text-[#191919]"
+            className="h-8 cursor-pointer rounded-lg px-2.5 text-xs font-medium text-suave hover:bg-gray-50 hover:text-tinta"
           >
             Mostrar todos
           </button>
@@ -228,7 +228,7 @@ export function Movimentacao({ painel }: { painel: Painel }) {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   dot={dados.length <= 14 ? { r: 3, fill: m.cor, strokeWidth: 0 } : false}
-                  activeDot={{ r: 5, stroke: "#ffffff", strokeWidth: 2 }}
+                  activeDot={{ r: 5, stroke: TINTA.superficie, strokeWidth: 2 }}
                 />
               ))}
             </LineChart>

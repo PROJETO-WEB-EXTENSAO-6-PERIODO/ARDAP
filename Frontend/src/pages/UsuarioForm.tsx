@@ -95,7 +95,7 @@ export function UsuarioForm() {
   }
 
   const inputClass =
-    "flex w-full items-center gap-2 rounded-lg border border-gray-200 bg-[#F8FAFC] px-3 py-2.5 text-sm text-gray-700 outline-none transition-colors focus-within:border-[#1A1A1A] focus-within:bg-white";
+    "flex w-full items-center gap-2 rounded-lg border border-gray-200 bg-[#F8FAFC] px-3 py-2.5 text-sm text-gray-700 outline-none transition-colors focus-within:border-tinta focus-within:bg-superficie";
 
   return (
     <div className="min-h-screen bg-[#F3F4F8] flex flex-col">
@@ -124,7 +124,7 @@ export function UsuarioForm() {
             </span>
           </nav>
 
-          <div className="rounded-xl border-t-4 border-[#FFD900] bg-white p-6 shadow-sm md:p-8">
+          <div className="rounded-xl border-t-4 border-[#FFD900] bg-superficie p-6 shadow-sm md:p-8">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F0FE] text-[#1A73E8]">
@@ -148,7 +148,7 @@ export function UsuarioForm() {
             </div>
             
             {error && (
-              <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-[#DC2626]">
+              <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-erro">
                 {error}
               </p>
             )}
@@ -163,7 +163,7 @@ export function UsuarioForm() {
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <fieldset>
                 <legend className="mb-2 text-sm font-semibold">
-                  Nome <span className="text-[#DC2626]">*</span>
+                  Nome <span className="text-erro">*</span>
                 </legend>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="block">
@@ -183,7 +183,7 @@ export function UsuarioForm() {
                   </label>
                   <label className="block">
                     <span className="mb-1 block text-xs font-medium text-gray-600">
-                      Sobrenome <span className="text-[#DC2626]">*</span>
+                      Sobrenome <span className="text-erro">*</span>
                       <span className="ml-2 font-normal text-gray-400">
                         Sobrenome legal
                       </span>
@@ -205,7 +205,7 @@ export function UsuarioForm() {
               <label className="block">
                 <span className="mb-1 block text-sm font-semibold">
                   E-mail Institucional{" "}
-                  <span className="text-[#DC2626]">*</span>
+                  <span className="text-erro">*</span>
                 </span>
                 <span className={inputClass}>
                   <i className="bi bi-envelope"></i>
@@ -230,7 +230,7 @@ export function UsuarioForm() {
                     {editando ? (
                       <span className="text-xs font-normal text-gray-500">(opcional)</span>
                     ) : (
-                      <span className="text-[#DC2626]">*</span>
+                      <span className="text-erro">*</span>
                     )}
                   </span>
                   <span className={inputClass}>
@@ -267,7 +267,7 @@ export function UsuarioForm() {
                 <label className="block">
                   <span className="mb-1 block text-sm font-semibold">
                     Confirmar Senha{" "}
-                    {!editando && <span className="text-[#DC2626]">*</span>}
+                    {!editando && <span className="text-erro">*</span>}
                   </span>
                   <span className={inputClass}>
                     <i className="bi bi-shield-lock"></i>
@@ -303,7 +303,7 @@ export function UsuarioForm() {
               <fieldset>
                 <legend className="mb-2 text-sm font-semibold">
                   Nível de Permissão (Role){" "}
-                  <span className="text-[#DC2626]">*</span>
+                  <span className="text-erro">*</span>
                 </legend>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label
@@ -311,7 +311,7 @@ export function UsuarioForm() {
                       proprioUsuario ? "cursor-not-allowed opacity-60" : "cursor-pointer"
                     } ${
                       role === "funcionario"
-                        ? "border-[#1A1A1A] bg-white"
+                        ? "border-tinta bg-superficie"
                         : "border-gray-200 bg-gray-50"
                     }`}
                   >
@@ -328,7 +328,7 @@ export function UsuarioForm() {
                         <i className="bi bi-person-gear text-gray-500"></i>
                         Funcionário (Padrão)
                       </span>
-                      <span className="rounded-full bg-[#FFD900] px-2 py-0.5 text-[11px] font-semibold text-[#1A1A1A]">
+                      <span className="rounded-full bg-[#FFD900] px-2 py-0.5 text-[11px] font-semibold text-sobre-ouro">
                         Recomendado
                       </span>
                     </div>
@@ -341,7 +341,7 @@ export function UsuarioForm() {
                   <label
                     className={`relative flex cursor-pointer flex-col gap-3 rounded-xl border-2 p-4 transition-colors ${
                       role === "admin"
-                        ? "border-[#1A1A1A] bg-white"
+                        ? "border-tinta bg-superficie"
                         : "border-gray-200 bg-gray-50"
                     }`}
                   >
@@ -378,7 +378,7 @@ export function UsuarioForm() {
                 <button
                   type="button"
                   onClick={() => navigate("/usuarios")}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-200 bg-superficie px-5 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
                 >
                   <i className="bi bi-arrow-left"></i>
                   Cancelar
@@ -398,11 +398,11 @@ export function UsuarioForm() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-150 active:scale-95 disabled:opacity-60"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido transition-all duration-150 active:scale-95 disabled:opacity-60"
                 >
                   {loading ? (
                     <>
-                      <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></span>
+                      <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-superficie/30 border-t-white"></span>
                       Salvando...
                     </>
                   ) : (

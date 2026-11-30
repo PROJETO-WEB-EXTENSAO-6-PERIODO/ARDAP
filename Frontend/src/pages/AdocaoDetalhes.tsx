@@ -15,6 +15,7 @@ import {
   type TermoAdocao,
 } from "../services/adocoes";
 import { api } from "../services/api";
+import { FUNDO_ESPECIE, grupoDaEspecie } from "../services/especies";
 
 function Campo({ label, valor }: { label: string; valor: string | null }) {
   return (
@@ -22,7 +23,7 @@ function Campo({ label, valor }: { label: string; valor: string | null }) {
       <dt className="text-xs font-semibold text-gray-500">{label}</dt>
       <dd
         className={`whitespace-pre-wrap break-words text-sm ${
-          valor ? "font-medium text-[#1A1A1A]" : "text-gray-400"
+          valor ? "font-medium text-tinta" : "text-gray-400"
         }`}
       >
         {valor || "Não informado"}
@@ -43,7 +44,7 @@ function Assinatura({
   return (
     <div className="flex min-w-0 flex-col gap-1">
       <dt className="text-xs font-semibold text-gray-500">{label}</dt>
-      <dd className="flex h-32 items-center justify-center rounded-xl border border-gray-200 bg-white p-2">
+      <dd className="forcar-claro flex h-32 items-center justify-center rounded-xl border border-gray-200 bg-superficie p-2">
         <VerAssinatura valor={valor} url={url} descricao={label} />
       </dd>
     </div>
@@ -53,10 +54,10 @@ function Assinatura({
 function Resposta({ label, valor }: { label: string; valor: boolean | null }) {
   return (
     <div className="flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-3">
-      <dt className="text-sm text-[#1A1A1A]">{label}</dt>
+      <dt className="text-sm text-tinta">{label}</dt>
       <dd
         className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
-          valor ? "bg-[#1A1A1A] text-white" : "bg-gray-200 text-gray-600"
+          valor ? "bg-solido text-sobre-solido" : "bg-gray-200 text-gray-600"
         }`}
       >
         {valor === null ? "Não informado" : valor ? "Sim" : "Não"}
@@ -75,12 +76,12 @@ function Cartao({
   children: ReactNode;
 }) {
   return (
-    <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+    <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
           <i aria-hidden="true" className={`bi ${icone}`}></i>
         </div>
-        <h2 className="text-lg font-bold text-[#1A1A1A]">{titulo}</h2>
+        <h2 className="text-lg font-bold text-tinta">{titulo}</h2>
       </div>
       {children}
     </article>
@@ -93,8 +94,8 @@ function Detalhes({ adocao }: { adocao: TermoAdocao }) {
 
   return (
     <>
-      <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
-        <div className="flex h-36 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-green-50 text-6xl">
+      <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm sm:flex-row sm:items-center">
+        <div className={`flex h-36 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xl text-6xl ${FUNDO_ESPECIE[grupoDaEspecie(animal?.especie)]}`}>
           {animal?.tem_foto ? (
             <FotoAnimal
               src={animal.foto_mini_url}
@@ -110,7 +111,7 @@ function Detalhes({ adocao }: { adocao: TermoAdocao }) {
           <p className="text-sm text-gray-500">
             Termo nº {adocao.id}
           </p>
-          <h1 className="mt-1 break-words text-2xl font-bold leading-tight tracking-tight text-[#1A1A1A]">
+          <h1 className="mt-1 break-words text-2xl font-bold leading-tight tracking-tight text-tinta">
             {nomeDoAnimal(animal)}
           </h1>
           {animal && (
@@ -120,7 +121,7 @@ function Detalhes({ adocao }: { adocao: TermoAdocao }) {
                 .join(" • ")}
             </p>
           )}
-          <p className="mt-2 break-words text-sm text-[#1A1A1A]">
+          <p className="mt-2 break-words text-sm text-tinta">
             Adotante: <strong>{adocao.nome_adotante}</strong>
           </p>
           <div className="mt-2">
@@ -129,7 +130,7 @@ function Detalhes({ adocao }: { adocao: TermoAdocao }) {
         </div>
         <Link
           to={`/adocoes/${adocao.id}/editar`}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-[#1A1A1A] transition-all hover:opacity-90 active:scale-95"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
         >
           <i aria-hidden="true" className="bi bi-pencil"></i>
           Editar
@@ -137,7 +138,7 @@ function Detalhes({ adocao }: { adocao: TermoAdocao }) {
         {animal && (
           <Link
             to={`/animais/${animal.id}`}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white transition-all active:scale-95"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido transition-all active:scale-95"
           >
             Ver ficha do animal
           </Link>
@@ -275,7 +276,7 @@ export function AdocaoDetalhes() {
   }, [id]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F3F2ED]">
+    <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
         <nav
@@ -284,18 +285,18 @@ export function AdocaoDetalhes() {
         >
           <Link
             to="/adocoes/registradas"
-            className="font-medium transition-colors hover:text-[#1A1A1A]"
+            className="font-medium transition-colors hover:text-tinta"
           >
             <i aria-hidden="true" className="bi bi-arrow-left"></i> Adoções
           </Link>
           <span className="text-gray-400">&gt;</span>
-          <span className="font-medium text-[#1A1A1A]">Termo de adoção</span>
+          <span className="font-medium text-tinta">Termo de adoção</span>
         </nav>
 
         {erro && (
           <div
             role="alert"
-            className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626]"
+            className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro"
           >
             {erro}
           </div>

@@ -51,7 +51,7 @@ export function BotaoExcluir({
         type="button"
         onClick={abrir}
         disabled={disabled}
-        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-[#DC2626] bg-white px-6 py-3 text-center text-sm font-medium text-[#DC2626] transition-all hover:bg-red-50 active:scale-95 disabled:opacity-60"
+        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-erro bg-superficie px-6 py-3 text-center text-sm font-medium text-erro transition-all hover:bg-red-50 active:scale-95 disabled:opacity-60"
       >
         <i aria-hidden="true" className="bi bi-trash"></i>
         Excluir
@@ -63,7 +63,7 @@ export function BotaoExcluir({
         onCancel={(e) => {
           if (excluindo) e.preventDefault();
         }}
-        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-6 text-[#1A1A1A] shadow-xl backdrop:bg-black/50"
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-superficie p-6 text-tinta shadow-xl backdrop:bg-black/50"
       >
         <h2 id="titulo-excluir" className="text-lg font-bold">
           Excluir {nome}?
@@ -74,7 +74,7 @@ export function BotaoExcluir({
         {erro && (
           <p
             role="alert"
-            className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-[#DC2626]"
+            className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-erro"
           >
             {erro}
           </p>

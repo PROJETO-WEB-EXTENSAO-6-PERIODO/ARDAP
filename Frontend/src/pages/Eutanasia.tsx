@@ -10,7 +10,7 @@ import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
 
 const inputCls =
-  "w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
+  "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
 
 function maskCPF(v: string) {
   let n = v.replace(/\D/g, "");
@@ -42,7 +42,7 @@ function Toggle({
 }) {
   return (
     <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-3">
-      <span className="text-sm font-medium text-[#1A1A1A]">{label}</span>
+      <span className="text-sm font-medium text-tinta">{label}</span>
       <button
         type="button"
         role="switch"
@@ -50,12 +50,12 @@ function Toggle({
         aria-label={label}
         onClick={() => onChange(!checked)}
         className={`relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors ${
-          checked ? "bg-[#1A1A1A]" : "bg-gray-200"
+          checked ? "bg-solido" : "bg-gray-200"
         }`}
       >
         <span
-          className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border border-gray-300 bg-white transition-all ${
-            checked ? "translate-x-full border-white" : ""
+          className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border border-gray-300 bg-superficie transition-all ${
+            checked ? "translate-x-full border-superficie" : ""
           }`}
         />
       </button>
@@ -223,29 +223,29 @@ export function Eutanasia() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#EDF2FB]">
+    <div className="flex min-h-screen flex-col bg-pagina-azul">
       <Header />
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
         <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-sm text-gray-500">
-          <Link to="/home" className="flex items-center gap-1 font-medium transition-colors hover:text-[#1A1A1A]">
+          <Link to="/home" className="flex items-center gap-1 font-medium transition-colors hover:text-tinta">
             <i className="bi bi-house text-[16px]"></i>
             <span>Início</span>
           </Link>
           <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-[#1A1A1A]">Termo de Eutanásia</span>
+          <span className="font-medium text-tinta">Termo de Eutanásia</span>
         </nav>
 
-        <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
           <div className="flex flex-col">
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-[#1A1A1A]">
+            <h1 className="text-2xl font-bold leading-tight tracking-tight text-tinta">
               Termo de Consentimento para Eutanásia
             </h1>
             {editando && (
-              <p className="mt-1 text-sm font-semibold text-[#1A1A1A]">
+              <p className="mt-1 text-sm font-semibold text-tinta">
                 Editando o registro nº {idEdicao}
               </p>
             )}
-            <p className="mt-1 text-sm text-[#6f5d00] font-semibold">
+            <p className="mt-1 text-sm text-ouro font-semibold">
               ARDAP – Associação Recanto dos Animais em Perigo
             </p>
           </div>
@@ -266,7 +266,7 @@ export function Eutanasia() {
         )}
 
         {formError && (
-          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626]">
+          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
             {formError}
           </div>
         )}
@@ -275,14 +275,14 @@ export function Eutanasia() {
           <SeletorAnimal animal={animal} onChange={vincularAnimal} />
 
           {/* Seção 1 – Dados do Animal */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                   <i className="bi bi-heart"></i>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">Dados do Animal</h2>
+                  <h2 className="text-lg font-bold text-tinta">Dados do Animal</h2>
                   <p className="text-xs text-gray-500 md:text-sm">Identificação do animal</p>
                 </div>
               </div>
@@ -293,22 +293,22 @@ export function Eutanasia() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Nome do animal</label>
+                <label className="text-sm font-semibold text-tinta">Nome do animal</label>
                 <input type="text" value={nomeAnimal} onChange={(e) => setNomeAnimal(e.target.value)} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Espécie</label>
+                <label className="text-sm font-semibold text-tinta">Espécie</label>
                 <input type="text" value={especie} onChange={(e) => setEspecie(e.target.value)} placeholder="Ex: Cão, Gato" className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Raça</label>
+                <label className="text-sm font-semibold text-tinta">Raça</label>
                 <input type="text" value={raca} onChange={(e) => setRaca(onlyLetters(e.target.value))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Sexo</label>
+                <label className="text-sm font-semibold text-tinta">Sexo</label>
                 <select value={sexo} onChange={(e) => setSexo(e.target.value)} className={inputCls}>
                   <option value="">Selecione...</option>
                   <option value="macho">Macho</option>
@@ -317,43 +317,43 @@ export function Eutanasia() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Idade (real ou aproximada)</label>
+                <label className="text-sm font-semibold text-tinta">Idade (real ou aproximada)</label>
                 <input type="text" value={idade} onChange={(e) => setIdade(onlyDigits(e.target.value, 3))} placeholder="Ex: 2" className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Pelagem</label>
+                <label className="text-sm font-semibold text-tinta">Pelagem</label>
                 <input type="text" value={pelagem} onChange={(e) => setPelagem(onlyLetters(e.target.value))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">CRMV do Médico Veterinário</label>
+                <label className="text-sm font-semibold text-tinta">CRMV do Médico Veterinário</label>
                 <input type="text" value={crmv} onChange={(e) => setCrmv(onlyDigits(e.target.value, 10))} placeholder="Número do CRMV" className={inputCls} />
               </div>
             </div>
           </article>
 
           {/* Seção 2 – Dados do Responsável */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                   <i className="bi bi-person"></i>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">Dados do Responsável</h2>
+                  <h2 className="text-lg font-bold text-tinta">Dados do Responsável</h2>
                   <p className="text-xs text-gray-500 md:text-sm">Identificação e endereço</p>
                 </div>
               </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                 Campos Obrigatórios *
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">
-                  Nome do responsável <span className="font-bold text-[#DC2626]">*</span>
+                <label className="text-sm font-semibold text-tinta">
+                  Nome do responsável <span className="font-bold text-erro">*</span>
                 </label>
                 <input
                   type="text"
@@ -363,12 +363,12 @@ export function Eutanasia() {
                   className={inputCls}
                 />
                 {triedSubmit && !nomeResponsavel.trim() && (
-                  <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>
+                  <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>
                 )}
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">RG</label>
+                <label className="text-sm font-semibold text-tinta">RG</label>
                 <input
                   type="text"
                   value={rg}
@@ -379,7 +379,7 @@ export function Eutanasia() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">CPF</label>
+                <label className="text-sm font-semibold text-tinta">CPF</label>
                 <input
                   type="text"
                   value={cpf}
@@ -390,7 +390,7 @@ export function Eutanasia() {
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Endereço</label>
+                <label className="text-sm font-semibold text-tinta">Endereço</label>
                 <input
                   type="text"
                   value={endereco}
@@ -401,7 +401,7 @@ export function Eutanasia() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Bairro</label>
+                <label className="text-sm font-semibold text-tinta">Bairro</label>
                 <input
                   type="text"
                   value={bairro}
@@ -411,7 +411,7 @@ export function Eutanasia() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Cidade</label>
+                <label className="text-sm font-semibold text-tinta">Cidade</label>
                 <input
                   type="text"
                   value={cidade}
@@ -421,7 +421,7 @@ export function Eutanasia() {
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Telefone/E-mail</label>
+                <label className="text-sm font-semibold text-tinta">Telefone/E-mail</label>
                 <input
                   type="text"
                   value={telefoneEmail}
@@ -433,14 +433,14 @@ export function Eutanasia() {
           </article>
 
           {/* Seção 3 – Autorização */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
                   <i className="bi bi-file-earmark-text"></i>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">
+                  <h2 className="text-lg font-bold text-tinta">
                     Autorização para Eutanásia
                   </h2>
                   <p className="text-xs text-gray-500 md:text-sm">
@@ -448,14 +448,14 @@ export function Eutanasia() {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                 <i className="bi bi-file-earmark-text"></i>
                 Termo Oficial
               </span>
             </div>
 
-            <div className="rounded-xl bg-[#f8f9ff] p-4 text-[#1A1A1A] flex flex-col gap-2.5 shadow-inner">
-              <div className="flex items-center gap-2 text-[#6f5d00] font-semibold text-sm">
+            <div className="rounded-xl bg-[#f8f9ff] p-4 text-tinta flex flex-col gap-2.5 shadow-inner">
+              <div className="flex items-center gap-2 text-ouro font-semibold text-sm">
                 <i className="bi bi-balance-scale text-[18px]"></i>
                 <span>Termo de Consentimento para Eutanásia</span>
               </div>
@@ -478,12 +478,12 @@ export function Eutanasia() {
             <div className="flex flex-col gap-1.5">
               <Toggle checked={declaracaoAceite} onChange={setDeclaracaoAceite} label="Aceito o termo de consentimento para eutanásia" />
               {triedSubmit && !declaracaoAceite && (
-                <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>
+                <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>
               )}
             </div>
 
-            <div className="rounded-xl bg-[#f8f9ff] p-4 text-[#1A1A1A] flex flex-col gap-2.5 shadow-inner">
-              <div className="flex items-center gap-2 text-[#6f5d00] font-semibold text-sm">
+            <div className="rounded-xl bg-[#f8f9ff] p-4 text-tinta flex flex-col gap-2.5 shadow-inner">
+              <div className="flex items-center gap-2 text-ouro font-semibold text-sm">
                 <i className="bi bi-info-circle text-[18px]"></i>
                 <span>Cuidados Pós-eutanásia</span>
               </div>
@@ -507,7 +507,7 @@ export function Eutanasia() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Local</label>
+                <label className="text-sm font-semibold text-tinta">Local</label>
                 <input
                   type="text"
                   value={localDeclaracao}
@@ -517,7 +517,7 @@ export function Eutanasia() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-[#1A1A1A]">Data</label>
+                <label className="text-sm font-semibold text-tinta">Data</label>
                 <input
                   type="date"
                   value={dataDeclaracao}
@@ -528,12 +528,12 @@ export function Eutanasia() {
             </div>
           </article>
 
-          <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm ${
+          <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm ${
               editando ? "sm:grid-cols-3" : "sm:grid-cols-2"
             }`}>
             <Link
               to={cancelarPara}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-white px-6 py-3 text-center text-sm font-medium text-[#1A1A1A] transition-all hover:bg-gray-50 active:scale-95"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-superficie px-6 py-3 text-center text-sm font-medium text-tinta transition-all hover:bg-gray-50 active:scale-95"
             >
               Cancelar
             </Link>
@@ -549,11 +549,11 @@ export function Eutanasia() {
             <button
               type="submit"
               disabled={saving}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-[#1A1A1A] shadow-sm transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-sobre-ouro shadow-sm transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
             >
               <span>{saving ? "Salvando..." : editando ? "Salvar alterações" : "Salvar Termo de Eutanásia"}</span>
               {!saving && (
-                <i className="bi bi-arrow-right text-[18px] text-[#1A1A1A]"></i>
+                <i className="bi bi-arrow-right text-[18px] text-tinta"></i>
               )}
             </button>
           </div>

@@ -33,7 +33,7 @@ export function Autoria({
       ></i>
       <span className="min-w-0 break-words">
         {acao} por{" "}
-        <strong className="font-semibold text-[#1A1A1A]">{nomeDoAutor(autor)}</strong>
+        <strong className="font-semibold text-tinta">{nomeDoAutor(autor)}</strong>
         {quando && ` em ${quando}`}
       </span>
     </p>

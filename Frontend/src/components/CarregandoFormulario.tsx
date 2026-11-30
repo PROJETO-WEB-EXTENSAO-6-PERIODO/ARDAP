@@ -3,14 +3,14 @@ import { Header } from "./Header";
 
 export function CarregandoFormulario({ erro, voltarPara }: { erro: string; voltarPara: string }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#EDF2FB]">
+    <div className="flex min-h-screen flex-col bg-pagina-azul">
       <Header />
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-4 px-4 py-8 md:px-8">
         {erro ? (
           <>
             <p
               role="alert"
-              className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626]"
+              className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro"
             >
               {erro}
             </p>

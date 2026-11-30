@@ -9,7 +9,7 @@ import {
 } from "../services/assinaturas";
 
 const botaoCls =
-  "flex items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] px-6 py-3 text-sm font-medium text-[#1A1A1A] transition-all active:scale-95 disabled:opacity-60";
+  "flex items-center justify-center gap-2 rounded-lg border-2 border-tinta px-6 py-3 text-sm font-medium text-tinta transition-all active:scale-95 disabled:opacity-60";
 
 export function MinhaAssinatura() {
   const [salva, setSalva] = useState<string | null>(null);
@@ -55,21 +55,21 @@ export function MinhaAssinatura() {
   const alterou = !!valor && valor !== salva;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#EDF2FB]">
+    <div className="flex min-h-screen flex-col bg-pagina-azul">
       <Header />
       <main className="mx-auto flex w-full max-w-3xl flex-grow flex-col gap-4 px-4 py-6 md:px-8 md:py-8">
         <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-sm text-gray-500">
-          <Link to="/home" className="flex items-center gap-1 font-medium transition-colors hover:text-[#1A1A1A]">
+          <Link to="/home" className="flex items-center gap-1 font-medium transition-colors hover:text-tinta">
             <i className="bi bi-house text-[16px]"></i>
             <span>Início</span>
           </Link>
           <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-[#1A1A1A]">Minha assinatura</span>
+          <span className="font-medium text-tinta">Minha assinatura</span>
         </nav>
 
-        <section className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+        <section className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
           <div>
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-[#1A1A1A]">
+            <h1 className="text-2xl font-bold leading-tight tracking-tight text-tinta">
               Minha assinatura
             </h1>
             <p className="mt-1 text-sm text-gray-600">
@@ -83,7 +83,7 @@ export function MinhaAssinatura() {
               role={mensagem.tipo === "erro" ? "alert" : "status"}
               className={`rounded-xl border p-3 text-sm font-medium ${
                 mensagem.tipo === "erro"
-                  ? "border-red-300 bg-red-50 text-[#DC2626]"
+                  ? "border-red-300 bg-red-50 text-erro"
                   : "border-green-300 bg-green-100 text-green-800"
               }`}
             >
@@ -109,7 +109,7 @@ export function MinhaAssinatura() {
                     type="button"
                     disabled={ocupado}
                     onClick={() => executar(apagarMinhaAssinatura, "Assinatura removida.", null)}
-                    className={`${botaoCls} bg-white hover:bg-red-50 hover:text-red-700`}
+                    className={`${botaoCls} bg-superficie hover:bg-red-50 hover:text-red-700`}
                   >
                     <i className="bi bi-trash"></i>
                     Remover assinatura

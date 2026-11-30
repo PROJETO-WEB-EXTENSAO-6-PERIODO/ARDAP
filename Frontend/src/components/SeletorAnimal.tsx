@@ -173,10 +173,10 @@ export function SeletorAnimal({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <span id={`${idBase}-rotulo`} className="text-sm font-semibold text-[#1A1A1A]">
+      <span id={`${idBase}-rotulo`} className="text-sm font-semibold text-tinta">
         Vincular animal cadastrado{" "}
         {obrigatorio ? (
-          <span className="font-bold text-[#DC2626]">*</span>
+          <span className="font-bold text-erro">*</span>
         ) : (
           <span className="text-xs font-normal text-gray-500">(opcional)</span>
         )}
@@ -191,13 +191,13 @@ export function SeletorAnimal({
             aria-expanded={aberto}
             aria-labelledby={`${idBase}-rotulo ${idBase}-valor`}
             onClick={() => (aberto ? setAberto(false) : abrir())}
-            className="flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg border border-gray-200 bg-white px-3 text-left text-sm focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
+            className="flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg border border-gray-200 bg-superficie px-3 text-left text-sm focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900]"
           >
             {animal && <Miniatura animal={animal} />}
             <span
               id={`${idBase}-valor`}
               className={`min-w-0 flex-1 truncate ${
-                animal ? "font-semibold text-[#1A1A1A]" : "text-gray-500"
+                animal ? "font-semibold text-tinta" : "text-gray-500"
               }`}
             >
               {animal ? nomeExibido(animal) : "Selecione um animal"}
@@ -211,7 +211,7 @@ export function SeletorAnimal({
           </button>
 
           {aberto && (
-            <div className="absolute left-0 top-full z-20 mt-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
+            <div className="absolute left-0 top-full z-20 mt-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-superficie shadow-lg">
               <div className="relative p-2.5">
                 <input
                   autoFocus
@@ -231,7 +231,7 @@ export function SeletorAnimal({
                   }}
                   onKeyDown={aoTeclar}
                   placeholder="Buscar pelo nome..."
-                  className="w-full rounded-md border border-gray-200 py-2 pl-3 pr-9 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1A1A1A] focus:outline-none"
+                  className="w-full rounded-md border border-gray-200 py-2 pl-3 pr-9 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none"
                 />
                 <i
                   aria-hidden="true"
@@ -240,7 +240,7 @@ export function SeletorAnimal({
               </div>
 
               {erro && (
-                <p role="alert" className="px-3 pb-3 text-sm text-[#DC2626]">
+                <p role="alert" className="px-3 pb-3 text-sm text-erro">
                   Não foi possível carregar.{" "}
                   <button
                     type="button"
@@ -277,7 +277,7 @@ export function SeletorAnimal({
                     onMouseDown={(e) => e.preventDefault()}
                     onMouseEnter={() => setAtivo(indice)}
                     onClick={() => escolher(a)}
-                    className={`flex cursor-pointer items-center gap-2.5 px-3 py-1.5 text-sm text-[#1A1A1A] ${
+                    className={`flex cursor-pointer items-center gap-2.5 px-3 py-1.5 text-sm text-tinta ${
                       indice === ativo ? "bg-gray-100" : ""
                     }`}
                   >
@@ -308,21 +308,21 @@ export function SeletorAnimal({
             <Link
               to={`/animais/${animal.id}`}
               target="_blank"
-              className="text-[#1A1A1A] hover:underline"
+              className="text-tinta hover:underline"
             >
               Ver ficha
             </Link>
             <button
               type="button"
               onClick={() => onChange(null)}
-              className="cursor-pointer text-[#DC2626] hover:underline"
+              className="cursor-pointer text-erro hover:underline"
             >
               Remover vínculo
             </button>
           </div>
         )}
       </div>
-      {invalido && <p className="text-xs text-[#DC2626]">Campo obrigatório</p>}
+      {invalido && <p className="text-xs text-erro">Campo obrigatório</p>}
     </div>
   );
 }

@@ -17,7 +17,7 @@ const SITUACOES = [
 ];
 
 const inputCls =
-  "w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
+  "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
 
 export function Supatas() {
   const orgaoSolicitante =
@@ -229,7 +229,7 @@ export function Supatas() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#EDF2FB]">
+    <div className="flex min-h-screen flex-col bg-pagina-azul">
       <Header />
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
@@ -239,27 +239,27 @@ export function Supatas() {
         >
           <Link
             to="/home"
-            className="flex items-center gap-1 font-medium transition-colors hover:text-[#1A1A1A]"
+            className="flex items-center gap-1 font-medium transition-colors hover:text-tinta"
           >
             <i className="bi bi-house text-[16px]"></i>
             <span>Início</span>
           </Link>
           <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-[#1A1A1A]">Solicitação SUPATAS</span>
+          <span className="font-medium text-tinta">Solicitação SUPATAS</span>
         </nav>
 
         {/* Cabeçalho do formulário */}
-        <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
           <div className="flex flex-col">
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-[#1A1A1A]">
+            <h1 className="text-2xl font-bold leading-tight tracking-tight text-tinta">
               Solicitação de Atendimento
             </h1>
             {editando && (
-              <p className="mt-1 text-sm font-semibold text-[#1A1A1A]">
+              <p className="mt-1 text-sm font-semibold text-tinta">
                 Editando o registro nº {idEdicao}
               </p>
             )}
-            <p className="mt-1 text-sm text-[#6f5d00] font-semibold">
+            <p className="mt-1 text-sm text-ouro font-semibold">
               SUPATAS – Superintendência de Proteção e Bem-Estar Animal
             </p>
           </div>
@@ -286,7 +286,7 @@ export function Supatas() {
         )}
 
         {formError && (
-          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-[#DC2626]">
+          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-erro">
             {formError}
           </div>
         )}
@@ -295,14 +295,14 @@ export function Supatas() {
           <SeletorAnimal animal={animal} onChange={vincularAnimal} />
 
           {/* Seção 1 – Dados do Órgão Solicitante */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <span className="font-bold text-[#1A1A1A]">1</span>
+                  <span className="font-bold text-tinta">1</span>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">
+                  <h2 className="text-lg font-bold text-tinta">
                     Dados do Órgão Solicitante
                   </h2>
                   <p className="text-xs text-gray-500 md:text-sm">
@@ -310,7 +310,7 @@ export function Supatas() {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                 Encaminhamento Municipal
               </span>
             </div>
@@ -318,7 +318,7 @@ export function Supatas() {
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
                 <label
-                  className="text-sm font-semibold text-[#1A1A1A]"
+                  className="text-sm font-semibold text-tinta"
                   htmlFor="orgao_origem"
                 >
                   Órgão de Origem
@@ -327,14 +327,14 @@ export function Supatas() {
                   Preenchimento Fixo
                 </span>
               </div>
-              <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#f8f9ff] text-[#1A1A1A] shadow-inner">
+              <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#f8f9ff] text-tinta shadow-inner">
                 <i className="bi bi-bank text-[#FFD900] text-[20px]"></i>
                 <input
                   id="orgao_origem"
                   type="text"
                   value={orgaoSolicitante}
                   readOnly
-                  className="bg-transparent border-0 font-body-md text-[#1A1A1A] w-full outline-none cursor-not-allowed"
+                  className="bg-transparent border-0 font-body-md text-tinta w-full outline-none cursor-not-allowed"
                 />
               </div>
             </div>
@@ -343,11 +343,11 @@ export function Supatas() {
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="responsavel_enc"
                   >
                     Nome do responsável pelo encaminhamento{" "}
-                    <span className="font-bold text-[#DC2626]">*</span>
+                    <span className="font-bold text-erro">*</span>
                   </label>
                 </div>
                 <input
@@ -359,7 +359,7 @@ export function Supatas() {
                   className={inputCls}
                 />
                 {triedSubmit && !responsavel.trim() && (
-                  <p className="mt-0.5 text-xs text-[#DC2626]">
+                  <p className="mt-0.5 text-xs text-erro">
                     Campo obrigatório
                   </p>
                 )}
@@ -368,11 +368,11 @@ export function Supatas() {
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <label
-                    className="text-sm font-semibold text-[#1A1A1A]"
+                    className="text-sm font-semibold text-tinta"
                     htmlFor="data_encaminhamento"
                   >
                     Data do encaminhamento{" "}
-                    <span className="font-bold text-[#DC2626]">*</span>
+                    <span className="font-bold text-erro">*</span>
                   </label>
                 </div>
                 <input
@@ -384,7 +384,7 @@ export function Supatas() {
                   className={inputCls}
                 />
                 {triedSubmit && !dataEncaminhamento && (
-                  <p className="mt-0.5 text-xs text-[#DC2626]">
+                  <p className="mt-0.5 text-xs text-erro">
                     Campo obrigatório
                   </p>
                 )}
@@ -393,14 +393,14 @@ export function Supatas() {
           </article>
 
           {/* Seção 2 – Dados do Animal Encaminhado */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <span className="font-bold text-[#1A1A1A]">2</span>
+                  <span className="font-bold text-tinta">2</span>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">
+                  <h2 className="text-lg font-bold text-tinta">
                     Dados do Animal Encaminhado
                   </h2>
                   <p className="text-xs text-gray-500 md:text-sm">
@@ -408,15 +408,15 @@ export function Supatas() {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                 Campos Obrigatórios *
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">
-                  Espécie <span className="font-bold text-[#DC2626]">*</span>
+                <label className="text-sm font-semibold text-tinta">
+                  Espécie <span className="font-bold text-erro">*</span>
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
@@ -441,7 +441,7 @@ export function Supatas() {
                         className="sr-only"
                       />
                       <i className={`bi ${o.icon} text-[24px]`}></i>
-                      <span className="font-label-md text-[#1A1A1A]">
+                      <span className="font-label-md text-tinta">
                         {o.label}
                       </span>
                     </label>
@@ -449,9 +449,9 @@ export function Supatas() {
                 </div>
                 {especie === "outro" && (
                   <div className="flex flex-col gap-1.5 mt-2">
-                    <label className="font-label-sm text-[#1A1A1A]">
+                    <label className="font-label-sm text-tinta">
                       Especificar espécie{" "}
-                      <span className="font-bold text-[#DC2626]">*</span>
+                      <span className="font-bold text-erro">*</span>
                     </label>
                     <input
                       type="text"
@@ -463,15 +463,15 @@ export function Supatas() {
                   </div>
                 )}
                 {triedSubmit && !especie && (
-                  <p className="mt-0.5 text-xs text-[#DC2626]">
+                  <p className="mt-0.5 text-xs text-erro">
                     Campo obrigatório
                   </p>
                 )}
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-semibold text-[#1A1A1A]">
-                  Sexo <span className="font-bold text-[#DC2626]">*</span>
+                <label className="text-sm font-semibold text-tinta">
+                  Sexo <span className="font-bold text-erro">*</span>
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
@@ -482,7 +482,7 @@ export function Supatas() {
                       key={o.value}
                       className={`cursor-pointer flex items-center justify-center gap-2 p-3.5 rounded-xl border border-gray-200 transition-colors hover:bg-gray-50 ${
                         sexo === o.value
-                          ? "border-[#1A1A1A] bg-[#f8f9ff] ring-1 ring-[#1A1A1A]"
+                          ? "border-tinta bg-[#f8f9ff] ring-1 ring-tinta"
                           : ""
                       }`}
                     >
@@ -492,17 +492,17 @@ export function Supatas() {
                         value={o.value}
                         checked={sexo === o.value}
                         onChange={(e) => setSexo(e.target.value)}
-                        className="h-4 w-4 accent-[#1A1A1A]"
+                        className="h-4 w-4 accent-tinta"
                       />
                       <i className={`bi ${o.icon} text-[20px]`}></i>
-                      <span className="font-label-md text-[#1A1A1A]">
+                      <span className="font-label-md text-tinta">
                         {o.label}
                       </span>
                     </label>
                   ))}
                 </div>
                 {triedSubmit && !sexo && (
-                  <p className="mt-0.5 text-xs text-[#DC2626]">
+                  <p className="mt-0.5 text-xs text-erro">
                     Campo obrigatório
                   </p>
                 )}
@@ -511,7 +511,7 @@ export function Supatas() {
 
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-sm font-semibold text-[#1A1A1A]">
+                <label className="text-sm font-semibold text-tinta">
                   Nome do animal
                 </label>
                 <span className="text-xs text-gray-500">(opcional)</span>
@@ -526,8 +526,8 @@ export function Supatas() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-[#1A1A1A]">
-                Situação do animal <span className="font-bold text-[#DC2626]">*</span>
+              <label className="text-sm font-semibold text-tinta">
+                Situação do animal <span className="font-bold text-erro">*</span>
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {SITUACOES.map((s) => (
@@ -535,7 +535,7 @@ export function Supatas() {
                     key={s.value}
                     className={`cursor-pointer flex flex-col items-center justify-center text-center p-3.5 rounded-xl border border-gray-200 h-full gap-1.5 transition-colors hover:bg-gray-50 ${
                       situacao === s.value
-                        ? "border-[#DC2626] bg-[#fdecea] ring-1 ring-[#DC2626]"
+                        ? "border-erro bg-[#fdecea] ring-1 ring-erro"
                         : ""
                     }`}
                   >
@@ -548,7 +548,7 @@ export function Supatas() {
                       className="sr-only"
                     />
                     <i className={`bi ${s.icon} text-[26px]`}></i>
-                    <span className="font-label-md text-[#1A1A1A]">
+                    <span className="font-label-md text-tinta">
                       {s.label}
                     </span>
                   </label>
@@ -556,9 +556,9 @@ export function Supatas() {
               </div>
               {situacao === "outros" && (
                 <div className="flex flex-col gap-1.5 mt-2">
-                  <label className="font-label-sm text-[#1A1A1A]">
+                  <label className="font-label-sm text-tinta">
                     Descreva a situação do animal{" "}
-                    <span className="font-bold text-[#DC2626]">*</span>
+                    <span className="font-bold text-erro">*</span>
                   </label>
                   <input
                     type="text"
@@ -570,7 +570,7 @@ export function Supatas() {
                 </div>
               )}
               {triedSubmit && !situacao && (
-                <p className="mt-0.5 text-xs text-[#DC2626]">
+                <p className="mt-0.5 text-xs text-erro">
                   Campo obrigatório
                 </p>
               )}
@@ -579,9 +579,9 @@ export function Supatas() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-semibold text-[#1A1A1A]">
+                  <label className="text-sm font-semibold text-tinta">
                     Local onde foi recolhido{" "}
-                    <span className="font-bold text-[#DC2626]">*</span>
+                    <span className="font-bold text-erro">*</span>
                   </label>
                 </div>
                 <input
@@ -592,7 +592,7 @@ export function Supatas() {
                   className={inputCls}
                 />
                 {triedSubmit && !localRecolhimento.trim() && (
-                  <p className="mt-0.5 text-xs text-[#DC2626]">
+                  <p className="mt-0.5 text-xs text-erro">
                     Campo obrigatório
                   </p>
                 )}
@@ -600,7 +600,7 @@ export function Supatas() {
 
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-semibold text-[#1A1A1A]">
+                  <label className="text-sm font-semibold text-tinta">
                     Nome da pessoa que fez o resgate
                   </label>
                   <span className="text-xs text-gray-500">(opcional)</span>
@@ -617,14 +617,14 @@ export function Supatas() {
           </article>
 
           {/* Seção 3 – Declaração de Responsabilidade */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <span className="font-bold text-[#1A1A1A]">3</span>
+                  <span className="font-bold text-tinta">3</span>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">
+                  <h2 className="text-lg font-bold text-tinta">
                     Declaração de Responsabilidade
                   </h2>
                   <p className="text-xs text-gray-500 md:text-sm">
@@ -632,14 +632,14 @@ export function Supatas() {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                 <i className="bi bi-file-earmark-text"></i>
                 Termo Oficial
               </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#f8f9ff] text-[#1A1A1A] flex flex-col gap-2.5 shadow-inner">
-              <div className="flex items-center gap-2 text-[#6f5d00] font-label-md">
+            <div className="p-4 rounded-xl bg-[#f8f9ff] text-tinta flex flex-col gap-2.5 shadow-inner">
+              <div className="flex items-center gap-2 text-ouro font-label-md">
                 <i className="bi bi-balance-scale text-[18px]"></i>
                 <span>Termo Oficial de Custódia e Encaminhamento</span>
               </div>
@@ -661,7 +661,7 @@ export function Supatas() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-[#1A1A1A]">
+              <label className="text-sm font-semibold text-tinta">
                 Relatório / Observações Clínicas Iniciais
               </label>
               <textarea
@@ -675,14 +675,14 @@ export function Supatas() {
           </article>
 
           {/* Seção 4 – Assinatura do Responsável (SUPATAS) */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <span className="font-bold text-[#1A1A1A]">4</span>
+                  <span className="font-bold text-tinta">4</span>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">
+                  <h2 className="text-lg font-bold text-tinta">
                     Assinatura do Responsável (SUPATAS)
                   </h2>
                   <p className="text-xs text-gray-500 md:text-sm">
@@ -690,16 +690,16 @@ export function Supatas() {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                 Órgão Emissor
               </span>
             </div>
 
             <div className="flex flex-col gap-1.5 max-w-sm">
               <div className="flex items-center justify-between">
-                <label className="text-sm font-semibold text-[#1A1A1A]">
+                <label className="text-sm font-semibold text-tinta">
                   CPF do responsável{" "}
-                  <span className="font-bold text-[#DC2626]">*</span>
+                  <span className="font-bold text-erro">*</span>
                 </label>
               </div>
               <div className="relative flex items-center">
@@ -715,7 +715,7 @@ export function Supatas() {
                 />
               </div>
               {triedSubmit && !cpfResponsavel.replace(/\D/g, "") && (
-                <p className="mt-0.5 text-xs text-[#DC2626]">
+                <p className="mt-0.5 text-xs text-erro">
                   Campo obrigatório
                 </p>
               )}
@@ -732,14 +732,14 @@ export function Supatas() {
           </article>
 
           {/* Seção 5 – Assinatura de Recebimento (ARDAP) */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <span className="font-bold text-[#1A1A1A]">5</span>
+                  <span className="font-bold text-tinta">5</span>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#1A1A1A]">
+                  <h2 className="text-lg font-bold text-tinta">
                     Assinatura de Recebimento (ARDAP)
                   </h2>
                   <p className="text-xs text-gray-500 md:text-sm">
@@ -747,7 +747,7 @@ export function Supatas() {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-[#1A1A1A]">
+              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
                 Colaborador Conectado
               </span>
             </div>
@@ -755,40 +755,40 @@ export function Supatas() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-semibold text-[#1A1A1A]">
+                  <label className="text-sm font-semibold text-tinta">
                     Recebido por (ARDAP)
                   </label>
                   <span className="text-xs text-gray-500">
                     Usuário Ativo
                   </span>
                 </div>
-                <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#f8f9ff] text-[#1A1A1A] shadow-inner">
+                <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#f8f9ff] text-tinta shadow-inner">
                   <i className="bi bi-badge text-[#FFD900] text-[20px]"></i>
                   <input
                     type="text"
                     value={recebidoPor}
                     readOnly
-                    className="bg-transparent border-0 font-body-md text-[#1A1A1A] outline-none cursor-not-allowed truncate"
+                    className="bg-transparent border-0 font-body-md text-tinta outline-none cursor-not-allowed truncate"
                   />
                 </div>
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-semibold text-[#1A1A1A]">
+                  <label className="text-sm font-semibold text-tinta">
                     Data e Hora de Recebimento
                   </label>
                   <span className="text-xs text-gray-500">
                     Automático
                   </span>
                 </div>
-                <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#f8f9ff] text-[#1A1A1A] shadow-inner">
+                <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#f8f9ff] text-tinta shadow-inner">
                   <i className="bi bi-schedule text-[#FFD900] text-[20px]"></i>
                   <input
                     type="text"
                     value={dataRecebimento}
                     readOnly
-                    className="bg-transparent border-0 font-body-md text-[#1A1A1A] outline-none cursor-not-allowed"
+                    className="bg-transparent border-0 font-body-md text-tinta outline-none cursor-not-allowed"
                   />
                 </div>
               </div>
@@ -804,12 +804,12 @@ export function Supatas() {
             />
           </article>
 
-          <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm ${
+          <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm ${
               editando ? "sm:grid-cols-3" : "sm:grid-cols-2"
             }`}>
             <Link
               to={cancelarPara}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-white px-6 py-3 text-center text-sm font-medium text-[#1A1A1A] transition-all hover:bg-gray-50 active:scale-95"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-superficie px-6 py-3 text-center text-sm font-medium text-tinta transition-all hover:bg-gray-50 active:scale-95"
             >
               Cancelar
             </Link>
@@ -825,18 +825,18 @@ export function Supatas() {
             <button
               type="submit"
               disabled={saving}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1A1A1A] bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-[#1A1A1A] shadow-sm transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-sobre-ouro shadow-sm transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
             >
               <span>{saving ? "Salvando..." : editando ? "Salvar alterações" : "Salvar Solicitação"}</span>
               {!saving && (
-                <i className="bi bi-arrow-right text-[18px] text-[#1A1A1A]"></i>
+                <i className="bi bi-arrow-right text-[18px] text-tinta"></i>
               )}
             </button>
           </div>
         </form>
       </main>
 
-      <footer className="mt-auto w-full border-t bg-white">
+      <footer className="mt-auto w-full border-t bg-superficie">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 md:flex-row md:px-8">
           <div className="flex flex-col items-center gap-1 text-center md:flex-row md:text-left">
             <span className="text-xs font-bold">
@@ -848,11 +848,11 @@ export function Supatas() {
             </span>
           </div>
           <nav className="flex items-center gap-4 text-xs text-gray-500">
-            <span className="transition-colors hover:text-[#6f5d00]">
+            <span className="transition-colors hover:text-ouro">
               Políticas de Segurança
             </span>
             <span className="text-gray-300">•</span>
-            <span className="transition-colors hover:text-[#6f5d00]">
+            <span className="transition-colors hover:text-ouro">
               Manual do Voluntário
             </span>
           </nav>

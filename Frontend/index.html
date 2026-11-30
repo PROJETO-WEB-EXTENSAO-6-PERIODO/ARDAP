@@ -11,6 +11,16 @@
       rel="stylesheet"
     />
     <title>ARDAP — Gestão Interna</title>
+    <script>
+      // aplica o tema antes de desenhar a pagina, para nao piscar claro
+      (function () {
+        try {
+          var salvo = localStorage.getItem("ardap_tema");
+          var escuro = salvo ? salvo === "escuro" : matchMedia("(prefers-color-scheme: dark)").matches;
+          if (escuro) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

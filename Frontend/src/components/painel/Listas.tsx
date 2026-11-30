@@ -1,5 +1,5 @@
 import { Vazio } from "./Cartao";
-import { ESPECIES, numero, type ItemRanking, type Painel } from "./dados";
+import { ESPECIES, TINTA, numero, type ItemRanking, type Painel } from "./dados";
 
 /**
  * Barras horizontais, maiores primeiro, com o numero sempre visivel na ponta.
@@ -25,7 +25,7 @@ export function Ranking({
   return (
     <div className="flex min-w-0 flex-col gap-2.5">
       {titulo && (
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-[#666666]">{titulo}</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-suave">{titulo}</p>
       )}
       {total === 0 ? (
         <Vazio mensagem={vazio} />
@@ -40,7 +40,7 @@ export function Ranking({
                 className="group grid grid-cols-[minmax(0,12rem)_1fr] items-center gap-3 rounded-md px-1 py-0.5 transition-colors hover:bg-[#F6F6F3]"
                 title={`${item.rotulo}: ${numero(item.total)} (${pct}%)`}
               >
-                <span className={`truncate text-xs ${secundario ? "italic text-[#666666]" : "text-[#333]"}`}>
+                <span className={`truncate text-xs ${secundario ? "italic text-suave" : "text-media"}`}>
                   {item.rotulo}
                 </span>
                 <span className="flex min-w-0 items-center gap-2">
@@ -50,13 +50,13 @@ export function Ranking({
                       style={{
                         width: `${(item.total / maximo) * 100}%`,
                         minWidth: item.total > 0 ? 3 : 0,
-                        backgroundColor: secundario ? "#c2c2c2" : (corDoItem?.(item, i) ?? cor),
+                        backgroundColor: secundario ? TINTA.neutro : (corDoItem?.(item, i) ?? cor),
                       }}
                     ></span>
                   </span>
                   <span className="w-16 shrink-0 text-right text-xs tabular-nums">
-                    <span className="font-bold text-[#191919]">{numero(item.total)}</span>
-                    <span className="ml-1 text-[#666666]">{pct}%</span>
+                    <span className="font-bold text-tinta">{numero(item.total)}</span>
+                    <span className="ml-1 text-suave">{pct}%</span>
                   </span>
                 </span>
               </li>
@@ -81,8 +81,8 @@ export function Medidores({ abrigo, especie }: { abrigo: Painel["abrigo"]; espec
   return (
     <div className="flex flex-1 flex-col gap-4">
       <div className="flex items-baseline gap-2">
-        <span className="text-4xl font-bold text-[#191919]">{numero(abrigo.total)}</span>
-        <span className="text-xs text-[#666666]">{nome ?? "animais"} no abrigo agora</span>
+        <span className="text-4xl font-bold text-tinta">{numero(abrigo.total)}</span>
+        <span className="text-xs text-suave">{nome ?? "animais"} no abrigo agora</span>
       </div>
       {abrigo.total === 0 ? (
         <Vazio mensagem="Nenhum animal no abrigo" />
@@ -93,16 +93,16 @@ export function Medidores({ abrigo, especie }: { abrigo: Painel["abrigo"]; espec
             return (
               <li key={l.rotulo} className="flex flex-col gap-1.5">
                 <span className="flex items-baseline justify-between gap-2 text-xs">
-                  <span className="text-[#333]">{l.rotulo}</span>
+                  <span className="text-media">{l.rotulo}</span>
                   <span className="tabular-nums">
-                    <span className="font-bold text-[#191919]">{pct}%</span>
-                    <span className="ml-1.5 text-[#666666]">
+                    <span className="font-bold text-tinta">{pct}%</span>
+                    <span className="ml-1.5 text-suave">
                       {numero(l.valor)} de {numero(abrigo.total)}
                     </span>
                   </span>
                 </span>
                 <span
-                  className="h-2 overflow-hidden rounded-full bg-[#cce3fd]"
+                  className="h-2 overflow-hidden rounded-full bg-[var(--t-trilho)]"
                   role="meter"
                   aria-valuemin={0}
                   aria-valuemax={100}
@@ -110,7 +110,7 @@ export function Medidores({ abrigo, especie }: { abrigo: Painel["abrigo"]; espec
                   aria-label={l.rotulo}
                 >
                   <span
-                    className="block h-full rounded-full bg-[#257de0] transition-[width] duration-700 ease-out"
+                    className="block h-full rounded-full bg-[var(--t-preenchimento)] transition-[width] duration-700 ease-out"
                     style={{ width: `${pct}%` }}
                   ></span>
                 </span>

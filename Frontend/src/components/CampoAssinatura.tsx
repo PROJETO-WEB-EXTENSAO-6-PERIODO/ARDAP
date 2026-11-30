@@ -8,7 +8,7 @@ import {
 } from "../services/assinaturas";
 
 const botaoCls =
-  "inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#1A1A1A] transition-colors hover:bg-gray-50 disabled:opacity-60";
+  "inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-superficie px-3 py-1.5 text-xs font-semibold text-tinta transition-colors hover:bg-gray-50 disabled:opacity-60";
 
 /**
  * Mostra uma assinatura: a imagem (desenhada agora ou ja salva) ou, nos
@@ -37,7 +37,7 @@ export function VerAssinatura({
   if (!valor) return <span className="text-sm text-gray-400">Não assinado</span>;
   return (
     <span className="flex flex-col items-center gap-1 text-center">
-      <span className="text-lg italic text-[#1A1A1A]">{valor}</span>
+      <span className="text-lg italic text-tinta">{valor}</span>
       <span className="text-xs text-gray-400">Assinatura antiga, digitada no sistema</span>
     </span>
   );
@@ -124,14 +124,14 @@ export function CampoAssinatura({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-sm font-semibold text-[#1A1A1A]">
-        {rotulo} {obrigatorio && <span className="font-bold text-[#DC2626]">*</span>}
+      <span className="text-sm font-semibold text-tinta">
+        {rotulo} {obrigatorio && <span className="font-bold text-erro">*</span>}
       </span>
 
       {mostrandoQuadro ? (
         <QuadroAssinatura key={versaoQuadro} onChange={desenhou} invalido={invalido} />
       ) : (
-        <div className="flex h-48 w-full items-center justify-center rounded-xl border border-gray-300 bg-white p-3">
+        <div className="forcar-claro flex h-48 w-full items-center justify-center rounded-xl border border-gray-300 bg-superficie p-3">
           <VerAssinatura valor={valor} url={urlSalva} descricao={rotulo} />
         </div>
       )}
@@ -158,7 +158,7 @@ export function CampoAssinatura({
       </div>
 
       {aviso && <p className="text-xs text-gray-600">{aviso}</p>}
-      {invalido && <p className="mt-0.5 text-xs text-[#DC2626]">Campo obrigatório</p>}
+      {invalido && <p className="mt-0.5 text-xs text-erro">Campo obrigatório</p>}
     </div>
   );
 }

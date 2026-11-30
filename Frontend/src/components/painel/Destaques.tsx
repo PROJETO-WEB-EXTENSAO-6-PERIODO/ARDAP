@@ -36,9 +36,9 @@ export function Variacao({
     icone = diferenca > 0 ? "bi-arrow-up-right" : "bi-arrow-down-right";
   }
   // a cor so aparece quando subir/descer tem um sentido claro (ex.: adocoes)
-  let cor = claro ? "text-gray-300" : "text-[#666666]";
+  let cor = claro ? "text-white/60" : "text-suave";
   if (subirEBom && diferenca !== 0 && !claro) {
-    cor = diferenca > 0 ? "text-[#006c10]" : "text-[#b42318]";
+    cor = diferenca > 0 ? "text-[var(--t-sobe-bem)]" : "text-[var(--t-desce-mal)]";
   }
   return (
     <span className={`inline-flex items-center gap-0.5 text-[11px] font-semibold ${cor}`}>
@@ -78,11 +78,11 @@ export function Destaques({ painel, preset }: { painel: Painel; preset: Preset }
 
   return (
     <section className="flex flex-col gap-4">
-      <div className="relative overflow-hidden rounded-3xl bg-[#1A1A1A] p-6 shadow-xl md:p-7">
+      <div className="relative overflow-hidden rounded-3xl bg-superficie-alta p-6 shadow-xl dark:border dark:border-borda md:p-7">
         <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#FFD900]/10 blur-3xl"></div>
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1A1A1A]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-sobre-ouro">
               <i className="bi bi-graph-up-arrow"></i>
               Painel ARDAP
             </span>
@@ -125,16 +125,16 @@ export function Destaques({ painel, preset }: { painel: Painel; preset: Preset }
             key={m.chave}
             to={m.rota}
             title={`Abrir a lista de ${m.rotulo.toLowerCase()}`}
-            className="group flex flex-col gap-1 rounded-2xl border border-black/5 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1A1A1A]"
+            className="group flex flex-col gap-1 rounded-2xl border border-borda-leve bg-superficie p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-tinta"
           >
-            <span className="flex items-center justify-between gap-2 text-xs font-medium text-[#666666]">
+            <span className="flex items-center justify-between gap-2 text-xs font-medium text-suave">
               <span className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full" style={{ backgroundColor: m.cor }}></span>
                 {m.rotulo}
               </span>
-              <i className="bi bi-arrow-up-right text-gray-300 transition-colors group-hover:text-[#191919]"></i>
+              <i className="bi bi-arrow-up-right text-gray-300 transition-colors group-hover:text-tinta"></i>
             </span>
-            <span className="text-3xl font-bold leading-tight text-[#191919]">
+            <span className="text-3xl font-bold leading-tight text-tinta">
               {numero(painel.totais[m.chave])}
             </span>
             <Variacao
