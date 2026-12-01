@@ -6,6 +6,7 @@ import { AvisoSucesso } from "../components/AvisoSucesso";
 import { Header } from "../components/Header";
 import { api } from "../services/api";
 import { botaoCls } from "../components/Botoes";
+import { lerCache } from "../services/cache";
 
 const FILTROS = [
   { valor: "", rotulo: "Todos" },
@@ -21,7 +22,7 @@ function normalizar(texto: string) {
 }
 
 export function AnimaisCadastrados() {
-  const [animais, setAnimais] = useState<Animal[] | null>(null);
+  const [animais, setAnimais] = useState<Animal[] | null>(() => lerCache<Animal[]>("/animais", { disponiveis: true }) ?? null);
   const [erro, setErro] = useState(false);
   const [busca, setBusca] = useState("");
   const [especie, setEspecie] = useState("");

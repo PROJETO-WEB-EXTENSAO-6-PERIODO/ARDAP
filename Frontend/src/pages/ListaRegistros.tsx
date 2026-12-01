@@ -17,6 +17,7 @@ import {
   type Registro,
 } from "../services/registros";
 import { botaoCls } from "../components/Botoes";
+import { lerCache } from "../services/cache";
 
 const FILTROS = [
   { valor: "", rotulo: "Todos" },
@@ -106,7 +107,7 @@ function RegistroCard({ modulo, registro }: { modulo: ModuloRegistro; registro: 
 }
 
 export function ListaRegistros({ modulo }: { modulo: ModuloRegistro }) {
-  const [registros, setRegistros] = useState<Registro[] | null>(null);
+  const [registros, setRegistros] = useState<Registro[] | null>(() => lerCache<Registro[]>(`/${modulo.rota}`) ?? null);
   const [erro, setErro] = useState(false);
   const [busca, setBusca] = useState("");
   const [especie, setEspecie] = useState("");

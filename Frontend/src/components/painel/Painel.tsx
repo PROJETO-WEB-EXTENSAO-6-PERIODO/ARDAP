@@ -18,6 +18,7 @@ import { Filtros } from "./Filtros";
 import { EntradasSaidas, EspeciesPorModulo, Movimentacao } from "./Graficos";
 import { Medidores, Ranking } from "./Listas";
 import { Procedimentos } from "./Procedimentos";
+import { lerCache } from "../../services/cache";
 
 function tabelaDeRankings(grupos: Array<{ nome: string; itens: ItemRanking[] }>): Tabela {
   return {
@@ -37,7 +38,7 @@ function Numero({ valor, rotulo }: { valor: number; rotulo: string }) {
 
 export function Painel() {
   const [filtro, setFiltro] = useState<Filtro>(filtroInicial);
-  const [dados, setDados] = useState<DadosPainel | null>(null);
+  const [dados, setDados] = useState<DadosPainel | null>(() => lerCache<DadosPainel>(`/relatorios/painel?${consultaDoFiltro(filtroInicial())}`) ?? null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [versao, setVersao] = useState(0);
@@ -45,7 +46,10 @@ export function Painel() {
 
   useEffect(() => {
     const controle = new AbortController();
-    setCarregando(true);
+    // com dados guardados desse filtro, mostra na hora e atualiza sem escurecer a tela
+    const guardado = lerCache<DadosPainel>(`/relatorios/painel?${consultaDoFiltro(filtro)}`);
+    if (guardado) setDados(guardado);
+    setCarregando(!guardado);
     setErro("");
     api
       .get<DadosPainel>(`/relatorios/painel?${consultaDoFiltro(filtro)}`, { signal: controle.signal })

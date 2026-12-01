@@ -18,6 +18,7 @@ import {
 import { api } from "../services/api";
 import { FUNDO_ESPECIE, grupoDaEspecie } from "../services/especies";
 import { botaoCls } from "../components/Botoes";
+import { lerCache } from "../services/cache";
 
 function Campo({ label, valor }: { label: string; valor: string | null }) {
   return (
@@ -250,7 +251,7 @@ function Detalhes({ adocao }: { adocao: TermoAdocao }) {
 
 export function AdocaoDetalhes() {
   const { id } = useParams();
-  const [adocao, setAdocao] = useState<TermoAdocao | null>(null);
+  const [adocao, setAdocao] = useState<TermoAdocao | null>(() => lerCache<TermoAdocao>(`/adocoes/${id}`) ?? null);
   const [erro, setErro] = useState("");
 
   useEffect(() => {

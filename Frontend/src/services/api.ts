@@ -1,4 +1,5 @@
 import axios from "axios";
+import { chaveDe, guardarCache, limparCache } from "./cache";
 
 export const EVENTO_SESSAO_EXPIRADA = "ardap:sessao-expirada";
 
@@ -14,7 +15,17 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-api.interceptors.response.use(undefined, (erro: unknown) => {
+api.interceptors.response.use((resposta) => {
+  const metodo = (resposta.config.method ?? "get").toLowerCase();
+  if (metodo === "get") {
+    if (resposta.config.responseType !== "blob" && resposta.config.url) {
+      guardarCache(chaveDe(resposta.config.url, resposta.config.params), resposta.data);
+    }
+  } else {
+    limparCache();
+  }
+  return resposta;
+}, (erro: unknown) => {
   if (
     axios.isAxiosError(erro) &&
     erro.response?.status === 401 &&
