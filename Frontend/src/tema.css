@@ -27,7 +27,6 @@
 
 @theme inline {
   --color-pagina: var(--t-pagina);
-  --color-pagina-azul: var(--t-pagina-azul);
   --color-superficie: var(--t-superficie);
   --color-superficie-alta: var(--t-superficie-alta);
   --color-tinta: var(--t-tinta);
@@ -47,7 +46,6 @@
 :root,
 .forcar-claro {
   --t-pagina: #F3F2ED;
-  --t-pagina-azul: #EDF2FB;
   --t-superficie: #ffffff;
   --t-superficie-alta: #1A1A1A;
   --t-tinta: #1A1A1A;
@@ -92,7 +90,6 @@
 @media screen {
   .dark {
     --t-pagina: #121211;
-    --t-pagina-azul: #121211;
     --t-superficie: #1b1b19;
     --t-superficie-alta: #232220;
     --t-tinta: #ECEBE6;
@@ -224,7 +221,6 @@
 
   .dark .forcar-claro {
     --t-pagina: #F3F2ED;
-    --t-pagina-azul: #EDF2FB;
     --t-superficie: #ffffff;
     --t-superficie-alta: #1A1A1A;
     --t-tinta: #1A1A1A;
@@ -365,7 +361,6 @@
   .dark .bg-\[\#f8f9ff\]\/50:not(.forcar-claro *) { background-color: rgb(255 255 255 / 0.03); }
   .dark .bg-\[\#FAFAF7\]:not(.forcar-claro *) { background-color: #1f1f1d; }
   .dark .even\:bg-\[\#FAFAF7\]:nth-child(even):not(.forcar-claro *) { background-color: #1f1f1d; }
-  .dark .bg-\[\#F3F4F8\]:not(.forcar-claro *) { background-color: var(--t-pagina); }
   .dark .bg-\[\#fafafa\]:not(.forcar-claro *) { background-color: #1f1f1d; }
   .dark .bg-\[\#F8FAFC\]:not(.forcar-claro *) { background-color: #1f1f1d; }
   .dark .bg-\[\#F6F6F3\]:not(.forcar-claro *) { background-color: #22221f; }

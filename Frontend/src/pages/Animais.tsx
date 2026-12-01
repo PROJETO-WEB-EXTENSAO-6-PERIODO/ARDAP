@@ -287,7 +287,7 @@ export function Animais() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-pagina-azul">
+    <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
