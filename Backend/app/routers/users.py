@@ -3,7 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.deps import require_admin
+from app.core.deps import invalidar_usuario, require_admin
 from app.core.exclusao import excluir_registro, validar_exclusao_usuario
 from app.core.security import hash_password
 from app.models.user import User
@@ -69,6 +69,7 @@ def update_user(
     if data.password:
         user.password = hash_password(data.password)
     db.commit()
+    invalidar_usuario(user.id)
     db.refresh(user)
     return _to_out(user)
 
@@ -114,3 +115,4 @@ def delete_user(
         )
     validar_exclusao_usuario(db, user)
     excluir_registro(db, user)
+    invalidar_usuario(user_id)

@@ -6,9 +6,11 @@ periodo sao lidas uma vez e agregadas aqui, sem SQL especifico de banco.
 """
 
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
-from typing import Literal
+from typing import Callable, Literal
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -123,6 +125,26 @@ def _ler(db: Session, fonte: Fonte, inicio: date, fim: date, especie: str | None
     return linhas
 
 
+def _em_paralelo(db: Session, tarefas: dict[str, Callable[[Session], object]]) -> dict:
+    """Roda cada consulta numa conexao propria, ao mesmo tempo.
+
+    No banco em nuvem cada consulta custa uma ida e volta pela rede; em
+    paralelo o painel espera so a mais lenta. No SQLite (testes) roda em serie.
+    """
+    bind = db.get_bind()
+    if bind.dialect.name == "sqlite":
+        return {nome: tarefa(db) for nome, tarefa in tarefas.items()}
+
+    def rodar(tarefa):
+        with Session(bind=bind) as sessao:
+            return tarefa(sessao)
+
+    with ThreadPoolExecutor(max_workers=len(tarefas)) as grupo:
+        # copia o contexto para a medicao de tempo (Server-Timing) contar estas consultas
+        futuros = {nome: grupo.submit(copy_context().run, rodar, tarefa) for nome, tarefa in tarefas.items()}
+        return {nome: futuro.result() for nome, futuro in futuros.items()}
+
+
 def granularidade(inicio: date, fim: date) -> Granularidade:
     dias = (fim - inicio).days + 1
     if dias <= 45:
@@ -201,12 +223,12 @@ def _abrigo(db: Session, especie: str | None) -> dict:
 
 
 def primeira_data(db: Session) -> date | None:
-    datas = []
-    for fonte in FONTES:
-        modulo = MODULOS_RELATORIO[fonte.relatorio]
-        valor = db.execute(text(f"SELECT MIN({modulo.data}) FROM {modulo.tabela} t")).scalar()
-        if valor:
-            datas.append(_como_data(valor))
+    """Data do registro mais antigo de todos os modulos, numa consulta so."""
+    partes = " UNION ALL ".join(
+        f"SELECT MIN({MODULOS_RELATORIO[f.relatorio].data}) AS d FROM {MODULOS_RELATORIO[f.relatorio].tabela} t"
+        for f in FONTES
+    )
+    datas = [_como_data(v) for v in db.execute(text(partes)).scalars() if v]
     return min(datas) if datas else None
 
 
@@ -273,7 +295,16 @@ def _procedimentos(castracoes: list[Linha], cirurgias: list[Linha]) -> dict:
 
 
 def gerar(db: Session, inicio: date, fim: date, especie: str | None, comparar: bool) -> dict:
-    dados = {f.chave: _ler(db, f, inicio, fim, especie) for f in FONTES}
+    # uma leitura por modulo cobrindo o periodo e o anterior, todas em paralelo
+    ini_ant, fim_ant = periodo_anterior(inicio, fim)
+    desde = ini_ant if comparar else inicio
+    tarefas: dict[str, Callable[[Session], object]] = {
+        f.chave: (lambda s, f=f: _ler(s, f, desde, fim, especie)) for f in FONTES
+    }
+    tarefas["_abrigo"] = lambda s: _abrigo(s, especie)
+    lido = _em_paralelo(db, tarefas)
+    abrigo = lido.pop("_abrigo")
+    dados = {chave: [l for l in linhas if l.data >= inicio] for chave, linhas in lido.items()}
     grao = granularidade(inicio, fim)
     baldes = _baldes(inicio, fim, grao)
 
@@ -293,10 +324,10 @@ def gerar(db: Session, inicio: date, fim: date, especie: str | None, comparar: b
     anterior = None
     totais_anteriores = None
     if comparar:
-        ini_ant, fim_ant = periodo_anterior(inicio, fim)
         anterior = {"inicio": ini_ant.isoformat(), "fim": fim_ant.isoformat()}
         totais_anteriores = {
-            f.chave: len(_ler(db, f, ini_ant, fim_ant, especie)) for f in FONTES
+            chave: sum(1 for l in linhas if ini_ant <= l.data <= fim_ant)
+            for chave, linhas in lido.items()
         }
 
     animais = dados["animais"]
@@ -321,7 +352,7 @@ def gerar(db: Session, inicio: date, fim: date, especie: str | None, comparar: b
             chave: _por_especie(dados[chave])
             for chave in ("animais", "supatas", "adocoes", "castracoes", "cirurgias", "eutanasia")
         },
-        "abrigo": _abrigo(db, especie),
+        "abrigo": abrigo,
         "animais": {
             "porSexo": _ranking(l.valores[0] for l in animais),
             "porPorte": _ranking(l.valores[1] for l in animais),

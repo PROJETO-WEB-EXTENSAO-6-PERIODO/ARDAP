@@ -5,11 +5,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.deps import get_current_user
+from app.core.deps import get_current_user, invalidar_usuario
 from app.core.limite_login import limpar, registrar_tentativa
 from app.core.security import (
     create_access_token,
     hash_password,
+    precisa_refazer_hash,
     verify_password,
 )
 from app.models.user import User
@@ -37,6 +38,10 @@ def login(data: LoginIn, db: Session = Depends(get_db)):
             status.HTTP_401_UNAUTHORIZED, "E-mail ou senha invalidos"
         )
     limpar(data.email)
+    if precisa_refazer_hash(user.password):
+        user.password = hash_password(data.password)
+        db.commit()
+        invalidar_usuario(user.id)
     return TokenOut(access_token=create_access_token(user.id))
 
 
