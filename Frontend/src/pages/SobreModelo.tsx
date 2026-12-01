@@ -1,17 +1,15 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Aviso } from "../components/Avisos";
-import { BarraPontuacao } from "../components/CartaoIA";
+import { ExplicacaoChance } from "../components/CartaoIA";
 import { Header } from "../components/Header";
 import { Selecao } from "../components/Selecao";
 import { api } from "../services/api";
 import {
   carregarResumo,
   decimal,
-  FATORES,
   FAIXAS,
   FEATURES,
-  impacto,
   mensagemErro,
   porcentagem,
   type Faixa,
@@ -115,9 +113,6 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
     }
   }
 
-  const faixa = resultado ? FAIXAS[resultado.faixa] : null;
-  const taxa = resultado && resumo?.taxa_real_por_faixa?.[resultado.faixa];
-
   return (
     <form noValidate onSubmit={enviar} className="flex flex-col gap-5">
       <p className="text-sm text-gray-600">
@@ -215,31 +210,9 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
         {enviando ? "Calculando..." : "Calcular chance"}
       </button>
 
-      {resultado && faixa && (
-        <div aria-live="polite" className="grid grid-cols-1 gap-5 rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-5 md:grid-cols-2">
-          <div className="flex flex-col gap-3">
-            <span className={`self-start rounded-full px-3 py-1.5 text-sm font-bold ${faixa.classe}`}>
-              {faixa.titulo}
-            </span>
-            <BarraPontuacao valor={resultado.probabilidade} classe={faixa.barra} limites={resumo?.faixas} />
-            <p className="text-sm text-gray-600">
-              Pontuação <strong className="text-tinta">{decimal(resultado.probabilidade)}</strong>.
-              {taxa && <> Nos testes, {porcentagem(taxa.taxa_real)} dos animais nesta faixa foram adotados em até 30 dias.</>}
-            </p>
-          </div>
-          <ul className="flex flex-col gap-2 text-sm">
-            {resultado.fatores.length === 0 && (
-              <li className="text-gray-600">Nenhum fator se destacou para este perfil.</li>
-            )}
-            {resultado.fatores.map((f) => (
-              <li key={f.fator} className="flex justify-between gap-3 rounded-lg bg-superficie px-3 py-2">
-                <span>{FATORES[f.fator] ?? f.fator}</span>
-                <span className={`font-semibold ${f.impacto > 0 ? "text-green-700" : "text-red-700"}`}>
-                  {impacto(f.impacto)}
-                </span>
-              </li>
-            ))}
-          </ul>
+      {resultado && (
+        <div aria-live="polite" className="rounded-xl border border-gray-200 bg-superficie p-5">
+          <ExplicacaoChance previsao={resultado} limites={resumo?.faixas} />
         </div>
       )}
     </form>

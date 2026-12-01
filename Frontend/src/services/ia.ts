@@ -6,10 +6,16 @@ export type Faixa = "baixa" | "media" | "alta";
 export interface Fator {
   fator: string;
   impacto: number;
+  /** diferenca na chance real (0 a 1) */
+  impacto_chance: number;
 }
 
 export interface Previsao {
+  /** pontuacao do modelo (0 a 1); nao e a chance real */
   probabilidade: number;
+  /** chance real estimada de adocao em 30 dias (0 a 1) */
+  chance: number;
+  chance_media: number | null;
   faixa: Faixa;
   previsao_adotado: boolean;
   threshold: number;
@@ -33,6 +39,7 @@ export interface ItemPrioridade {
   foto_mini_url: string | null;
   dias_no_abrigo: number;
   probabilidade: number;
+  chance: number;
   faixa: Faixa;
   atencao: boolean;
 }
@@ -71,27 +78,54 @@ export interface ResumoModelo {
 
 export const FAIXAS: Record<
   Faixa,
-  { titulo: string; classe: string; barra: string; dica: string }
+  { titulo: string; classe: string; barra: string; dica: string; cor: string; icone: string; acao: string }
 > = {
   baixa: {
     titulo: "Chance baixa",
     classe: "bg-red-100 text-red-800",
     barra: "bg-red-500",
     dica: "Precisa de mais divulgação",
+    cor: "#dc2626",
+    icone: "bi-megaphone-fill",
+    acao: "Priorize este animal: feiras de adoção, fotos novas e postagens nas redes sociais fazem diferença.",
   },
   media: {
     titulo: "Chance média",
     classe: "bg-amber-100 text-amber-800",
     barra: "bg-amber-500",
     dica: "Vale incluir na divulgação",
+    cor: "#d97706",
+    icone: "bi-share-fill",
+    acao: "Inclua na divulgação de rotina. Uma boa foto e uma descrição carinhosa podem aumentar a chance.",
   },
   alta: {
     titulo: "Chance alta",
     classe: "bg-green-100 text-green-800",
     barra: "bg-green-600",
     dica: "Perfil procurado por adotantes",
+    cor: "#16a34a",
+    icone: "bi-heart-fill",
+    acao: "Perfil muito procurado. Use nas campanhas para atrair adotantes, que acabam conhecendo os outros animais também.",
   },
 };
+
+/** "32%" a partir de 0,32. */
+export function chancePct(valor: number) {
+  return `${Math.round(valor * 100)}%`;
+}
+
+/** Quantos em cada 10 animais com o mesmo perfil costumam ser adotados. */
+export function deCada10(valor: number) {
+  return Math.max(0, Math.min(10, Math.round(valor * 10)));
+}
+
+/** Forca de um fator em palavras (diferenca na chance real). */
+export function forca(impactoChance: number) {
+  const pontos = Math.abs(impactoChance) * 100;
+  if (pontos < 4) return "um pouco";
+  if (pontos < 10) return "bastante";
+  return "muito";
+}
 
 export const FATORES: Record<string, string> = {
   idade: "Idade estimada",
@@ -100,6 +134,15 @@ export const FATORES: Record<string, string> = {
   saude: "Condição de saúde na entrada",
   raca: "Raça",
   cor: "Cor da pelagem",
+};
+
+export const ICONES_FATOR: Record<string, string> = {
+  idade: "bi-hourglass-split",
+  castracao: "bi-scissors",
+  origem: "bi-signpost-split",
+  saude: "bi-heart-pulse",
+  raca: "bi-award",
+  cor: "bi-palette",
 };
 
 export const FEATURES: Record<string, string> = {

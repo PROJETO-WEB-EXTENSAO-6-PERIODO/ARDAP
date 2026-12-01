@@ -200,6 +200,7 @@ def prioridade(
                 foto_mini_url=animal.foto_mini_url,
                 dias_no_abrigo=dias,
                 probabilidade=round(prob, 4),
+                chance=modelo.chance(prob),
                 faixa=faixa,
                 atencao=faixa == "baixa" and dias > DIAS_ATENCAO,
             )

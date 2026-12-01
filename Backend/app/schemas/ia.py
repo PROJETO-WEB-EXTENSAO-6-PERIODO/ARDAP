@@ -10,10 +10,15 @@ Faixa = Literal["baixa", "media", "alta"]
 class FatorOut(BaseModel):
     fator: str
     impacto: float
+    # diferenca na chance real (0 a 1), mais facil de explicar
+    impacto_chance: float = 0.0
 
 
 class PrevisaoOut(BaseModel):
     probabilidade: float
+    # chance real estimada (0 a 1); "probabilidade" e a pontuacao do modelo
+    chance: float
+    chance_media: float | None = None
     faixa: Faixa
     previsao_adotado: bool
     threshold: float
@@ -54,5 +59,6 @@ class PrioridadeItemOut(BaseModel):
     foto_mini_url: str | None = None
     dias_no_abrigo: int
     probabilidade: float
+    chance: float
     faixa: Faixa
     atencao: bool
