@@ -69,6 +69,8 @@ export interface InfoSecao {
   titulo: string;
   icone: string;
   completo: boolean;
+  /** sem campo obrigatorio: fica de fora da porcentagem e so fica verde se algo for preenchido */
+  opcional?: boolean;
 }
 
 export function Secao({
@@ -78,6 +80,7 @@ export function Secao({
   titulo,
   subtitulo,
   completo,
+  opcional = false,
   children,
 }: {
   id: string;
@@ -86,6 +89,7 @@ export function Secao({
   titulo: string;
   subtitulo?: string;
   completo?: boolean;
+  opcional?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -99,7 +103,10 @@ export function Secao({
           <i aria-hidden="true" className={`bi ${completo ? "bi-check-lg" : icone}`}></i>
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-suave">Etapa {numero}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-suave">
+            Etapa {numero}
+            {opcional && <span className="ml-1.5 rounded-full bg-[#F1F1EE] px-1.5 py-px normal-case tracking-normal">opcional</span>}
+          </p>
           <h2 className="text-base font-bold leading-tight text-tinta md:text-lg">{titulo}</h2>
         </div>
         {subtitulo && <p className="ml-auto hidden text-right text-xs text-suave md:block">{subtitulo}</p>}
@@ -111,8 +118,9 @@ export function Secao({
 
 export function IndiceSecoes({ secoes }: { secoes: InfoSecao[] }) {
   const [ativa, setAtiva] = useState(secoes[0]?.id);
-  const feitas = secoes.filter((s) => s.completo).length;
-  const pct = secoes.length ? Math.round((feitas / secoes.length) * 100) : 0;
+  const obrigatorias = secoes.filter((s) => !s.opcional);
+  const feitas = obrigatorias.filter((s) => s.completo).length;
+  const pct = obrigatorias.length ? Math.round((feitas / obrigatorias.length) * 100) : 0;
 
   const chave = secoes.map((s) => s.id).join();
   useEffect(() => {
@@ -137,7 +145,7 @@ export function IndiceSecoes({ secoes }: { secoes: InfoSecao[] }) {
       {/* celular e tablet: barra de progresso */}
       <div className="sticky top-16 z-20 -mx-1 rounded-2xl border border-borda-leve bg-superficie/95 px-4 py-3 shadow-sm backdrop-blur lg:hidden">
         <div className="flex items-center justify-between text-xs font-semibold text-tinta">
-          <span>{feitas} de {secoes.length} etapas completas</span>
+          <span>{feitas} de {obrigatorias.length} etapas obrigatórias completas</span>
           <span className="text-suave">{pct}%</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#F1F1EE]">
@@ -151,7 +159,7 @@ export function IndiceSecoes({ secoes }: { secoes: InfoSecao[] }) {
           <p className="text-[10px] font-bold uppercase tracking-wider text-suave">Progresso</p>
           <div className="mt-2 flex items-end justify-between">
             <span className="text-2xl font-bold text-tinta">{pct}%</span>
-            <span className="text-xs text-suave">{feitas}/{secoes.length} etapas</span>
+            <span className="text-xs text-suave">{feitas}/{obrigatorias.length} obrigatórias</span>
           </div>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#F1F1EE]">
             <div className="h-full rounded-full bg-[#FFD900] transition-all duration-500" style={{ width: `${pct}%` }}></div>
@@ -170,12 +178,15 @@ export function IndiceSecoes({ secoes }: { secoes: InfoSecao[] }) {
                 >
                   <span
                     className={`relative z-10 flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full text-[11px] font-bold ring-4 ring-superficie transition-colors ${
-                      s.completo ? "bg-green-600 text-white" : ativa === s.id ? "bg-[#FFD900] text-sobre-ouro" : "bg-[#F1F1EE] text-suave"
+                      s.completo ? "bg-green-600 text-white" : ativa === s.id ? "bg-[#FFD900] text-sobre-ouro" : s.opcional ? "border border-dashed border-gray-300 bg-superficie text-suave" : "bg-[#F1F1EE] text-suave"
                     }`}
                   >
                     {s.completo ? <i aria-hidden="true" className="bi bi-check-lg"></i> : i + 1}
                   </span>
-                  <span className="min-w-0 leading-tight">{s.titulo}</span>
+                  <span className="min-w-0 leading-tight">
+                    {s.titulo}
+                    {s.opcional && <span className="block text-[10px] font-normal text-suave">opcional</span>}
+                  </span>
                 </button>
               </li>
             ))}

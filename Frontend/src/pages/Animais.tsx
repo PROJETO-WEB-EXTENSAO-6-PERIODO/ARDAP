@@ -253,9 +253,9 @@ export function Animais() {
 
   const secoes: InfoSecao[] = [
     { id: "identificacao", titulo: "Identificação", icone: "bi-person-badge", completo: (!!foto || editando) && !!especie && !!sexo },
-    { id: "caracteristicas", titulo: "Características", icone: "bi-rulers", completo: !idadeInvalida && !pesoInvalido && (!!porte || !!cor.trim() || idade !== "") },
-    { id: "saude", titulo: "Saúde", icone: "bi-heart-pulse", completo: true },
-    { id: "origem", titulo: "Origem e observações", icone: "bi-signpost-split", completo: !!origem.trim() },
+    { id: "caracteristicas", titulo: "Características", icone: "bi-rulers", completo: !idadeInvalida && !pesoInvalido && (!!porte || !!cor.trim() || idade !== "" || peso !== ""), opcional: true },
+    { id: "saude", titulo: "Saúde", icone: "bi-heart-pulse", completo: castrado || vermifugado || vacinado || medicacao, opcional: true },
+    { id: "origem", titulo: "Origem e observações", icone: "bi-signpost-split", completo: !!origem.trim() || !!temperamento || !!observacoes.trim(), opcional: true },
   ];
 
   return (
@@ -433,7 +433,7 @@ export function Animais() {
               </div>
             </Secao>
 
-            <Secao id="caracteristicas" numero={2} icone="bi-rulers" titulo="Características" subtitulo="Porte, estimativa etária e peso corporal" completo={!idadeInvalida && !pesoInvalido && (!!porte || !!cor.trim() || idade !== "")}>
+            <Secao id="caracteristicas" numero={2} icone="bi-rulers" titulo="Características" subtitulo="Porte, estimativa etária e peso corporal" completo={!idadeInvalida && !pesoInvalido && (!!porte || !!cor.trim() || idade !== "" || peso !== "")} opcional>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
@@ -519,7 +519,7 @@ export function Animais() {
               </div>
             </Secao>
 
-            <Secao id="saude" numero={3} icone="bi-heart-pulse" titulo="Saúde" subtitulo="Triagem veterinária e tratamentos em curso" completo={true}>
+            <Secao id="saude" numero={3} icone="bi-heart-pulse" titulo="Saúde" subtitulo="Triagem veterinária e tratamentos em curso" completo={castrado || vermifugado || vacinado || medicacao} opcional>
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <Toggle
                   label="Castrado"
@@ -563,7 +563,7 @@ export function Animais() {
               )}
             </Secao>
 
-            <Secao id="origem" numero={4} icone="bi-signpost-split" titulo="Origem e observações" subtitulo="Local do resgate, temperamento e histórico" completo={!!origem.trim()}>
+            <Secao id="origem" numero={4} icone="bi-signpost-split" titulo="Origem e observações" subtitulo="Local do resgate, temperamento e histórico" completo={!!origem.trim() || !!temperamento || !!observacoes.trim()} opcional>
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <label

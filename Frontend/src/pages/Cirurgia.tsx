@@ -226,7 +226,7 @@ export function Cirurgia() {
 
   const secoes: InfoSecao[] = [
     { id: "responsavel", titulo: "Responsável", icone: "bi-person", completo: !!proprietario.trim() && (!email.trim() || emailValido(email)) },
-    { id: "animal", titulo: "Animal", icone: "bi-heart", completo: !!(animal || nomeAnimal.trim()) },
+    { id: "animal", titulo: "Animal", icone: "bi-heart", completo: !!(animal || nomeAnimal.trim()), opcional: true },
     { id: "autorizacao", titulo: "Autorização e assinatura", icone: "bi-pen", completo: aceite && !!assinatura && (!temTutor || !!assinaturaTutor) },
   ];
 
@@ -356,7 +356,7 @@ export function Cirurgia() {
           </Secao>
 
           {/* Seção 2 – Dados do Animal */}
-          <Secao id="animal" numero={2} icone="bi-heart" titulo="Animal" subtitulo="Identificação e características" completo={!!(animal || nomeAnimal.trim())}>
+          <Secao id="animal" numero={2} icone="bi-heart" titulo="Animal" subtitulo="Identificação e características" completo={!!(animal || nomeAnimal.trim())} opcional>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Nome do animal</label>

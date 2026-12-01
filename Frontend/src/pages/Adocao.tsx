@@ -295,8 +295,8 @@ export function Adocao() {
 
   const secoes: InfoSecao[] = [
     { id: "adotante", titulo: "Adotante", icone: "bi-person", completo: !!animal && !!nomeAdotante.trim() && !!enderecoResidencial.trim() },
-    { id: "questionario", titulo: "Questionário", icone: "bi-ui-checks", completo: true },
-    { id: "lar", titulo: "Onde o animal vai ficar", icone: "bi-house", completo: true },
+    { id: "questionario", titulo: "Questionário", icone: "bi-ui-checks", completo: espacoCasa || casaMurada || espacoCoberto || moraAluguel || familiaSabe || alguemAlergia || acessoRua || cienciaVacinacao || !!viajarQuem.trim() || !!alimentacao.trim(), opcional: true },
+    { id: "lar", titulo: "Onde o animal vai ficar", icone: "bi-house", completo: maisAnimaisCasa || !!localNaCasa.trim(), opcional: true },
     { id: "declaracoes", titulo: "Declarações e assinatura", icone: "bi-pen", completo: aceiteDeclaracao && aceiteTermo && !!assinaturaAdotante },
   ];
 
@@ -410,7 +410,7 @@ export function Adocao() {
           </Secao>
 
           {/* Seção 2 - Questionário */}
-          <Secao id="questionario" numero={2} icone="bi-ui-checks" titulo="Questionário" subtitulo="Condições do adotante e do lar" completo={true}>
+          <Secao id="questionario" numero={2} icone="bi-ui-checks" titulo="Questionário" subtitulo="Condições do adotante e do lar" completo={espacoCasa || casaMurada || espacoCoberto || moraAluguel || familiaSabe || alguemAlergia || acessoRua || cienciaVacinacao || !!viajarQuem.trim() || !!alimentacao.trim()} opcional>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="sm:col-span-1">
                 <Toggle checked={espacoCasa} onChange={setEspacoCasa} label="Tem espaço para o animal em sua casa?" />
@@ -462,7 +462,7 @@ export function Adocao() {
           </Secao>
 
           {/* Seção 3 - Endereço onde ficará */}
-          <Secao id="lar" numero={3} icone="bi-house" titulo="Onde o animal vai ficar" subtitulo="Local de guarda" completo={true}>
+          <Secao id="lar" numero={3} icone="bi-house" titulo="Onde o animal vai ficar" subtitulo="Local de guarda" completo={maisAnimaisCasa || !!localNaCasa.trim()} opcional>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <Toggle checked={maisAnimaisCasa} onChange={setMaisAnimaisCasa} label="Tem mais animais em casa?" />

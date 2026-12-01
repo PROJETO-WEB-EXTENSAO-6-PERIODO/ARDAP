@@ -200,7 +200,7 @@ export function Hipossuficiencia() {
   const secoes: InfoSecao[] = [
     { id: "representante", titulo: "Representante legal", icone: "bi-person-badge", completo: !!nomeRepresentante.trim() && (!emailRepresentante.trim() || emailValido(emailRepresentante)) },
     { id: "imigrante", titulo: "Imigrante representado", icone: "bi-globe-americas", completo: !!nomeImigrante.trim() && (!emailImigrante.trim() || emailValido(emailImigrante)) },
-    { id: "motivos", titulo: "Motivos", icone: "bi-cash-coin", completo: naoTrabalho || naoRenda || rendaMeioSalario },
+    { id: "motivos", titulo: "Motivos", icone: "bi-cash-coin", completo: naoTrabalho || naoRenda || rendaMeioSalario, opcional: true },
     { id: "assinatura", titulo: "Assinatura", icone: "bi-pen", completo: !!assinatura },
   ];
 
@@ -298,7 +298,7 @@ export function Hipossuficiencia() {
           </Secao>
 
           {/* Seção 3 - Motivos de hipossuficiência */}
-          <Secao id="motivos" numero={3} icone="bi-cash-coin" titulo="Motivos" subtitulo="Justificativa econômica" completo={naoTrabalho || naoRenda || rendaMeioSalario}>
+          <Secao id="motivos" numero={3} icone="bi-cash-coin" titulo="Motivos" subtitulo="Justificativa econômica" completo={naoTrabalho || naoRenda || rendaMeioSalario} opcional>
             <CaixaTermo titulo="Declaração">
               <p className="mt-2 first:mt-0">
                 Declaro, sob as penas da lei, para fins de aplicação da isenção prevista nos arts. 4º, inciso XII,

@@ -217,9 +217,9 @@ export function Supatas() {
   const secoes: InfoSecao[] = [
     { id: "orgao", titulo: "Encaminhamento", icone: "bi-bank", completo: !!responsavel.trim() && !!dataEncaminhamento },
     { id: "animal", titulo: "Animal", icone: "bi-heart", completo: !!especie && !!sexo && !!situacao && !!localRecolhimento.trim() },
-    { id: "declaracao", titulo: "Declaração", icone: "bi-file-earmark-text", completo: true },
+    { id: "declaracao", titulo: "Declaração", icone: "bi-file-earmark-text", completo: !!relatorio.trim(), opcional: true },
     { id: "assinatura-supatas", titulo: "Assinatura SUPATAS", icone: "bi-pen", completo: !!cpfResponsavel.replace(/\D/g, "") && !!assinaturaSupatas },
-    { id: "recebimento", titulo: "Recebimento ARDAP", icone: "bi-box-arrow-in-down", completo: !!assinaturaArdap },
+    { id: "recebimento", titulo: "Recebimento ARDAP", icone: "bi-box-arrow-in-down", completo: !!assinaturaArdap, opcional: true },
   ];
 
   return (
@@ -441,7 +441,7 @@ export function Supatas() {
           </Secao>
 
           {/* Seção 3 – Declaração de Responsabilidade */}
-          <Secao id="declaracao" numero={3} icone="bi-file-earmark-text" titulo="Declaração" subtitulo="Termo oficial de custódia e encaminhamento" completo={true}>
+          <Secao id="declaracao" numero={3} icone="bi-file-earmark-text" titulo="Declaração" subtitulo="Termo oficial de custódia e encaminhamento" completo={!!relatorio.trim()} opcional>
             <CaixaTermo titulo="Termo oficial de custódia e encaminhamento">
               <p className="mt-2 first:mt-0">
                 Declaro, para os devidos fins, que este animal foi encaminhado
@@ -511,7 +511,7 @@ export function Supatas() {
           </Secao>
 
           {/* Seção 5 – Assinatura de Recebimento (ARDAP) */}
-          <Secao id="recebimento" numero={5} icone="bi-box-arrow-in-down" titulo="Recebimento ARDAP" subtitulo="Colaborador conectado" completo={!!assinaturaArdap}>
+          <Secao id="recebimento" numero={5} icone="bi-box-arrow-in-down" titulo="Recebimento ARDAP" subtitulo="Colaborador conectado" completo={!!assinaturaArdap} opcional>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
