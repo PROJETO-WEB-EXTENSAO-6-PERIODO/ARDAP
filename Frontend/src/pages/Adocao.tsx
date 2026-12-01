@@ -9,6 +9,7 @@ import { SeletorAnimal, type AnimalResumo } from "../components/SeletorAnimal";
 import { Selecao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
+import { apenasTexto } from "../services/campos";
 
 const inputCls =
   "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
@@ -400,7 +401,7 @@ export function Adocao() {
                 </label>
                 <div className="relative">
                   <i className="bi bi-person pointer-events-none absolute left-3 top-2.5 text-[18px] text-gray-400"></i>
-                  <input type="text" value={nomeAdotante} onChange={(e) => setNomeAdotante(e.target.value)} placeholder="Nome completo" className={`${fieldCls(triedSubmit && !nomeAdotante.trim())} pl-10`} />
+                  <input type="text" value={nomeAdotante} onChange={(e) => setNomeAdotante(apenasTexto(e.target.value))} placeholder="Nome completo" className={`${fieldCls(triedSubmit && !nomeAdotante.trim())} pl-10`} />
                 </div>
                 {triedSubmit && !nomeAdotante.trim() && <ErroCampo />}
               </div>
@@ -430,7 +431,7 @@ export function Adocao() {
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Cidade</label>
-                <input type="text" value={cidade} onChange={(e) => setCidade(e.target.value)} className={inputCls} />
+                <input type="text" value={cidade} onChange={(e) => setCidade(apenasTexto(e.target.value))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -671,7 +672,7 @@ export function Adocao() {
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Local</label>
-                <input type="text" value={localAssinatura} onChange={(e) => setLocalAssinatura(e.target.value)} className={inputCls} />
+                <input type="text" value={localAssinatura} onChange={(e) => setLocalAssinatura(apenasTexto(e.target.value))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">

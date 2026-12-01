@@ -9,6 +9,7 @@ import { Header } from "../components/Header";
 import { SeletorAnimal, type AnimalResumo, type AnimalVinculado } from "../components/SeletorAnimal";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
+import { apenasTexto } from "../services/campos";
 
 const SITUACOES = [
   { value: "acidentado", label: "Acidentado", icon: "bi-emoji-angry" },
@@ -326,7 +327,7 @@ export function Supatas() {
                   id="responsavel_enc"
                   type="text"
                   value={responsavel}
-                  onChange={(e) => setResponsavel(e.target.value)}
+                  onChange={(e) => setResponsavel(apenasTexto(e.target.value))}
                   placeholder="Ex: Carlos Eduardo Silva"
                   className={inputCls}
                 />
@@ -466,7 +467,7 @@ export function Supatas() {
               <input
                 type="text"
                 value={nomeAnimal}
-                onChange={(e) => setNomeAnimal(e.target.value)}
+                onChange={(e) => setNomeAnimal(apenasTexto(e.target.value))}
                 placeholder="Ex: Caramelo (ou deixe em branco se sem nome)"
                 className={inputCls}
               />
@@ -536,7 +537,7 @@ export function Supatas() {
                 <input
                   type="text"
                   value={nomeResgatista}
-                  onChange={(e) => setNomeResgatista(e.target.value)}
+                  onChange={(e) => setNomeResgatista(apenasTexto(e.target.value))}
                   placeholder="Nome do cidadão ou voluntário que realizou o resgate"
                   className={inputCls}
                 />

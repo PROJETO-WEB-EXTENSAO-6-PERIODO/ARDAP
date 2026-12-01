@@ -10,6 +10,7 @@ import { Selecao, type Opcao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { api } from "../services/api";
 import { lerBase64 } from "../services/arquivos";
+import { apenasTexto } from "../services/campos";
 
 const ESPECIES = [
   { value: "", label: "Selecione a espécie..." },
@@ -430,7 +431,7 @@ export function Animais() {
                   id="animal_name"
                   type="text"
                   value={nome}
-                  onChange={(e) => setNome(e.target.value)}
+                  onChange={(e) => setNome(apenasTexto(e.target.value))}
                   placeholder="Ex: Caramelo (ou deixe em branco se sem nome)"
                   className={inputCls}
                 />
@@ -585,7 +586,7 @@ export function Animais() {
                     id="coat_color"
                     type="text"
                     value={cor}
-                    onChange={(e) => setCor(e.target.value)}
+                    onChange={(e) => setCor(apenasTexto(e.target.value))}
                     placeholder="Ex: Caramelo"
                     className={inputCls}
                   />

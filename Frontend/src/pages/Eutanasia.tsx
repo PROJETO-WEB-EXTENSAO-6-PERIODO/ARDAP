@@ -10,6 +10,7 @@ import { SeletorAnimal, rotuloEspecie, type AnimalResumo, type AnimalVinculado }
 import { Selecao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
+import { apenasTexto } from "../services/campos";
 
 const inputCls =
   "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
@@ -29,9 +30,6 @@ function onlyDigits(v: string, max: number) {
   return n;
 }
 
-function onlyLetters(v: string) {
-  return v.replace(/[0-9]/g, "");
-}
 
 function Toggle({
   checked,
@@ -303,17 +301,17 @@ export function Eutanasia() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Nome do animal</label>
-                <input type="text" value={nomeAnimal} onChange={(e) => setNomeAnimal(e.target.value)} className={inputCls} />
+                <input type="text" value={nomeAnimal} onChange={(e) => setNomeAnimal(apenasTexto(e.target.value))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Espécie</label>
-                <input type="text" value={especie} onChange={(e) => setEspecie(e.target.value)} placeholder="Ex: Cão, Gato" className={inputCls} />
+                <input type="text" value={especie} onChange={(e) => setEspecie(apenasTexto(e.target.value))} placeholder="Ex: Cão, Gato" className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Raça</label>
-                <input type="text" value={raca} onChange={(e) => setRaca(onlyLetters(e.target.value))} className={inputCls} />
+                <input type="text" value={raca} onChange={(e) => setRaca(apenasTexto(e.target.value))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -337,7 +335,7 @@ export function Eutanasia() {
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Pelagem</label>
-                <input type="text" value={pelagem} onChange={(e) => setPelagem(onlyLetters(e.target.value))} className={inputCls} />
+                <input type="text" value={pelagem} onChange={(e) => setPelagem(apenasTexto(e.target.value))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
@@ -372,7 +370,7 @@ export function Eutanasia() {
                 <input
                   type="text"
                   value={nomeResponsavel}
-                  onChange={(e) => setNomeResponsavel(e.target.value)}
+                  onChange={(e) => setNomeResponsavel(apenasTexto(e.target.value))}
                   placeholder="Nome completo"
                   className={inputCls}
                 />
@@ -429,7 +427,7 @@ export function Eutanasia() {
                 <input
                   type="text"
                   value={cidade}
-                  onChange={(e) => setCidade(e.target.value)}
+                  onChange={(e) => setCidade(apenasTexto(e.target.value))}
                   className={inputCls}
                 />
               </div>
@@ -542,7 +540,7 @@ export function Eutanasia() {
                 <input
                   type="text"
                   value={localDeclaracao}
-                  onChange={(e) => setLocalDeclaracao(e.target.value)}
+                  onChange={(e) => setLocalDeclaracao(apenasTexto(e.target.value))}
                   className={inputCls}
                 />
               </div>

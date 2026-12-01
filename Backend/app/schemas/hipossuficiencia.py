@@ -6,6 +6,7 @@ from pydantic import Base64Bytes, BaseModel, Field, computed_field
 
 from app.core import assinaturas
 from app.schemas.user import AutorOut
+from app.schemas.validacao import sem_numeros
 
 
 class HipossuficienciaCampos(BaseModel):
@@ -28,6 +29,8 @@ class HipossuficienciaCampos(BaseModel):
     data_declaracao: date | None = None
 
     assinatura_representante: assinaturas.CampoAssinatura = None
+
+    _sem_numeros = sem_numeros("nome_representante", "nome_imigrante", "local_declaracao")
 
 
 class AnexoIn(BaseModel):

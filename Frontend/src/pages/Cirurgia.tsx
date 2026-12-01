@@ -10,6 +10,7 @@ import { SeletorAnimal, rotuloEspecie, type AnimalResumo, type AnimalVinculado }
 import { Selecao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
+import { apenasTexto } from "../services/campos";
 
 const inputCls =
   "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
@@ -61,9 +62,6 @@ function onlyDigits(v: string, max: number) {
   return n;
 }
 
-function onlyLetters(v: string) {
-  return v.replace(/[0-9]/g, "");
-}
 
 function maskTelefone(v: string) {
   let n = v.replace(/\D/g, "");
@@ -329,7 +327,7 @@ export function Cirurgia() {
                 <input
                   type="text"
                   value={proprietario}
-                  onChange={(e) => setProprietario(e.target.value)}
+                  onChange={(e) => setProprietario(apenasTexto(e.target.value))}
                   placeholder="Nome completo"
                   className={inputCls}
                 />
@@ -439,7 +437,7 @@ export function Cirurgia() {
                 <input
                   type="text"
                   value={nomeAnimal}
-                  onChange={(e) => setNomeAnimal(e.target.value)}
+                  onChange={(e) => setNomeAnimal(apenasTexto(e.target.value))}
                   className={inputCls}
                 />
               </div>
@@ -460,7 +458,7 @@ export function Cirurgia() {
                 <input
                   type="text"
                   value={especie}
-                  onChange={(e) => setEspecie(e.target.value)}
+                  onChange={(e) => setEspecie(apenasTexto(e.target.value))}
                   placeholder="Ex: Cão, Gato"
                   className={inputCls}
                 />
@@ -471,7 +469,7 @@ export function Cirurgia() {
                 <input
                   type="text"
                   value={raca}
-                  onChange={(e) => setRaca(onlyLetters(e.target.value))}
+                  onChange={(e) => setRaca(apenasTexto(e.target.value))}
                   className={inputCls}
                 />
               </div>
@@ -481,7 +479,7 @@ export function Cirurgia() {
                 <input
                   type="text"
                   value={pelagem}
-                  onChange={(e) => setPelagem(onlyLetters(e.target.value))}
+                  onChange={(e) => setPelagem(apenasTexto(e.target.value))}
                   className={inputCls}
                 />
               </div>
@@ -616,7 +614,7 @@ export function Cirurgia() {
                 <input
                   type="text"
                   value={localAssinatura}
-                  onChange={(e) => setLocalAssinatura(e.target.value)}
+                  onChange={(e) => setLocalAssinatura(apenasTexto(e.target.value))}
                   className={inputCls}
                 />
               </div>

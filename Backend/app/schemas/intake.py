@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field, computed_field
 from app.core import assinaturas
 from app.schemas.animal import AnimalResumoOut
 from app.schemas.user import AutorOut
+from app.schemas.validacao import sem_numeros
 
 
 class SupatasIntakeIn(BaseModel):
@@ -33,6 +34,8 @@ class SupatasIntakeIn(BaseModel):
     cpf_responsavel_supatas: str | None = Field(default=None, max_length=20)
     assinatura_responsavel_supatas: assinaturas.CampoAssinatura = None
     assinatura_recebimento_ardap: assinaturas.CampoAssinatura = None
+
+    _sem_numeros = sem_numeros("nome_responsavel_encaminhamento", "nome_animal", "nome_resgatista", "recebido_por")
 
 
 class SupatasIntakeOut(BaseModel):
