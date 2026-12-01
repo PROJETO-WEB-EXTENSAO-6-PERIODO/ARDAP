@@ -10,15 +10,11 @@ import { Selecao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { ARQUIVO_MAX_BYTES, lerBase64 } from "../services/arquivos";
 import { hojeISO } from "../services/datas";
+import { apenasTexto, documento } from "../services/campos";
 
 const inputCls =
   "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
 
-function onlyDigits(v: string, max: number) {
-  let n = v.replace(/\D/g, "");
-  if (n.length > max) n = n.slice(0, max);
-  return n;
-}
 
 function Toggle({
   checked,
@@ -295,7 +291,7 @@ export function Hipossuficiencia() {
                 <label className="text-sm font-semibold text-tinta">
                   Nome do representante <span className="font-bold text-erro">*</span>
                 </label>
-                <input type="text" value={nomeRepresentante} onChange={(e) => setNomeRepresentante(e.target.value)} placeholder="Nome completo" className={inputCls} />
+                <input type="text" value={nomeRepresentante} onChange={(e) => setNomeRepresentante(apenasTexto(e.target.value))} placeholder="Nome completo" className={inputCls} />
                 {triedSubmit && !nomeRepresentante.trim() && <ErroCampo />}
               </div>
 
@@ -304,14 +300,14 @@ export function Hipossuficiencia() {
                 <Selecao
                   id="tipo_doc_representante"
                   valor={tipoDocumentoRepresentante}
-                  onChange={setTipoDocumentoRepresentante}
+                  onChange={(v) => { setTipoDocumentoRepresentante(v); setDocumentoRepresentante((d) => documento(d, v)); }}
                   opcoes={OPCOES_DOC}
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Número do documento</label>
-                <input type="text" value={documentoRepresentante} onChange={(e) => setDocumentoRepresentante(onlyDigits(e.target.value, 20))} className={inputCls} />
+                <input type="text" value={documentoRepresentante} onChange={(e) => setDocumentoRepresentante(documento(e.target.value, tipoDocumentoRepresentante))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
@@ -341,7 +337,7 @@ export function Hipossuficiencia() {
                 <label className="text-sm font-semibold text-tinta">
                   Nome do imigrante <span className="font-bold text-erro">*</span>
                 </label>
-                <input type="text" value={nomeImigrante} onChange={(e) => setNomeImigrante(e.target.value)} placeholder="Nome completo" className={inputCls} />
+                <input type="text" value={nomeImigrante} onChange={(e) => setNomeImigrante(apenasTexto(e.target.value))} placeholder="Nome completo" className={inputCls} />
                 {triedSubmit && !nomeImigrante.trim() && <ErroCampo />}
               </div>
 
@@ -350,14 +346,14 @@ export function Hipossuficiencia() {
                 <Selecao
                   id="tipo_doc_imigrante"
                   valor={tipoDocumentoImigrante}
-                  onChange={setTipoDocumentoImigrante}
+                  onChange={(v) => { setTipoDocumentoImigrante(v); setDocumentoImigrante((d) => documento(d, v)); }}
                   opcoes={OPCOES_DOC}
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Número do documento</label>
-                <input type="text" value={documentoImigrante} onChange={(e) => setDocumentoImigrante(onlyDigits(e.target.value, 20))} className={inputCls} />
+                <input type="text" value={documentoImigrante} onChange={(e) => setDocumentoImigrante(documento(e.target.value, tipoDocumentoImigrante))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
@@ -420,7 +416,7 @@ export function Hipossuficiencia() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Local da declaração</label>
-                <input type="text" value={localDeclaracao} onChange={(e) => setLocalDeclaracao(e.target.value)} className={inputCls} />
+                <input type="text" value={localDeclaracao} onChange={(e) => setLocalDeclaracao(apenasTexto(e.target.value))} className={inputCls} />
               </div>
 
               <div className="flex flex-col gap-1.5">

@@ -3,6 +3,8 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, Field
 
+from app.schemas.validacao import sem_numeros
+
 
 def _cabe_no_bcrypt(senha: str) -> str:
     if len(senha.encode()) > 72:
@@ -20,6 +22,8 @@ class CreateUserIn(BaseModel):
     password: Senha
     role: Literal["admin", "funcionario"] = "funcionario"
 
+    _sem_numeros = sem_numeros("first_name", "second_name")
+
 
 class UpdateUserIn(BaseModel):
     first_name: str = Field(min_length=1, max_length=100)
@@ -27,6 +31,8 @@ class UpdateUserIn(BaseModel):
     email: str = Field(min_length=3, max_length=150)
     role: Literal["admin", "funcionario"]
     password: Senha | None = None
+
+    _sem_numeros = sem_numeros("first_name", "second_name")
 
 
 class UserOut(BaseModel):

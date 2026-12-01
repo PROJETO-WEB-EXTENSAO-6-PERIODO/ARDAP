@@ -6,6 +6,7 @@ import { BotaoExcluir } from "../components/BotaoExcluir";
 import { Header } from "../components/Header";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
+import { apenasTexto } from "../services/campos";
 
 export function UsuarioForm() {
   const { id } = useParams();
@@ -206,7 +207,7 @@ export function UsuarioForm() {
                       <i className="bi bi-person"></i>
                       <input
                         value={firstName}
-                        onChange={(e) => setFirstName(e.target.value)}
+                        onChange={(e) => setFirstName(apenasTexto(e.target.value))}
                         placeholder="Ex: Mariana"
                         className="w-full bg-transparent outline-none placeholder:text-gray-400"
                       />
@@ -224,7 +225,7 @@ export function UsuarioForm() {
                       <i className="bi bi-person"></i>
                       <input
                         value={lastName}
-                        onChange={(e) => setLastName(e.target.value)}
+                        onChange={(e) => setLastName(apenasTexto(e.target.value))}
                         placeholder="Ex: Costa"
                         className="w-full bg-transparent outline-none placeholder:text-gray-400"
                       />

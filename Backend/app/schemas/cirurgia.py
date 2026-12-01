@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, computed_field, model_validator
 from app.core import assinaturas
 from app.schemas.animal import AnimalResumoOut
 from app.schemas.user import AutorOut
+from app.schemas.validacao import sem_numeros
 
 
 class CirurgiaIn(BaseModel):
@@ -43,6 +44,8 @@ class CirurgiaIn(BaseModel):
         if not self.tem_tutor:
             self.assinatura_tutor = None
         return self
+
+    _sem_numeros = sem_numeros("proprietario_responsavel", "nome_animal", "especie", "raca", "pelagem", "local_assinatura")
 
 
 class CirurgiaOut(BaseModel):

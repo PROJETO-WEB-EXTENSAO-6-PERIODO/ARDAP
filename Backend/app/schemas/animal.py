@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import Base64Bytes, BaseModel, Field
 
 from app.schemas.user import AutorOut
+from app.schemas.validacao import sem_numeros
 
 
 class AnimalIn(BaseModel):
@@ -30,6 +31,8 @@ class AnimalIn(BaseModel):
     origem_resgate: str | None = Field(default=None, max_length=255)
     observacoes: str | None = None
     foto: Base64Bytes = Field(min_length=1)
+
+    _sem_numeros = sem_numeros("nome", "cor_pelo")
 
 
 class AnimalUpdateIn(AnimalIn):

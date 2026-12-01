@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, computed_field
 from app.core import assinaturas
 from app.schemas.animal import AnimalResumoOut
 from app.schemas.user import AutorOut
+from app.schemas.validacao import sem_numeros
 
 
 class AdocaoIn(BaseModel):
@@ -51,6 +52,8 @@ class AdocaoIn(BaseModel):
     assinatura_ardap: assinaturas.CampoAssinatura = None
     local_assinatura: str | None = Field(default=None, max_length=100)
     data_assinatura: date | None = None
+
+    _sem_numeros = sem_numeros("nome_adotante", "cidade", "local_assinatura")
 
 
 class AdocaoOut(BaseModel):
