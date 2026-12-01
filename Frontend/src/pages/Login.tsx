@@ -40,7 +40,7 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F3F4F8] flex flex-col">
+    <div className="min-h-screen bg-pagina flex flex-col">
       <header className="flex items-center gap-2 px-6 py-4">
         <img
           src="/logo-ardap.png"

@@ -325,7 +325,7 @@ export function Adocao() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-pagina-azul">
+    <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-4 px-4 py-6 md:px-8 md:py-8">
         <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-sm text-gray-500">

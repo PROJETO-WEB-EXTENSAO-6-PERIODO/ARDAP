@@ -125,7 +125,7 @@ export function UsuarioForm() {
     `${inputBase} ${erro ? "border-red-400 bg-red-50" : "border-gray-200 bg-[#F8FAFC]"}`;
 
   return (
-    <div className="min-h-screen bg-[#F3F4F8] flex flex-col">
+    <div className="min-h-screen bg-pagina flex flex-col">
       <Header />
 
       <main className="flex-1 px-4 py-6">

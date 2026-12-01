@@ -4,7 +4,7 @@ import { Header } from "./Header";
 
 export function CarregandoFormulario({ erro, voltarPara }: { erro: string; voltarPara: string }) {
   return (
-    <div className="flex min-h-screen flex-col bg-pagina-azul">
+    <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-4 px-4 py-8 md:px-8">
         {erro ? (
