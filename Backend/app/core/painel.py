@@ -341,6 +341,7 @@ def gerar(db: Session, inicio: date, fim: date, especie: str | None, comparar: b
         },
         "procedimentos": _procedimentos(dados["castracoes"], dados["cirurgias"]),
         "hipossuficiencia": {
+            # "Outro motivo" saiu do formulario: so aparece em registros antigos
             "motivos": [
                 {"rotulo": rotulo, "total": total}
                 for rotulo, total in (
@@ -349,6 +350,7 @@ def gerar(db: Session, inicio: date, fim: date, especie: str | None, comparar: b
                     ("Renda até meio salário per capita", sum(1 for l in hipo if l.valores[2])),
                     ("Outro motivo", sum(1 for l in hipo if l.valores[3] and str(l.valores[3]).strip())),
                 )
+                if total or rotulo != "Outro motivo"
             ],
             "porTipoDocumento": _ranking(
                 DOCUMENTOS.get(str(l.valores[4]).casefold(), l.valores[4]) for l in hipo

@@ -24,6 +24,10 @@ body {
   color: var(--t-tinta);
 }
 
+@media print {
+  body { background: #fff; }
+}
+
 /* entrada suave dos avisos (components/Avisos.tsx) */
 @keyframes aviso-entrada {
   from { opacity: 0; transform: translateY(-4px); }

@@ -52,8 +52,3 @@ export function rotuloPeriodo(tipo: TipoPeriodo, { inicio, fim }: Periodo) {
 export function dataBR(iso: string) {
   return iso.slice(0, 10).split("-").reverse().join("/");
 }
-
-export function mesBR(anoMes: string) {
-  const [ano, mes] = anoMes.split("-");
-  return `${MESES[Number(mes) - 1].slice(0, 3)}/${ano}`;
-}
