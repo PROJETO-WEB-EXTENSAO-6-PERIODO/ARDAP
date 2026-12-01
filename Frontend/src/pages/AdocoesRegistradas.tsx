@@ -15,6 +15,7 @@ import {
 import { api } from "../services/api";
 import { FUNDO_ESPECIE, grupoDaEspecie } from "../services/especies";
 import { botaoCls } from "../components/Botoes";
+import { lerCache } from "../services/cache";
 
 const FILTROS = [
   { valor: "", rotulo: "Todas" },
@@ -121,7 +122,7 @@ function AdocaoCard({ adocao }: { adocao: TermoAdocao }) {
 }
 
 export function AdocoesRegistradas() {
-  const [adocoes, setAdocoes] = useState<TermoAdocao[] | null>(null);
+  const [adocoes, setAdocoes] = useState<TermoAdocao[] | null>(() => lerCache<TermoAdocao[]>("/adocoes") ?? null);
   const [erro, setErro] = useState(false);
   const [busca, setBusca] = useState("");
   const [especie, setEspecie] = useState("");

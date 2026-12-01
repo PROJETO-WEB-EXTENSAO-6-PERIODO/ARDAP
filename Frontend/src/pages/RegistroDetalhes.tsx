@@ -18,6 +18,7 @@ import {
   type Registro,
 } from "../services/registros";
 import { botaoCls } from "../components/Botoes";
+import { lerCache } from "../services/cache";
 
 function Campo({ item }: { item: Item }) {
   if ("assinatura" in item) {
@@ -130,7 +131,7 @@ function Detalhes({ modulo, registro }: { modulo: ModuloRegistro; registro: Regi
 
 export function RegistroDetalhes({ modulo }: { modulo: ModuloRegistro }) {
   const { id } = useParams();
-  const [registro, setRegistro] = useState<Registro | null>(null);
+  const [registro, setRegistro] = useState<Registro | null>(() => lerCache<Registro>(`/${modulo.rota}/${id}`) ?? null);
   const [erro, setErro] = useState("");
 
   useEffect(() => {

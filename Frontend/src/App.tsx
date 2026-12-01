@@ -1,35 +1,83 @@
-import { Fragment } from "react";
+import { Fragment, Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { ProtectedRoute } from "./components/ProtectedRoute";
-import { Animais } from "./pages/Animais";
-import { AnimaisCadastrados } from "./pages/AnimaisCadastrados";
-import { AnimalDetalhes } from "./pages/AnimalDetalhes";
-import { Castracao } from "./pages/Castracao";
-import { Cirurgia } from "./pages/Cirurgia";
-import { Eutanasia } from "./pages/Eutanasia";
-import { Hipossuficiencia } from "./pages/Hipossuficiencia";
-import { Home } from "./pages/Home";
-import { Login } from "./pages/Login";
-import { MinhaAssinatura } from "./pages/MinhaAssinatura";
-import { Modulos } from "./pages/Modulos";
-import { Relatorios } from "./pages/Relatorios";
-import { UsuarioForm } from "./pages/UsuarioForm";
-import { Usuarios } from "./pages/Usuarios";
-import { Supatas } from "./pages/Supatas";
-import { ListaRegistros } from "./pages/ListaRegistros";
-import { RegistroDetalhes } from "./pages/RegistroDetalhes";
 import { MODULOS_REGISTRO } from "./services/registros";
-import { Adocao } from "./pages/Adocao";
-import { AdocaoDetalhes } from "./pages/AdocaoDetalhes";
-import { AdocoesRegistradas } from "./pages/AdocoesRegistradas";
-import { PrioridadeDivulgacao } from "./pages/PrioridadeDivulgacao";
-import { SobreModelo } from "./pages/SobreModelo";
+import { Login } from "./pages/Login";
+
+// cada tela vira um arquivo proprio, baixado so quando for usada
+const Animais = lazy(() => import("./pages/Animais").then((m) => ({ default: m.Animais })));
+const AnimaisCadastrados = lazy(() => import("./pages/AnimaisCadastrados").then((m) => ({ default: m.AnimaisCadastrados })));
+const AnimalDetalhes = lazy(() => import("./pages/AnimalDetalhes").then((m) => ({ default: m.AnimalDetalhes })));
+const Castracao = lazy(() => import("./pages/Castracao").then((m) => ({ default: m.Castracao })));
+const Cirurgia = lazy(() => import("./pages/Cirurgia").then((m) => ({ default: m.Cirurgia })));
+const Eutanasia = lazy(() => import("./pages/Eutanasia").then((m) => ({ default: m.Eutanasia })));
+const Hipossuficiencia = lazy(() => import("./pages/Hipossuficiencia").then((m) => ({ default: m.Hipossuficiencia })));
+const Home = lazy(() => import("./pages/Home").then((m) => ({ default: m.Home })));
+const MinhaAssinatura = lazy(() => import("./pages/MinhaAssinatura").then((m) => ({ default: m.MinhaAssinatura })));
+const Modulos = lazy(() => import("./pages/Modulos").then((m) => ({ default: m.Modulos })));
+const Relatorios = lazy(() => import("./pages/Relatorios").then((m) => ({ default: m.Relatorios })));
+const UsuarioForm = lazy(() => import("./pages/UsuarioForm").then((m) => ({ default: m.UsuarioForm })));
+const Usuarios = lazy(() => import("./pages/Usuarios").then((m) => ({ default: m.Usuarios })));
+const Supatas = lazy(() => import("./pages/Supatas").then((m) => ({ default: m.Supatas })));
+const ListaRegistros = lazy(() => import("./pages/ListaRegistros").then((m) => ({ default: m.ListaRegistros })));
+const RegistroDetalhes = lazy(() => import("./pages/RegistroDetalhes").then((m) => ({ default: m.RegistroDetalhes })));
+const Adocao = lazy(() => import("./pages/Adocao").then((m) => ({ default: m.Adocao })));
+const AdocaoDetalhes = lazy(() => import("./pages/AdocaoDetalhes").then((m) => ({ default: m.AdocaoDetalhes })));
+const AdocoesRegistradas = lazy(() => import("./pages/AdocoesRegistradas").then((m) => ({ default: m.AdocoesRegistradas })));
+const PrioridadeDivulgacao = lazy(() => import("./pages/PrioridadeDivulgacao").then((m) => ({ default: m.PrioridadeDivulgacao })));
+const SobreModelo = lazy(() => import("./pages/SobreModelo").then((m) => ({ default: m.SobreModelo })));
+
+const TELAS = [
+  () => import("./pages/Animais"),
+  () => import("./pages/AnimaisCadastrados"),
+  () => import("./pages/AnimalDetalhes"),
+  () => import("./pages/Castracao"),
+  () => import("./pages/Cirurgia"),
+  () => import("./pages/Eutanasia"),
+  () => import("./pages/Hipossuficiencia"),
+  () => import("./pages/Home"),
+  () => import("./pages/MinhaAssinatura"),
+  () => import("./pages/Modulos"),
+  () => import("./pages/Relatorios"),
+  () => import("./pages/UsuarioForm"),
+  () => import("./pages/Usuarios"),
+  () => import("./pages/Supatas"),
+  () => import("./pages/ListaRegistros"),
+  () => import("./pages/RegistroDetalhes"),
+  () => import("./pages/Adocao"),
+  () => import("./pages/AdocaoDetalhes"),
+  () => import("./pages/AdocoesRegistradas"),
+  () => import("./pages/PrioridadeDivulgacao"),
+  () => import("./pages/SobreModelo"),
+];
+
+/** Depois que a tela atual carrega, baixa as outras em segundo plano: trocar de tela fica instantaneo. */
+function PreCarregarTelas() {
+  useEffect(() => {
+    const ocioso = (cb: () => void) =>
+      typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(cb, { timeout: 3000 }) : setTimeout(cb, 1500);
+    ocioso(() => {
+      for (const carregar of TELAS) void carregar().catch(() => undefined);
+    });
+  }, []);
+  return null;
+}
+
+function Carregando() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-pagina">
+      <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-gray-300 border-t-[#FFD900]"></span>
+    </div>
+  );
+}
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <PreCarregarTelas />
+        <Suspense fallback={<Carregando />}>
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route
@@ -270,6 +318,7 @@ export default function App() {
           />
           <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </AuthProvider>
   );

@@ -5,6 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { limparCache } from "../services/cache";
 import { api, EVENTO_SESSAO_EXPIRADA } from "../services/api";
 
 export interface SessionUser {
@@ -64,6 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   function logout() {
+    limparCache();
     localStorage.removeItem("ardap_token");
     localStorage.removeItem("ardap_user");
     setUser(null);

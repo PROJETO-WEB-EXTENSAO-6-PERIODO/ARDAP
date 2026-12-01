@@ -15,6 +15,7 @@ import {
   type ItemPrioridade,
 } from "../services/ia";
 import { formatarIdade } from "../services/idade";
+import { lerCache } from "../services/cache";
 
 const ORDENS = [
   { valor: "menor", rotulo: "Menor chance primeiro" },
@@ -160,7 +161,7 @@ function Linha({ item, posicao }: { item: ItemPrioridade; posicao: number }) {
 }
 
 export function PrioridadeDivulgacao() {
-  const [itens, setItens] = useState<ItemPrioridade[] | null>(null);
+  const [itens, setItens] = useState<ItemPrioridade[] | null>(() => lerCache<ItemPrioridade[]>("/ia/prioridade") ?? null);
   const [erro, setErro] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("menor");
   const [especie, setEspecie] = useState("");

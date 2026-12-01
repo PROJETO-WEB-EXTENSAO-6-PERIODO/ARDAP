@@ -7,6 +7,7 @@ import { Header } from "../components/Header";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
 import { botaoCls } from "../components/Botoes";
+import { lerCache } from "../services/cache";
 
 interface Usuario {
   id: number;
@@ -35,7 +36,7 @@ function normalizar(texto: string) {
 
 export function Usuarios() {
   const { user } = useAuth();
-  const [usuarios, setUsuarios] = useState<Usuario[] | null>(null);
+  const [usuarios, setUsuarios] = useState<Usuario[] | null>(() => lerCache<Usuario[]>("/users") ?? null);
   const [erro, setErro] = useState(false);
   const [busca, setBusca] = useState("");
   const [papel, setPapel] = useState("");

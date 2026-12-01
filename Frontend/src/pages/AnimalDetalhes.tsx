@@ -9,6 +9,7 @@ import { Header } from "../components/Header";
 import { api } from "../services/api";
 import { formatarIdade } from "../services/idade";
 import { botaoCls } from "../components/Botoes";
+import { lerCache } from "../services/cache";
 
 interface Animal {
   id: number;
@@ -203,13 +204,14 @@ function Detalhes({ animal }: { animal: Animal }) {
 export function AnimalDetalhes() {
   const { id } = useParams();
   const location = useLocation();
-  const [animal, setAnimal] = useState<Animal | null>(null);
+  const [animal, setAnimal] = useState<Animal | null>(() => lerCache<Animal>(`/animais/${id}`) ?? null);
   const [erro, setErro] = useState("");
   const [aviso, setAviso] = useState(location.state?.cadastrado === true);
 
   useEffect(() => {
     let ativo = true;
     window.scrollTo({ top: 0 });
+    setAnimal((atual) => lerCache<Animal>(`/animais/${id}`) ?? (atual?.id === Number(id) ? atual : null));
     api
       .get<Animal>(`/animais/${id}`)
       .then(({ data }) => {
