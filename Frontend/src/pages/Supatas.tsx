@@ -14,7 +14,6 @@ const SITUACOES = [
   { value: "acidentado", label: "Acidentado", icon: "bi-emoji-angry" },
   { value: "doente", label: "Doente", icon: "bi-heart-pulse" },
   { value: "castracao", label: "Castração", icon: "bi-scissors" },
-  { value: "outros", label: "Outros", icon: "bi-question-circle" },
 ];
 
 const inputCls =
@@ -27,12 +26,12 @@ export function Supatas() {
   const [dataEncaminhamento, setDataEncaminhamento] = useState("");
 
   const [especie, setEspecie] = useState("");
-  const [especieOutro, setEspecieOutro] = useState("");
   const [sexo, setSexo] = useState("");
+  // registros antigos com "outro": o texto e mantido ao editar, sem campo na tela
+  const [legado, setLegado] = useState({ situacao_animal_outros_desc: null as string | null });
   const [animal, setAnimal] = useState<AnimalResumo | null>(null);
   const [nomeAnimal, setNomeAnimal] = useState("");
   const [situacao, setSituacao] = useState("");
-  const [situacaoOutros, setSituacaoOutros] = useState("");
   const [localRecolhimento, setLocalRecolhimento] = useState("");
   const [nomeResgatista, setNomeResgatista] = useState("");
 
@@ -71,10 +70,8 @@ export function Supatas() {
 
   function vincularAnimal(a: AnimalVinculado | null) {
     setAnimal(a);
-    const conhecida = a !== null && ["cao", "gato", "outro"].includes(a.especie);
     setNomeAnimal(a?.nome ?? "");
-    setEspecie(a ? (conhecida ? a.especie : "outro") : "");
-    setEspecieOutro(a && !conhecida ? a.especie : "");
+    setEspecie(a && ["cao", "gato"].includes(a.especie) ? a.especie : "");
     setSexo(a?.sexo ?? "");
   }
 
@@ -83,11 +80,10 @@ export function Supatas() {
     setResponsavel("");
     setDataEncaminhamento(hojeISO());
     setEspecie("");
-    setEspecieOutro("");
     setSexo("");
     setNomeAnimal("");
     setSituacao("");
-    setSituacaoOutros("");
+    setLegado({ situacao_animal_outros_desc: null });
     setLocalRecolhimento("");
     setNomeResgatista("");
     setRelatorio("");
@@ -115,11 +111,10 @@ export function Supatas() {
     setResponsavel(d.nome_responsavel_encaminhamento ?? "");
     setDataEncaminhamento(d.data_encaminhamento ?? "");
     setEspecie(d.especie ?? "");
-    setEspecieOutro(d.especie_outro ?? "");
     setSexo(d.sexo ?? "");
     setNomeAnimal(d.nome_animal ?? "");
     setSituacao(d.situacao_animal ?? "");
-    setSituacaoOutros(d.situacao_animal_outros_desc ?? "");
+    setLegado({ situacao_animal_outros_desc: d.situacao_animal_outros_desc ?? null });
     setLocalRecolhimento(d.local_recolhimento ?? "");
     setNomeResgatista(d.nome_resgatista ?? "");
     setRelatorio(d.relatorio ?? "");
@@ -155,20 +150,12 @@ export function Supatas() {
       setFormError("Informe a espécie do animal.");
       return;
     }
-    if (especie === "outro" && !especieOutro.trim()) {
-      setFormError("Especifique a espécie do animal.");
-      return;
-    }
     if (!sexo) {
       setFormError("Informe o sexo do animal.");
       return;
     }
     if (!situacao) {
       setFormError("Informe a situação do animal.");
-      return;
-    }
-    if (situacao === "outros" && !situacaoOutros.trim()) {
-      setFormError("Descreva a situação do animal.");
       return;
     }
     if (!localRecolhimento.trim()) {
@@ -192,12 +179,10 @@ export function Supatas() {
         nome_responsavel_encaminhamento: responsavel.trim(),
         data_encaminhamento: dataEncaminhamento,
         especie: especie,
-        especie_outro: especie === "outro" ? especieOutro.trim() || null : null,
         sexo: sexo,
         nome_animal: nomeAnimal.trim() || null,
         situacao_animal: situacao,
-        situacao_animal_outros_desc:
-          situacao === "outros" ? situacaoOutros.trim() || null : null,
+        situacao_animal_outros_desc: situacao === "outros" ? legado.situacao_animal_outros_desc : null,
         local_recolhimento: localRecolhimento.trim() || null,
         nome_resgatista: nomeResgatista.trim() || null,
         relatorio: relatorio.trim() || null,
@@ -400,11 +385,10 @@ export function Supatas() {
                 <label className="text-sm font-semibold text-tinta">
                   Espécie <span className="font-bold text-erro">*</span>
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   {[
                     { value: "cao", label: "Cão", icon: "bi-bull-eye" },
                     { value: "gato", label: "Gato", icon: "bi-cat" },
-                    { value: "outro", label: "Outro", icon: "bi-plus-square" },
                   ].map((o) => (
                     <label
                       key={o.value}
@@ -429,21 +413,6 @@ export function Supatas() {
                     </label>
                   ))}
                 </div>
-                {especie === "outro" && (
-                  <div className="flex flex-col gap-1.5 mt-2">
-                    <label className="font-label-sm text-tinta">
-                      Especificar espécie{" "}
-                      <span className="font-bold text-erro">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={especieOutro}
-                      onChange={(e) => setEspecieOutro(e.target.value)}
-                      placeholder="Ex: Equino, Ave, Silvestre..."
-                      className={inputCls}
-                    />
-                  </div>
-                )}
                 {triedSubmit && !especie && (
                   <ErroCampo />
                 )}
@@ -507,7 +476,7 @@ export function Supatas() {
               <label className="text-sm font-semibold text-tinta">
                 Situação do animal <span className="font-bold text-erro">*</span>
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {SITUACOES.map((s) => (
                   <label
                     key={s.value}
@@ -532,21 +501,6 @@ export function Supatas() {
                   </label>
                 ))}
               </div>
-              {situacao === "outros" && (
-                <div className="flex flex-col gap-1.5 mt-2">
-                  <label className="font-label-sm text-tinta">
-                    Descreva a situação do animal{" "}
-                    <span className="font-bold text-erro">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={situacaoOutros}
-                    onChange={(e) => setSituacaoOutros(e.target.value)}
-                    placeholder="Descreva sucintamente a ocorrência relatada..."
-                    className={inputCls}
-                  />
-                </div>
-              )}
               {triedSubmit && !situacao && (
                 <ErroCampo />
               )}

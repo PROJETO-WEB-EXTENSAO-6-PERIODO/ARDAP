@@ -15,7 +15,6 @@ const ESPECIES = [
   { value: "", label: "Selecione a espécie..." },
   { value: "cao", label: "Cão" },
   { value: "gato", label: "Gato" },
-  { value: "outro", label: "Outro" },
 ];
 
 const RACAS: Record<string, string[]> = {
@@ -73,7 +72,6 @@ const RACAS: Record<string, string[]> = {
     "Siamês",
     "Sphynx",
   ],
-  outro: [],
 };
 
 const PORTES = [
@@ -140,9 +138,8 @@ export function Animais() {
         { valor: "", rotulo: "Selecione a raça..." },
         { valor: "SRD", rotulo: "SRD (sem raça definida)" },
         ...racasDaEspecie.map((r) => ({ valor: r, rotulo: r })),
-        { valor: "Outra", rotulo: "Outra" },
         // raca antiga, fora da lista: continua como opcao
-        ...(raca && !["SRD", "Outra", ...racasDaEspecie].includes(raca) ? [{ valor: raca, rotulo: raca }] : []),
+        ...(raca && !["SRD", ...racasDaEspecie].includes(raca) ? [{ valor: raca, rotulo: raca }] : []),
       ]
     : [];
   const [sexo, setSexo] = useState("");

@@ -62,20 +62,18 @@ ADOCOES = [
 ]
 EUTANASIAS = [("Duque", 190), ("Mimi", 70)]
 SUPATAS = [
-    ("Sombra", "acidentado"), ("Bonita", "outros"), ("Tigrinha", "castracao"),
+    ("Sombra", "acidentado"), ("Bonita", "doente"), ("Tigrinha", "castracao"),
     ("Negão", "acidentado"), ("Laranjinha", "castracao"), ("Duque", "doente"),
-    ("Pipoca", "outros"), ("Cinzento", "doente"), ("Caramelo", "doente"),
-    ("Estrelinha", "doente"), ("Amendoim", "outros"), ("Faísca", "acidentado"),
-    ("Dourado", "outros"), ("Juju", "castracao"), ("Pantera", "doente"),
-    ("Fofão", "acidentado"), ("Mil Grau", "outros"), ("Malhada", "doente"),
+    ("Pipoca", "castracao"), ("Cinzento", "doente"), ("Caramelo", "doente"),
+    ("Estrelinha", "doente"), ("Amendoim", "acidentado"), ("Faísca", "acidentado"),
+    ("Dourado", "castracao"), ("Juju", "castracao"), ("Pantera", "doente"),
+    ("Fofão", "acidentado"), ("Mil Grau", "doente"), ("Malhada", "doente"),
 ]
 RELATOS = {
     "acidentado": ["Atropelamento, com escoriações.", "Queda, com suspeita de fratura.", "Ferimento por arame farpado."],
     "doente": ["Sinais de desidratação.", "Infecção nos olhos.", "Muito abaixo do peso."],
     "castracao": ["Encaminhado para castração.", "Animal de colônia, para controle populacional."],
-    "outros": ["Deixado em caixa de papelão.", "Encontrado amarrado.", "Perdido em via movimentada."],
 }
-MOTIVOS_OUTROS = ["Abandono", "Maus-tratos", "Perdido"]
 
 
 def semear_supatas(db: Session, sorteio: Random, pessoas: Pessoas, animais: dict[str, Animal]) -> int:
@@ -85,7 +83,7 @@ def semear_supatas(db: Session, sorteio: Random, pessoas: Pessoas, animais: dict
         a = animais[nome]
         casos.append((a.created_at, situacao, {
             "animal_id": a.id, "nome_animal": a.nome, "especie": a.especie,
-            "especie_outro": None, "sexo": a.sexo,
+            "sexo": a.sexo,
         }))
     for quando, situacao, dados in sorted(casos, key=lambda c: c[0]):
         p = pessoas.nova()
@@ -94,9 +92,6 @@ def semear_supatas(db: Session, sorteio: Random, pessoas: Pessoas, animais: dict
             orgao_solicitante=sorteio.choices(ORGAOS, PESOS_ORGAOS)[0],
             nome_responsavel_encaminhamento=p.nome,
             data_encaminhamento=quando.date(), situacao_animal=situacao,
-            situacao_animal_outros_desc=(
-                sorteio.choice(MOTIVOS_OUTROS) if situacao == "outros" else None
-            ),
             local_recolhimento=f"Bairro {p.bairro}",
             nome_resgatista=pessoas.nova().nome,
             relatorio=sorteio.choice(RELATOS[situacao]),

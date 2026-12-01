@@ -19,7 +19,6 @@ const FILTROS = [
   { valor: "", rotulo: "Todas" },
   { valor: "cao", rotulo: "Cães" },
   { valor: "gato", rotulo: "Gatos" },
-  { valor: "outro", rotulo: "Outros" },
 ];
 
 function normalizar(texto: string) {

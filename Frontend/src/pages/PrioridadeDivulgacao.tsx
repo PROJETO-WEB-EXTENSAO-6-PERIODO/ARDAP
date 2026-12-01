@@ -27,7 +27,6 @@ const ESPECIES = [
   { valor: "", rotulo: "Todas" },
   { valor: "cao", rotulo: "Cães" },
   { valor: "gato", rotulo: "Gatos" },
-  { valor: "outro", rotulo: "Outros" },
 ];
 
 const EMOJI: Record<string, string> = { cao: "🐶", gato: "🐱", outro: "🐾" };

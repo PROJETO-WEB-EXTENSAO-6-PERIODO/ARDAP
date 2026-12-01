@@ -15,7 +15,6 @@ class SupatasIntakeIn(BaseModel):
     )
     data_encaminhamento: date
     especie: str | None = Field(default=None, max_length=50)
-    especie_outro: str | None = Field(default=None, max_length=100)
     sexo: str | None = Field(default=None, max_length=10)
     nome_animal: str | None = Field(default=None, max_length=100)
     situacao_animal: str | None = Field(
@@ -48,7 +47,6 @@ class SupatasIntakeOut(BaseModel):
     nome_responsavel_encaminhamento: str | None
     data_encaminhamento: date | None
     especie: str | None
-    especie_outro: str | None
     sexo: str | None
     nome_animal: str | None
     situacao_animal: str | None

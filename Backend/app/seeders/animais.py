@@ -48,7 +48,7 @@ FICHAS = [
     Ficha("Caramelo", "cao", "SRD", "macho", 4, "medio", "Caramelo", 15.8, "docil", "Porta de um restaurante, Centro", 219, castrado=True, foto="cao-05.jpg"),
     Ficha("Estrelinha", "gato", "SRD", "femea", 1, "pequeno", "Branco, preto e laranja", 2.6, "medroso", "Terreno baldio, Vila Nobre", 202, medicacao="Colírio, 3 vezes ao dia por 10 dias", foto="gato-04.jpg"),
     Ficha("Amendoim", "cao", "SRD", "macho", 0, "pequeno", "Caramelo", 3.6, "docil", "Povoado Malhada Grande", 187, vacinado=False, foto="cao-06.jpg"),
-    Ficha("Orelhudo", "outro", "Outra", "macho", 2, "pequeno", "Branco", 1.9, "docil", "Entregue pelo antigo tutor", 171, vacinado=False, observacoes="Coelho."),
+    Ficha("Orelhudo", "cao", "SRD", "macho", 2, "pequeno", "Branco", 6.4, "docil", "Entregue pelo antigo tutor", 171, vacinado=False),
     Ficha("Simba", "gato", "SRD", "macho", 4, "medio", "Laranja e branco", 5.8, "docil", "Entregue pelo antigo tutor", 158, castrado=True, foto="gato-05.jpg"),
     Ficha("Faísca", "cao", "SRD", "femea", 3, "medio", "Caramelo", 13.9, "medroso", "Rodoviária", 141, foto="cao-07.jpg"),
     Ficha("Mimi", "gato", "SRD", "femea", 16, "pequeno", "Cinza", 2.9, "docil", "Bairro Centro", 128, castrado=True, medicacao="Soro subcutâneo"),
@@ -58,7 +58,7 @@ FICHAS = [
     Ficha("Fofão", "gato", "SRD", "macho", 2, "medio", "Branco e tigrado", 4.9, "docil", "Bairro Jardim Bahia", 61, castrado=True, foto="gato-07.jpg"),
     Ficha("Mil Grau", "cao", "SRD", "macho", 4, "grande", "Caramelo", 22.3, "docil", "Pizzaria no Centro", 43, castrado=True, foto="cao-10.jpg", observacoes="Muito sociável e apaixonado por pizza."),
     Ficha("Malhada", "cao", "SRD", "femea", 6, "medio", "Branco e marrom", 16.1, "docil", "Bairro Centenário", 24, castrado=True, medicacao="Condroprotetor, 1 comprimido por dia", foto="cao-11.jpg"),
-    Ficha("Louro", "outro", "Outra", "macho", 7, "pequeno", "Verde", 0.4, "arisco", "Entregue voluntariamente", 9, vermifugado=False, vacinado=False, observacoes="Papagaio."),
+    Ficha("Louro", "gato", "SRD", "macho", 7, "medio", "Laranja", 4.6, "arisco", "Entregue voluntariamente", 9, vermifugado=False, vacinado=False),
 ]
 
 

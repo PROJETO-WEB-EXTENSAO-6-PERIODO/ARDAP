@@ -135,7 +135,6 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
               { valor: "", rotulo: "Selecione..." },
               { valor: "cao", rotulo: "Cão" },
               { valor: "gato", rotulo: "Gato" },
-              { valor: "outro", rotulo: "Outro" },
             ]}
           />
         </label>

@@ -35,7 +35,6 @@ def create_supatas_intake(
             nome_responsavel_encaminhamento=data.nome_responsavel_encaminhamento,
             data_encaminhamento=data.data_encaminhamento,
             especie=data.especie,
-            especie_outro=data.especie_outro,
             sexo=data.sexo,
             nome_animal=data.nome_animal,
             situacao_animal=data.situacao_animal,
