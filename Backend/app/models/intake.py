@@ -43,9 +43,6 @@ class SupatasIntake(Base):
     )
     data_encaminhamento: Mapped[date | None] = mapped_column(Date, nullable=True)
     especie: Mapped[str | None] = mapped_column(String(50), nullable=True)
-    especie_outro: Mapped[str | None] = mapped_column(
-        String(100), nullable=True
-    )
     sexo: Mapped[str | None] = mapped_column(
         Enum("macho", "femea", name="sexo_intake_enum"),
         nullable=True,

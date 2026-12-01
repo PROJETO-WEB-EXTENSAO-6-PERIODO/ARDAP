@@ -53,7 +53,6 @@ CREATE TABLE IF NOT EXISTS supatas_intake (
     nome_responsavel_encaminhamento VARCHAR(150),
     data_encaminhamento DATE,
     especie VARCHAR(50),
-    especie_outro VARCHAR(100),
     sexo ENUM('macho', 'femea'),
     nome_animal VARCHAR(100),
     situacao_animal ENUM('acidentado', 'doente', 'castracao', 'outros'),

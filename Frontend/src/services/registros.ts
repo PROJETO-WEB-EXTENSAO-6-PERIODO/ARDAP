@@ -90,8 +90,7 @@ function tipoDocumento(r: Registro, chave: string) {
 
 export function especieDoRegistro(r: Registro) {
   if (r.animal) return r.animal.especie;
-  const especie = txt(r, "especie");
-  return especie === "outro" ? (txt(r, "especie_outro") ?? especie) : especie;
+  return txt(r, "especie");
 }
 
 export function grupoEspecie(r: Registro) {
@@ -210,10 +209,7 @@ export const MODULOS_REGISTRO: ModuloRegistro[] = [
           campo(r, "Nome", "nome_animal"),
           {
             label: "Espécie",
-            texto:
-              txt(r, "especie") === "outro"
-                ? (txt(r, "especie_outro") ?? "Outro")
-                : rotulo(txt(r, "especie")),
+            texto: rotulo(txt(r, "especie")),
           },
           { label: "Sexo", texto: rotulo(txt(r, "sexo")) },
           { label: "Situação", texto: situacao(r) },

@@ -80,7 +80,8 @@ export function Hipossuficiencia() {
   const [naoTrabalho, setNaoTrabalho] = useState(false);
   const [naoRenda, setNaoRenda] = useState(false);
   const [rendaMeioSalario, setRendaMeioSalario] = useState(false);
-  const [outroMotivo, setOutroMotivo] = useState("");
+  // registros antigos: o "outro motivo" e mantido ao editar, sem campo na tela
+  const [outroMotivoLegado, setOutroMotivoLegado] = useState<string | null>(null);
 
   const [localDeclaracao, setLocalDeclaracao] = useState("");
   const [dataDeclaracao, setDataDeclaracao] = useState("");
@@ -114,7 +115,7 @@ export function Hipossuficiencia() {
     setNaoTrabalho(false);
     setNaoRenda(false);
     setRendaMeioSalario(false);
-    setOutroMotivo("");
+    setOutroMotivoLegado(null);
     setLocalDeclaracao("Paulo Afonso");
     setDataDeclaracao(hojeISO());
     setAssinatura("");
@@ -138,7 +139,7 @@ export function Hipossuficiencia() {
     setNaoTrabalho(d.nao_possui_trabalho_remunerado === true);
     setNaoRenda(d.nao_possui_renda === true);
     setRendaMeioSalario(d.renda_ate_meio_salario_per_capita === true);
-    setOutroMotivo(d.outro_motivo ?? "");
+    setOutroMotivoLegado(d.outro_motivo ?? null);
     setLocalDeclaracao(d.local_declaracao ?? "");
     setDataDeclaracao(d.data_declaracao ?? "");
     setAssinatura(d.assinatura_representante ?? "");
@@ -203,7 +204,7 @@ export function Hipossuficiencia() {
         nao_possui_trabalho_remunerado: naoTrabalho,
         nao_possui_renda: naoRenda,
         renda_ate_meio_salario_per_capita: rendaMeioSalario,
-        outro_motivo: outroMotivo.trim() || null,
+        outro_motivo: outroMotivoLegado,
         local_declaracao: localDeclaracao.trim() || null,
         data_declaracao: dataDeclaracao || null,
         assinatura_representante: assinatura || null,
@@ -399,17 +400,6 @@ export function Hipossuficiencia() {
               <Toggle checked={naoTrabalho} onChange={setNaoTrabalho} label="Não possui trabalho remunerado" />
               <Toggle checked={naoRenda} onChange={setNaoRenda} label="Não possui renda" />
               <Toggle checked={rendaMeioSalario} onChange={setRendaMeioSalario} label="Renda familiar de até meio salário mínimo per capita ou até 3 salários mínimos" />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-tinta">Outro motivo (descrever)</label>
-              <textarea
-                rows={3}
-                value={outroMotivo}
-                onChange={(e) => setOutroMotivo(e.target.value)}
-                placeholder="Descreva outro motivo de hipossuficiência..."
-                className={inputCls}
-              />
             </div>
           </article>
 
