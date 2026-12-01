@@ -11,6 +11,7 @@ import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { api } from "../services/api";
 import { lerBase64 } from "../services/arquivos";
 import { apenasTexto } from "../services/campos";
+import { AcoesFormulario } from "../components/Botoes";
 
 const ESPECIES = [
   { value: "", label: "Selecione a espécie..." },
@@ -759,37 +760,24 @@ export function Animais() {
             </article>
           </div>
 
-          <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm ${
-              editando ? "sm:grid-cols-3" : "sm:grid-cols-2"
-            }`}>
-            <Link
-              to={cancelarPara}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-superficie px-6 py-3 text-center text-sm font-medium text-tinta transition-all hover:bg-gray-50 active:scale-95"
-            >
-              Cancelar
-            </Link>
-            {idEdicao && (
-              <BotaoExcluir
-                rota="animais"
-                id={idEdicao}
-                nome={`o animal nº ${idEdicao}`}
-                voltarPara="/animais/cadastrados"
-                descricao="Todos os registros deste animal nos módulos também serão excluídos."
-                aviso="Animal excluído com sucesso!"
-                disabled={saving}
-              />
-            )}
-            <button
-              type="submit"
-              disabled={saving}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-sobre-ouro shadow-sm transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
-            >
-              <span>{saving ? "Salvando..." : editando ? "Salvar alterações" : "Cadastrar Animal"}</span>
-              {!saving && (
-                <i className="bi bi-arrow-right text-[18px] text-tinta"></i>
-              )}
-            </button>
-          </div>
+          <AcoesFormulario
+            cancelarPara={cancelarPara}
+            salvando={saving}
+            rotulo={editando ? "Salvar alterações" : "Cadastrar animal"}
+            excluir={
+              idEdicao && (
+                <BotaoExcluir
+                  rota="animais"
+                  id={idEdicao}
+                  nome={`o animal nº ${idEdicao}`}
+                  voltarPara="/animais/cadastrados"
+                  descricao="Todos os registros deste animal nos módulos também serão excluídos."
+                  aviso="Animal excluído com sucesso!"
+                  disabled={saving}
+                />
+              )
+            }
+          />
         </form>
       </main>
 

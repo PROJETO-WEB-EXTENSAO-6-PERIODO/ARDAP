@@ -16,6 +16,7 @@ import {
   type Previsao,
   type ResumoModelo,
 } from "../services/ia";
+import { botaoCls } from "../components/Botoes";
 
 const NOMES_MODELO: Record<string, string> = {
   "Baseline (classe majoritaria)": "Referência (sempre “não adotado”)",
@@ -204,8 +205,7 @@ function Simulador({ resumo }: { resumo: ResumoModelo | null }) {
         <Aviso tipo="erro" titulo="Faltam informações para calcular" itens={erros} />
       )}
 
-      <button type="submit" disabled={enviando}
-        className="inline-flex cursor-pointer items-center justify-center gap-2 self-start rounded-lg bg-[#FFD900] px-6 py-3 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95 disabled:opacity-60">
+      <button type="submit" disabled={enviando} className={botaoCls("primario", "self-start")}>
         <i aria-hidden="true" className="bi bi-stars"></i>
         {enviando ? "Calculando..." : "Calcular chance"}
       </button>

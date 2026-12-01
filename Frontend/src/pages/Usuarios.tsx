@@ -6,6 +6,7 @@ import { AvisoSucesso } from "../components/AvisoSucesso";
 import { Header } from "../components/Header";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
+import { botaoCls } from "../components/Botoes";
 
 interface Usuario {
   id: number;
@@ -79,7 +80,7 @@ export function Usuarios() {
             </div>
             <Link
               to="/usuarios/novo"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
+              className={botaoCls("primario")}
             >
               <i aria-hidden="true" className="bi bi-person-plus"></i>
               Novo usuário
@@ -192,7 +193,7 @@ export function Usuarios() {
                   <Link
                     to={`/usuarios/${u.id}/editar`}
                     aria-label={`Editar ${u.first_name} ${u.second_name}`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-tinta transition-colors hover:bg-gray-50"
+                    className={botaoCls("secundario", "h-9 px-4")}
                   >
                     <i aria-hidden="true" className="bi bi-pencil"></i>
                     Editar

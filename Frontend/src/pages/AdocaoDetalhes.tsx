@@ -17,6 +17,7 @@ import {
 } from "../services/adocoes";
 import { api } from "../services/api";
 import { FUNDO_ESPECIE, grupoDaEspecie } from "../services/especies";
+import { botaoCls } from "../components/Botoes";
 
 function Campo({ label, valor }: { label: string; valor: string | null }) {
   return (
@@ -131,7 +132,7 @@ function Detalhes({ adocao }: { adocao: TermoAdocao }) {
         </div>
         <Link
           to={`/adocoes/${adocao.id}/editar`}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
+          className={botaoCls("primario", "shrink-0")}
         >
           <i aria-hidden="true" className="bi bi-pencil"></i>
           Editar

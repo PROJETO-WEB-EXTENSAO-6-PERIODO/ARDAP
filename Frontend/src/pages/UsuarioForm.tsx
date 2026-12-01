@@ -7,6 +7,7 @@ import { Header } from "../components/Header";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
 import { apenasTexto } from "../services/campos";
+import { AcoesFormulario } from "../components/Botoes";
 
 export function UsuarioForm() {
   const { id } = useParams();
@@ -405,44 +406,24 @@ export function UsuarioForm() {
                 )}
               </fieldset>
 
-              <div className="flex flex-col-reverse gap-3 border-t pt-5 sm:flex-row sm:justify-between">
-                <button
-                  type="button"
-                  onClick={() => navigate("/usuarios")}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-200 bg-superficie px-5 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
-                >
-                  <i className="bi bi-arrow-left"></i>
-                  Cancelar
-                </button>
-                {id && !proprioUsuario && (
-                  <div className="sm:ml-auto">
-                    <BotaoExcluir
-                      rota="users"
-                      id={id}
-                      nome={`o usuário ${firstName} ${lastName}`}
-                      voltarPara="/usuarios"
-                      aviso="Usuário excluído com sucesso!"
-                      disabled={loading}
-                    />
-                  </div>
-                )}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-solido px-5 py-2.5 text-sm font-semibold text-sobre-solido transition-all duration-150 active:scale-95 disabled:opacity-60"
-                >
-                  {loading ? (
-                    <>
-                      <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-superficie/30 border-t-white"></span>
-                      Salvando...
-                    </>
-                  ) : (
-                    <>
-                      <span>{editando ? "Salvar alterações" : "Criar Usuário"}</span>
-                      <i className="bi bi-arrow-right text-[#FFD900]"></i>
-                    </>
-                  )}
-                </button>
+              <div className="border-t pt-5">
+                <AcoesFormulario
+                  cancelarPara="/usuarios"
+                  salvando={loading}
+                  rotulo={editando ? "Salvar alterações" : "Criar usuário"}
+                  excluir={
+                    id && !proprioUsuario && (
+                      <BotaoExcluir
+                        rota="users"
+                        id={id}
+                        nome={`o usuário ${firstName} ${lastName}`}
+                        voltarPara="/usuarios"
+                        aviso="Usuário excluído com sucesso!"
+                        disabled={loading}
+                      />
+                    )
+                  }
+                />
               </div>
             </form>
             )}

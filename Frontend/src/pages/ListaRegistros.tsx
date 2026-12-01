@@ -16,6 +16,7 @@ import {
   type ModuloRegistro,
   type Registro,
 } from "../services/registros";
+import { botaoCls } from "../components/Botoes";
 
 const FILTROS = [
   { valor: "", rotulo: "Todos" },
@@ -168,7 +169,7 @@ export function ListaRegistros({ modulo }: { modulo: ModuloRegistro }) {
             </div>
             <Link
               to={`/${modulo.rota}`}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
+              className={botaoCls("primario")}
             >
               <i aria-hidden="true" className="bi bi-plus-lg"></i>
               {modulo.novo}

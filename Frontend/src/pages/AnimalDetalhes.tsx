@@ -8,6 +8,7 @@ import { FotoAnimal } from "../components/FotoAnimal";
 import { Header } from "../components/Header";
 import { api } from "../services/api";
 import { formatarIdade } from "../services/idade";
+import { botaoCls } from "../components/Botoes";
 
 interface Animal {
   id: number;
@@ -136,7 +137,7 @@ function Detalhes({ animal }: { animal: Animal }) {
         </span>
         <Link
           to={`/animais/${animal.id}/editar`}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
+          className={botaoCls("primario", "shrink-0")}
         >
           <i aria-hidden="true" className="bi bi-pencil"></i>
           Editar
@@ -270,17 +271,13 @@ export function AnimalDetalhes() {
 
         {animal && <Detalhes animal={animal} />}
 
-        <div className="grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm sm:grid-cols-2">
-          <Link
-            to="/home"
-            className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-superficie px-6 py-3 text-center text-sm font-medium text-tinta transition-all hover:bg-gray-50 active:scale-95"
-          >
-            Voltar ao início
+        <div className="flex flex-col-reverse gap-3 rounded-2xl border border-borda-leve bg-superficie p-3 shadow-sm sm:flex-row sm:justify-end">
+          <Link to="/animais/cadastrados" className={botaoCls("secundario", "w-full sm:w-auto")}>
+            <i aria-hidden="true" className="bi bi-arrow-left"></i>
+            Voltar aos animais
           </Link>
-          <Link
-            to="/animais"
-            className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-sobre-ouro shadow-sm transition-all hover:opacity-90 active:scale-95"
-          >
+          <Link to="/animais" className={botaoCls("primario", "w-full sm:w-auto")}>
+            <i aria-hidden="true" className="bi bi-plus-lg"></i>
             Cadastrar outro animal
           </Link>
         </div>
