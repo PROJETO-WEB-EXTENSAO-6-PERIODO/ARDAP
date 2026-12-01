@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field, computed_field
+from pydantic import BaseModel, Field, computed_field, model_validator
 
 from app.core import assinaturas
 from app.schemas.animal import AnimalResumoOut
@@ -32,8 +32,17 @@ class CastracaoIn(BaseModel):
     procedimento: str | None = Field(default=None, max_length=255)
 
     assinatura_responsavel: assinaturas.CampoAssinatura = None
+    tem_tutor: bool = False
+    assinatura_tutor: assinaturas.CampoAssinatura = None
     local_assinatura: str | None = Field(default=None, max_length=100)
     data_assinatura: date | None = None
+
+
+    @model_validator(mode="after")
+    def _sem_tutor_sem_assinatura(self):
+        if not self.tem_tutor:
+            self.assinatura_tutor = None
+        return self
 
 
 class CastracaoOut(BaseModel):
@@ -60,6 +69,8 @@ class CastracaoOut(BaseModel):
     sexo: str | None
     procedimento: str | None
     assinatura_responsavel: str | None
+    tem_tutor: bool
+    assinatura_tutor: str | None
     local_assinatura: str | None
     data_assinatura: date | None
 
@@ -67,6 +78,11 @@ class CastracaoOut(BaseModel):
     @property
     def assinatura_responsavel_url(self) -> str | None:
         return assinaturas.url(self.assinatura_responsavel)
+
+    @computed_field
+    @property
+    def assinatura_tutor_url(self) -> str | None:
+        return assinaturas.url(self.assinatura_tutor)
 
     class Config:
         from_attributes = True

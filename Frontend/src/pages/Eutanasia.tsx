@@ -88,6 +88,9 @@ export function Eutanasia() {
   const [dataDeclaracao, setDataDeclaracao] = useState("");
   const [assinatura, setAssinatura] = useState("");
   const [urlAssinatura, setUrlAssinatura] = useState<string | null>(null);
+  const [temTutor, setTemTutor] = useState(false);
+  const [assinaturaTutor, setAssinaturaTutor] = useState("");
+  const [urlAssinaturaTutor, setUrlAssinaturaTutor] = useState<string | null>(null);
 
   const [formError, setFormError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -130,6 +133,9 @@ export function Eutanasia() {
     setDataDeclaracao(hojeISO());
     setAssinatura("");
     setUrlAssinatura(null);
+    setTemTutor(false);
+    setAssinaturaTutor("");
+    setUrlAssinaturaTutor(null);
     setTriedSubmit(false);
     setFormError("");
   }
@@ -155,6 +161,9 @@ export function Eutanasia() {
     setDataDeclaracao(d.data_declaracao ?? "");
     setAssinatura(d.assinatura_responsavel ?? "");
     setUrlAssinatura(d.assinatura_responsavel_url ?? null);
+    setTemTutor(d.tem_tutor === true);
+    setAssinaturaTutor(d.assinatura_tutor ?? "");
+    setUrlAssinaturaTutor(d.assinatura_tutor_url ?? null);
   }
 
   const { idEdicao, editando, carregado, erroCarga, salvar, cancelarPara } = useEdicao(
@@ -180,6 +189,10 @@ export function Eutanasia() {
       setFormError("O responsável precisa assinar o termo.");
       return;
     }
+    if (temTutor && !assinaturaTutor) {
+      setFormError("O tutor precisa assinar o termo.");
+      return;
+    }
 
     setSaving(true);
     try {
@@ -203,6 +216,8 @@ export function Eutanasia() {
         local_declaracao: localDeclaracao.trim() || null,
         data_declaracao: dataDeclaracao || null,
         assinatura_responsavel: assinatura || null,
+        tem_tutor: temTutor,
+        assinatura_tutor: temTutor ? assinaturaTutor || null : null,
       });
       if (editado) return;
       setSuccess(true);
@@ -504,6 +519,23 @@ export function Eutanasia() {
                   funcionario
                 />
               </div>
+
+              <div className="sm:col-span-2">
+                <Toggle checked={temTutor} onChange={setTemTutor} label="O animal tem tutor?" />
+              </div>
+
+              {temTutor && (
+                <div className="sm:col-span-2">
+                  <CampoAssinatura
+                    rotulo="Assinatura do tutor"
+                    valor={assinaturaTutor}
+                    onChange={setAssinaturaTutor}
+                    urlSalva={urlAssinaturaTutor}
+                    obrigatorio
+                    invalido={triedSubmit && !assinaturaTutor}
+                  />
+                </div>
+              )}
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Local</label>

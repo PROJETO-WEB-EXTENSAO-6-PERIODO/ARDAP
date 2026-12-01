@@ -13,7 +13,7 @@ from app.models.user import User
 
 class Eutanasia(Base):
     __tablename__ = "eutanasia"
-    CAMPOS_ASSINATURA = ("assinatura_responsavel",)
+    CAMPOS_ASSINATURA = ("assinatura_responsavel", "assinatura_tutor")
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
@@ -66,6 +66,8 @@ class Eutanasia(Base):
     assinatura_responsavel: Mapped[str | None] = mapped_column(
         Text, nullable=True
     )
+    tem_tutor: Mapped[bool] = mapped_column(Boolean, default=False)
+    assinatura_tutor: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     created_at = mapped_column(DateTime, server_default=func.now())
     updated_at = mapped_column(

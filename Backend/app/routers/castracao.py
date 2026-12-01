@@ -48,6 +48,8 @@ def create_castracao(
             sexo=data.sexo,
             procedimento=data.procedimento,
             assinatura_responsavel=data.assinatura_responsavel,
+            tem_tutor=data.tem_tutor,
+            assinatura_tutor=data.assinatura_tutor,
             local_assinatura=data.local_assinatura,
             data_assinatura=data.data_assinatura,
         )

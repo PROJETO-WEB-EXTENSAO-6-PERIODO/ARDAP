@@ -50,6 +50,8 @@ def create_eutanasia(
             local_declaracao=data.local_declaracao,
             data_declaracao=data.data_declaracao,
             assinatura_responsavel=data.assinatura_responsavel,
+            tem_tutor=data.tem_tutor,
+            assinatura_tutor=data.assinatura_tutor,
         )
         db.add(eutanasia)
         db.commit()

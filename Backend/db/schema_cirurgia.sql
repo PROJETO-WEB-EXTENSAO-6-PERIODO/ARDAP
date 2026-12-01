@@ -26,6 +26,8 @@ CREATE TABLE IF NOT EXISTS cirurgia (
     procedimento VARCHAR(255),
 
     assinatura_responsavel TEXT,
+    tem_tutor BOOLEAN NOT NULL DEFAULT FALSE,
+    assinatura_tutor TEXT,
     local_assinatura VARCHAR(100),
     data_assinatura DATE,
 
