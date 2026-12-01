@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import type { Anexo } from "../components/AnexosHipossuficiencia";
 import { Aviso, emailValido, ErroCampo } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
@@ -12,42 +11,10 @@ import { ARQUIVO_MAX_BYTES, lerBase64 } from "../services/arquivos";
 import { hojeISO } from "../services/datas";
 import { apenasTexto, documento } from "../services/campos";
 import { AcoesFormulario } from "../components/Botoes";
-
-const inputCls =
-  "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
+import { CabecalhoFormulario, CaixaTermo, LayoutFormulario, Secao, Toggle, inputCls, type InfoSecao } from "../components/Formulario";
 
 
-function Toggle({
-  checked,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  onChange: (v: boolean) => void;
-  label: string;
-}) {
-  return (
-    <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-3">
-      <span className="text-sm font-medium text-tinta">{label}</span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors ${
-          checked ? "bg-solido" : "bg-gray-200"
-        }`}
-      >
-        <span
-          className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border border-gray-300 bg-superficie transition-all ${
-            checked ? "translate-x-full border-superficie" : ""
-          }`}
-        />
-      </button>
-    </div>
-  );
-}
+
 
 const MAX_ANEXOS = 4;
 const ANEXO_TIPOS = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
@@ -230,34 +197,25 @@ export function Hipossuficiencia() {
     return <CarregandoFormulario erro={erroCarga} voltarPara={cancelarPara} />;
   }
 
+  const secoes: InfoSecao[] = [
+    { id: "representante", titulo: "Representante legal", icone: "bi-person-badge", completo: !!nomeRepresentante.trim() && (!emailRepresentante.trim() || emailValido(emailRepresentante)) },
+    { id: "imigrante", titulo: "Imigrante representado", icone: "bi-globe-americas", completo: !!nomeImigrante.trim() && (!emailImigrante.trim() || emailValido(emailImigrante)) },
+    { id: "motivos", titulo: "Motivos", icone: "bi-cash-coin", completo: naoTrabalho || naoRenda || rendaMeioSalario, opcional: true },
+    { id: "assinatura", titulo: "Assinatura", icone: "bi-pen", completo: !!assinatura },
+  ];
+
   return (
     <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
-        <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-sm text-gray-500">
-          <Link to="/home" className="flex items-center gap-1 font-medium transition-colors hover:text-tinta">
-            <i className="bi bi-house text-[16px]"></i>
-            <span>Início</span>
-          </Link>
-          <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-tinta">Hipossuficiência</span>
-        </nav>
-
-        <section className="rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-          <div className="flex flex-col">
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-tinta">
-              Declaração de Hipossuficiência Econômica
-            </h1>
-            {editando && (
-              <p className="mt-1 text-sm font-semibold text-tinta">
-                Editando o registro nº {idEdicao}
-              </p>
-            )}
-            <p className="mt-1 text-sm text-ouro font-semibold">
-              ARDAP – Associação Recanto dos Animais em Perigo
-            </p>
-          </div>
-        </section>
+        <CabecalhoFormulario
+          selo="Hipossuficiência"
+          icone="bi-file-earmark-person"
+          titulo="Declaração de hipossuficiência"
+          subtitulo="Para imigrantes representados legalmente"
+          editando={idEdicao}
+          voltarPara={cancelarPara}
+        />
 
         {success && (
           <Aviso tipo="sucesso" titulo="Declaração de hipossuficiência registrada com sucesso!" onFechar={() => setSuccess(false)} />
@@ -269,24 +227,10 @@ export function Hipossuficiencia() {
           </Aviso>
         )}
 
-        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <form noValidate onSubmit={handleSubmit}>
+          <LayoutFormulario secoes={secoes}>
           {/* Seção 1 - Representante legal */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-person"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">Representante Legal</h2>
-                  <p className="text-xs text-gray-500 md:text-sm">Quem assina a declaração</p>
-                </div>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                Campos Obrigatórios *
-              </span>
-            </div>
-
+          <Secao id="representante" numero={1} icone="bi-person-badge" titulo="Representante legal" subtitulo="Quem assina a declaração" completo={!!nomeRepresentante.trim() && (!emailRepresentante.trim() || emailValido(emailRepresentante))}>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label className="text-sm font-semibold text-tinta">
@@ -317,22 +261,10 @@ export function Hipossuficiencia() {
                 {triedSubmit && emailRepresentante.trim() && !emailValido(emailRepresentante) && <ErroCampo>Informe um e-mail válido</ErroCampo>}
               </div>
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 2 - Imigrante representado */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-person-badge"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">Imigrante Representado</h2>
-                  <p className="text-xs text-gray-500 md:text-sm">Dados do imigrante</p>
-                </div>
-              </div>
-            </div>
-
+          <Secao id="imigrante" numero={2} icone="bi-globe-americas" titulo="Imigrante representado" subtitulo="Dados do imigrante" completo={!!nomeImigrante.trim() && (!emailImigrante.trim() || emailValido(emailImigrante))}>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label className="text-sm font-semibold text-tinta">
@@ -363,57 +295,29 @@ export function Hipossuficiencia() {
                 {triedSubmit && emailImigrante.trim() && !emailValido(emailImigrante) && <ErroCampo>Informe um e-mail válido</ErroCampo>}
               </div>
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 3 - Motivos de hipossuficiência */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-list-check"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">Motivos de Hipossuficiência</h2>
-                  <p className="text-xs text-gray-500 md:text-sm">Justificativa econômica</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-[#f8f9ff] p-4 text-tinta flex flex-col gap-2.5 shadow-inner">
-              <div className="flex items-center gap-2 text-ouro font-semibold text-sm">
-                <i className="bi bi-balance-scale text-[18px]"></i>
-                <span>Declaração de Hipossuficiência Econômica</span>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">
+          <Secao id="motivos" numero={3} icone="bi-cash-coin" titulo="Motivos" subtitulo="Justificativa econômica" completo={naoTrabalho || naoRenda || rendaMeioSalario} opcional>
+            <CaixaTermo titulo="Declaração">
+              <p className="mt-2 first:mt-0">
                 Declaro, sob as penas da lei, para fins de aplicação da isenção prevista nos arts. 4º, inciso XII,
                 110, parágrafo único, e 113, § 3º, da Lei nº 13.445, de 2017, e art. 312 do Decreto nº 9.199, de 2017,
                 que a condição econômica do imigrante ora representado se revela hipossuficiente para arcar com o
                 pagamento dos valores das taxas cobradas para obtenção de documentos para regularização migratória e de
                 multas aplicadas com base na legislação migratória brasileira.
               </p>
-            </div>
+            </CaixaTermo>
 
             <div className="flex flex-col gap-2">
               <Toggle checked={naoTrabalho} onChange={setNaoTrabalho} label="Não possui trabalho remunerado" />
               <Toggle checked={naoRenda} onChange={setNaoRenda} label="Não possui renda" />
               <Toggle checked={rendaMeioSalario} onChange={setRendaMeioSalario} label="Renda familiar de até meio salário mínimo per capita ou até 3 salários mínimos" />
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 4 - Local, data, assinatura e anexo */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-file-earmark-text"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">Local, Data e Assinatura</h2>
-                  <p className="text-xs text-gray-500 md:text-sm">Finalização da declaração</p>
-                </div>
-              </div>
-            </div>
-
+          <Secao id="assinatura" numero={4} icone="bi-pen" titulo="Assinatura" subtitulo="Finalização da declaração" completo={!!assinatura}>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Local da declaração</label>
@@ -486,7 +390,7 @@ export function Hipossuficiencia() {
                 </p>
               </div>
             </div>
-          </article>
+          </Secao>
 
           <AcoesFormulario
             cancelarPara={cancelarPara}
@@ -504,6 +408,7 @@ export function Hipossuficiencia() {
               )
             }
           />
+          </LayoutFormulario>
         </form>
       </main>
     </div>

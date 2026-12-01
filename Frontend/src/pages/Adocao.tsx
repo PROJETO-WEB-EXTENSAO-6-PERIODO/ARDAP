@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { Aviso, ErroCampo } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CampoAssinatura } from "../components/CampoAssinatura";
@@ -11,9 +10,8 @@ import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
 import { apenasTexto } from "../services/campos";
 import { AcoesFormulario } from "../components/Botoes";
+import { Aceite, CabecalhoFormulario, CaixaTermo, LayoutFormulario, Secao, Toggle, inputCls, type InfoSecao } from "../components/Formulario";
 
-const inputCls =
-  "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
 
 function fieldCls(hasError: boolean) {
   return hasError
@@ -21,37 +19,6 @@ function fieldCls(hasError: boolean) {
     : inputCls;
 }
 
-function Toggle({
-  checked,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  onChange: (v: boolean) => void;
-  label: string;
-}) {
-  return (
-    <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-2">
-      <span className="text-xs font-medium text-tinta">{label}</span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors ${
-          checked ? "bg-solido" : "bg-gray-200"
-        }`}
-      >
-        <span
-          className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border border-gray-300 bg-superficie transition-all ${
-            checked ? "translate-x-full border-superficie" : ""
-          }`}
-        />
-      </button>
-    </div>
-  );
-}
 
 export function Adocao() {
   const [nomeAdotante, setNomeAdotante] = useState("");
@@ -326,35 +293,25 @@ export function Adocao() {
     return <CarregandoFormulario erro={erroCarga} voltarPara={cancelarPara} />;
   }
 
+  const secoes: InfoSecao[] = [
+    { id: "adotante", titulo: "Adotante", icone: "bi-person", completo: !!animal && !!nomeAdotante.trim() && !!enderecoResidencial.trim() },
+    { id: "questionario", titulo: "Questionário", icone: "bi-ui-checks", completo: espacoCasa || casaMurada || espacoCoberto || moraAluguel || familiaSabe || alguemAlergia || acessoRua || cienciaVacinacao || !!viajarQuem.trim() || !!alimentacao.trim(), opcional: true },
+    { id: "lar", titulo: "Onde o animal vai ficar", icone: "bi-house", completo: maisAnimaisCasa || !!localNaCasa.trim(), opcional: true },
+    { id: "declaracoes", titulo: "Declarações e assinatura", icone: "bi-pen", completo: aceiteDeclaracao && aceiteTermo && !!assinaturaAdotante },
+  ];
+
   return (
     <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-4 px-4 py-6 md:px-8 md:py-8">
-        <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-sm text-gray-500">
-          <Link to="/home" className="flex items-center gap-1 font-medium transition-colors hover:text-tinta">
-            <i className="bi bi-house text-[16px]"></i>
-            <span>Início</span>
-          </Link>
-          <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-tinta">Termo de Adoção</span>
-        </nav>
-
-        {/* Cabeçalho do formulário */}
-        <section className="rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-          <div className="flex flex-col">
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-tinta">
-              Termo de Adoção Responsável
-            </h1>
-            {editando && (
-              <p className="mt-1 text-sm font-semibold text-tinta">
-                Editando o registro nº {idEdicao}
-              </p>
-            )}
-            <p className="mt-1 text-sm text-ouro font-semibold">
-              ARDAP – Associação Recanto dos Animais em Perigo
-            </p>
-          </div>
-        </section>
+        <CabecalhoFormulario
+          selo="Adoção"
+          icone="bi-house-heart"
+          titulo="Termo de adoção responsável"
+          subtitulo="Questionário, declarações e assinatura do adotante"
+          editando={idEdicao}
+          voltarPara={cancelarPara}
+        />
 
         {success && (
           <Aviso tipo="sucesso" titulo="Termo de adoção registrado com sucesso!" onFechar={() => setSuccess(false)}>
@@ -368,7 +325,8 @@ export function Adocao() {
           </Aviso>
         )}
 
-        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form noValidate onSubmit={handleSubmit}>
+          <LayoutFormulario secoes={secoes}>
           <SeletorAnimal
             animal={animal}
             onChange={setAnimal}
@@ -379,22 +337,7 @@ export function Adocao() {
           />
 
           {/* Seção 1 - Dados do Adotante */}
-          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-person"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">Dados do Adotante</h2>
-                  <p className="text-xs text-gray-500 md:text-sm">Identificação e endereço</p>
-                </div>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                Campos Obrigatórios *
-              </span>
-            </div>
-
+          <Secao id="adotante" numero={1} icone="bi-person" titulo="Adotante" subtitulo="Identificação e endereço" completo={!!animal && !!nomeAdotante.trim() && !!enderecoResidencial.trim()}>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <div className="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-3">
                 <label className="text-sm font-semibold text-tinta">
@@ -464,25 +407,10 @@ export function Adocao() {
                 />
               </div>
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 2 - Questionário */}
-          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-clipboard-check"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">Questionário de Adoção</h2>
-                  <p className="text-xs text-gray-500 md:text-sm">Condições do adotante e do lar</p>
-                </div>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                Questionário
-              </span>
-            </div>
-
+          <Secao id="questionario" numero={2} icone="bi-ui-checks" titulo="Questionário" subtitulo="Condições do adotante e do lar" completo={espacoCasa || casaMurada || espacoCoberto || moraAluguel || familiaSabe || alguemAlergia || acessoRua || cienciaVacinacao || !!viajarQuem.trim() || !!alimentacao.trim()} opcional>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="sm:col-span-1">
                 <Toggle checked={espacoCasa} onChange={setEspacoCasa} label="Tem espaço para o animal em sua casa?" />
@@ -531,25 +459,10 @@ export function Adocao() {
                 <Toggle checked={cienciaVacinacao} onChange={setCienciaVacinacao} label="Tem consciência de que o animal precisa ser vacinado periodicamente?" />
               </div>
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 3 - Endereço onde ficará */}
-          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-geo-alt"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">Endereço onde ficará o animal</h2>
-                  <p className="text-xs text-gray-500 md:text-sm">Local de guarda</p>
-                </div>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
-                Local de Guarda
-              </span>
-            </div>
-
+          <Secao id="lar" numero={3} icone="bi-house" titulo="Onde o animal vai ficar" subtitulo="Local de guarda" completo={maisAnimaisCasa || !!localNaCasa.trim()} opcional>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <Toggle checked={maisAnimaisCasa} onChange={setMaisAnimaisCasa} label="Tem mais animais em casa?" />
@@ -586,32 +499,12 @@ export function Adocao() {
                 </div>
               )}
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 4 - Declarações e assinatura */}
-          <article className="flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-file-earmark-text"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">Declarações e Assinatura</h2>
-                  <p className="text-xs text-gray-500 md:text-sm">Termo oficial</p>
-                </div>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                <i className="bi bi-file-earmark-text"></i>
-                Termo Oficial
-              </span>
-            </div>
-
-            <div className="rounded-xl bg-[#f8f9ff] p-4 text-tinta flex flex-col gap-2.5 shadow-inner">
-              <div className="flex items-center gap-2 text-ouro font-semibold text-sm">
-                <i className="bi bi-balance-scale text-[18px]"></i>
-                <span>Termo Oficial de Adoção Responsável</span>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">
+          <Secao id="declaracoes" numero={4} icone="bi-pen" titulo="Declarações e assinatura" subtitulo="Termo oficial" completo={aceiteDeclaracao && aceiteTermo && !!assinaturaAdotante}>
+            <CaixaTermo titulo="Termo oficial de adoção responsável">
+              <p className="mt-2 first:mt-0">
                 Ao adotar o animal acima descrito, confirmo cuidar do animal no local indicado e declaro-me apto a
                 assumir a guarda e a responsabilidade sobre este animal, eximindo o doador de toda e qualquer
                 responsabilidade por quaisquer atos praticados pelo animal a partir desta data. Declaro ainda que
@@ -628,17 +521,23 @@ export function Adocao() {
                 perderei a sua guarda. Assumo todos os deveres que lhe são inerentes, cumprindo toda a legislação
                 vigente municipal, estadual e federal.
               </p>
-            </div>
+            </CaixaTermo>
 
-            <div className="flex flex-col gap-1.5">
-              <Toggle checked={aceiteDeclaracao} onChange={setAceiteDeclaracao} label="Aceito a declaração de responsabilidade (questionário)" />
-              {triedSubmit && !aceiteDeclaracao && <ErroCampo />}
-            </div>
+            <Aceite
+              marcado={aceiteDeclaracao}
+              onChange={setAceiteDeclaracao}
+              titulo="Confirmo as respostas do questionário"
+              descricao="O adotante declara que as informações do questionário são verdadeiras."
+              invalido={triedSubmit && !aceiteDeclaracao}
+            />
 
-            <div className="flex flex-col gap-1.5">
-              <Toggle checked={aceiteTermo} onChange={setAceiteTermo} label="Aceito o termo de adoção responsável" />
-              {triedSubmit && !aceiteTermo && <ErroCampo />}
-            </div>
+            <Aceite
+              marcado={aceiteTermo}
+              onChange={setAceiteTermo}
+              titulo="Li e aceito o termo de adoção responsável"
+              descricao="O adotante assume a guarda e os cuidados descritos no termo."
+              invalido={triedSubmit && !aceiteTermo}
+            />
 
             <div className="flex flex-col gap-1.5">
               <label className="text-sm font-semibold text-tinta">
@@ -681,7 +580,7 @@ export function Adocao() {
                 <input type="date" value={dataAssinatura} onChange={(e) => setDataAssinatura(e.target.value)} className={inputCls} />
               </div>
             </div>
-          </article>
+          </Secao>
 
           <AcoesFormulario
             cancelarPara={cancelarPara}
@@ -699,6 +598,7 @@ export function Adocao() {
               )
             }
           />
+          </LayoutFormulario>
         </form>
       </main>
     </div>

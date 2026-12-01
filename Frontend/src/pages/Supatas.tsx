@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { isAxiosError } from "axios";
-import { Link } from "react-router-dom";
 import { Aviso, ErroCampo } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CampoAssinatura } from "../components/CampoAssinatura";
@@ -11,6 +10,7 @@ import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
 import { apenasTexto } from "../services/campos";
 import { AcoesFormulario } from "../components/Botoes";
+import { CabecalhoFormulario, CaixaTermo, LayoutFormulario, OpcoesCartao, Secao, inputCls, type InfoSecao } from "../components/Formulario";
 
 const SITUACOES = [
   { value: "acidentado", label: "Acidentado", icon: "bi-emoji-angry" },
@@ -18,8 +18,6 @@ const SITUACOES = [
   { value: "castracao", label: "Castração", icon: "bi-scissors" },
 ];
 
-const inputCls =
-  "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
 
 export function Supatas() {
   const orgaoSolicitante =
@@ -216,42 +214,27 @@ export function Supatas() {
     return <CarregandoFormulario erro={erroCarga} voltarPara={cancelarPara} />;
   }
 
+  const secoes: InfoSecao[] = [
+    { id: "orgao", titulo: "Encaminhamento", icone: "bi-bank", completo: !!responsavel.trim() && !!dataEncaminhamento },
+    { id: "animal", titulo: "Animal", icone: "bi-heart", completo: !!especie && !!sexo && !!situacao && !!localRecolhimento.trim() },
+    { id: "declaracao", titulo: "Declaração", icone: "bi-file-earmark-text", completo: !!relatorio.trim(), opcional: true },
+    { id: "assinatura-supatas", titulo: "Assinatura SUPATAS", icone: "bi-pen", completo: !!cpfResponsavel.replace(/\D/g, "") && !!assinaturaSupatas },
+    { id: "recebimento", titulo: "Recebimento ARDAP", icone: "bi-box-arrow-in-down", completo: !!assinaturaArdap, opcional: true },
+  ];
+
   return (
     <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
-        <nav
-          aria-label="Navegação estrutural"
-          className="flex items-center gap-2 text-sm text-gray-500"
-        >
-          <Link
-            to="/home"
-            className="flex items-center gap-1 font-medium transition-colors hover:text-tinta"
-          >
-            <i className="bi bi-house text-[16px]"></i>
-            <span>Início</span>
-          </Link>
-          <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-tinta">Solicitação SUPATAS</span>
-        </nav>
-
-        {/* Cabeçalho do formulário */}
-        <section className="rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-          <div className="flex flex-col">
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-tinta">
-              Solicitação de Atendimento
-            </h1>
-            {editando && (
-              <p className="mt-1 text-sm font-semibold text-tinta">
-                Editando o registro nº {idEdicao}
-              </p>
-            )}
-            <p className="mt-1 text-sm text-ouro font-semibold">
-              SUPATAS – Superintendência de Proteção e Bem-Estar Animal
-            </p>
-          </div>
-        </section>
+        <CabecalhoFormulario
+          selo="SUPATAS"
+          icone="bi-truck"
+          titulo="Encaminhamento SUPATAS"
+          subtitulo="Recebimento de animal resgatado pela SUPATAS"
+          editando={idEdicao}
+          voltarPara={cancelarPara}
+        />
 
         {success && (
           <Aviso tipo="sucesso" titulo="Solicitação SUPATAS registrada com sucesso!" onFechar={() => setSuccess(false)}>
@@ -265,30 +248,12 @@ export function Supatas() {
           </Aviso>
         )}
 
-        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <form noValidate onSubmit={handleSubmit}>
+          <LayoutFormulario secoes={secoes}>
           <SeletorAnimal animal={animal} onChange={vincularAnimal} />
 
           {/* Seção 1 – Dados do Órgão Solicitante */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <span className="font-bold text-tinta">1</span>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">
-                    Dados do Órgão Solicitante
-                  </h2>
-                  <p className="text-xs text-gray-500 md:text-sm">
-                    Encaminhamento municipal
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                Encaminhamento Municipal
-              </span>
-            </div>
-
+          <Secao id="orgao" numero={1} icone="bi-bank" titulo="Encaminhamento" subtitulo="Encaminhamento municipal" completo={!!responsavel.trim() && !!dataEncaminhamento}>
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
                 <label
@@ -359,62 +324,26 @@ export function Supatas() {
                 )}
               </div>
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 2 – Dados do Animal Encaminhado */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <span className="font-bold text-tinta">2</span>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">
-                    Dados do Animal Encaminhado
-                  </h2>
-                  <p className="text-xs text-gray-500 md:text-sm">
-                    Espécie, sexo, nome, situação e local de recolhimento
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                Campos Obrigatórios *
-              </span>
-            </div>
-
+          <Secao id="animal" numero={2} icone="bi-heart" titulo="Animal" subtitulo="Espécie, sexo, nome, situação e local de recolhimento" completo={!!especie && !!sexo && !!situacao && !!localRecolhimento.trim()}>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-semibold text-tinta">
                   Espécie <span className="font-bold text-erro">*</span>
                 </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { value: "cao", label: "Cão", icon: "bi-bull-eye" },
-                    { value: "gato", label: "Gato", icon: "bi-cat" },
-                  ].map((o) => (
-                    <label
-                      key={o.value}
-                      className={`cursor-pointer flex flex-col items-center justify-center gap-1 p-3 rounded-xl border border-gray-200 transition-colors hover:bg-gray-50 ${
-                        especie === o.value
-                          ? "border-[#FFD900] bg-[#FFF3CD] ring-1 ring-[#FFD900]"
-                          : ""
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="especie"
-                        value={o.value}
-                        checked={especie === o.value}
-                        onChange={(e) => setEspecie(e.target.value)}
-                        className="sr-only"
-                      />
-                      <i className={`bi ${o.icon} text-[24px]`}></i>
-                      <span className="font-label-md text-tinta">
-                        {o.label}
-                      </span>
-                    </label>
-                  ))}
-                </div>
+                <OpcoesCartao
+                  nome="especie"
+                  colunas={2}
+                  valor={especie as "cao" | "gato" | ""}
+                  onChange={setEspecie}
+                  invalido={triedSubmit && !especie}
+                  opcoes={[
+                    { valor: "cao", rotulo: "Cão", icone: "bi-heart" },
+                    { valor: "gato", rotulo: "Gato", icone: "bi-heart-fill" },
+                  ]}
+                />
                 {triedSubmit && !especie && (
                   <ErroCampo />
                 )}
@@ -424,34 +353,17 @@ export function Supatas() {
                 <label className="text-sm font-semibold text-tinta">
                   Sexo <span className="font-bold text-erro">*</span>
                 </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { value: "macho", label: "Macho", icon: "bi-male" },
-                    { value: "femea", label: "Fêmea", icon: "bi-female" },
-                  ].map((o) => (
-                    <label
-                      key={o.value}
-                      className={`cursor-pointer flex items-center justify-center gap-2 p-3.5 rounded-xl border border-gray-200 transition-colors hover:bg-gray-50 ${
-                        sexo === o.value
-                          ? "border-tinta bg-[#f8f9ff] ring-1 ring-tinta"
-                          : ""
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="sexo"
-                        value={o.value}
-                        checked={sexo === o.value}
-                        onChange={(e) => setSexo(e.target.value)}
-                        className="h-4 w-4 accent-tinta"
-                      />
-                      <i className={`bi ${o.icon} text-[20px]`}></i>
-                      <span className="font-label-md text-tinta">
-                        {o.label}
-                      </span>
-                    </label>
-                  ))}
-                </div>
+                <OpcoesCartao
+                  nome="sexo"
+                  colunas={2}
+                  valor={sexo as "macho" | "femea" | ""}
+                  onChange={setSexo}
+                  invalido={triedSubmit && !sexo}
+                  opcoes={[
+                    { valor: "macho", rotulo: "Macho", icone: "bi-gender-male" },
+                    { valor: "femea", rotulo: "Fêmea", icone: "bi-gender-female" },
+                  ]}
+                />
                 {triedSubmit && !sexo && (
                   <ErroCampo />
                 )}
@@ -478,31 +390,13 @@ export function Supatas() {
               <label className="text-sm font-semibold text-tinta">
                 Situação do animal <span className="font-bold text-erro">*</span>
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {SITUACOES.map((s) => (
-                  <label
-                    key={s.value}
-                    className={`cursor-pointer flex flex-col items-center justify-center text-center p-3.5 rounded-xl border border-gray-200 h-full gap-1.5 transition-colors hover:bg-gray-50 ${
-                      situacao === s.value
-                        ? "border-erro bg-[#fdecea] ring-1 ring-erro"
-                        : ""
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="situacao"
-                      value={s.value}
-                      checked={situacao === s.value}
-                      onChange={(e) => setSituacao(e.target.value)}
-                      className="sr-only"
-                    />
-                    <i className={`bi ${s.icon} text-[26px]`}></i>
-                    <span className="font-label-md text-tinta">
-                      {s.label}
-                    </span>
-                  </label>
-                ))}
-              </div>
+              <OpcoesCartao
+                nome="situacao"
+                valor={situacao}
+                onChange={setSituacao}
+                invalido={triedSubmit && !situacao}
+                opcoes={SITUACOES.map((o) => ({ valor: o.value, rotulo: o.label, icone: o.icon }))}
+              />
               {triedSubmit && !situacao && (
                 <ErroCampo />
               )}
@@ -544,36 +438,12 @@ export function Supatas() {
                 />
               </div>
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 3 – Declaração de Responsabilidade */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <span className="font-bold text-tinta">3</span>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">
-                    Declaração de Responsabilidade
-                  </h2>
-                  <p className="text-xs text-gray-500 md:text-sm">
-                    Termo oficial de custódia e encaminhamento
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                <i className="bi bi-file-earmark-text"></i>
-                Termo Oficial
-              </span>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#f8f9ff] text-tinta flex flex-col gap-2.5 shadow-inner">
-              <div className="flex items-center gap-2 text-ouro font-label-md">
-                <i className="bi bi-balance-scale text-[18px]"></i>
-                <span>Termo Oficial de Custódia e Encaminhamento</span>
-              </div>
-              <p className="font-body-sm text-secondary leading-relaxed">
+          <Secao id="declaracao" numero={3} icone="bi-file-earmark-text" titulo="Declaração" subtitulo="Termo oficial de custódia e encaminhamento" completo={!!relatorio.trim()} opcional>
+            <CaixaTermo titulo="Termo oficial de custódia e encaminhamento">
+              <p className="mt-2 first:mt-0">
                 Declaro, para os devidos fins, que este animal foi encaminhado
                 pela SUPATAS à ONG ARDAP para atendimento veterinário. Estou
                 ciente de que: A ONG ARDAP atua de forma voluntária e limitada
@@ -588,7 +458,7 @@ export function Supatas() {
                 utilizada para fins de prestação de contas, auditoria ou ações
                 judiciais pertinentes.
               </p>
-            </div>
+            </CaixaTermo>
 
             <div className="flex flex-col gap-1.5">
               <label className="text-sm font-semibold text-tinta">
@@ -602,29 +472,10 @@ export function Supatas() {
                 className={inputCls}
               />
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 4 – Assinatura do Responsável (SUPATAS) */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <span className="font-bold text-tinta">4</span>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">
-                    Assinatura do Responsável (SUPATAS)
-                  </h2>
-                  <p className="text-xs text-gray-500 md:text-sm">
-                    Órgão emissor
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                Órgão Emissor
-              </span>
-            </div>
-
+          <Secao id="assinatura-supatas" numero={4} icone="bi-pen" titulo="Assinatura SUPATAS" subtitulo="Órgão emissor" completo={!!cpfResponsavel.replace(/\D/g, "") && !!assinaturaSupatas}>
             <div className="flex flex-col gap-1.5 max-w-sm">
               <div className="flex items-center justify-between">
                 <label className="text-sm font-semibold text-tinta">
@@ -657,29 +508,10 @@ export function Supatas() {
               obrigatorio
               invalido={triedSubmit && !assinaturaSupatas}
             />
-          </article>
+          </Secao>
 
           {/* Seção 5 – Assinatura de Recebimento (ARDAP) */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <span className="font-bold text-tinta">5</span>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">
-                    Assinatura de Recebimento (ARDAP)
-                  </h2>
-                  <p className="text-xs text-gray-500 md:text-sm">
-                    Colaborador conectado
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                Colaborador Conectado
-              </span>
-            </div>
-
+          <Secao id="recebimento" numero={5} icone="bi-box-arrow-in-down" titulo="Recebimento ARDAP" subtitulo="Colaborador conectado" completo={!!assinaturaArdap} opcional>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
@@ -730,7 +562,7 @@ export function Supatas() {
               obrigatorio
               funcionario
             />
-          </article>
+          </Secao>
 
           <AcoesFormulario
             cancelarPara={cancelarPara}
@@ -748,6 +580,7 @@ export function Supatas() {
               )
             }
           />
+          </LayoutFormulario>
         </form>
       </main>
 
