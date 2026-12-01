@@ -2,13 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { grupoEspecie, rotulo } from "../components/AnimalCard";
 import { Aviso } from "../components/Avisos";
-import { BarraPontuacao } from "../components/CartaoIA";
 import { FotoAnimal } from "../components/FotoAnimal";
 import { Header } from "../components/Header";
 import { Selecao } from "../components/Selecao";
 import { api } from "../services/api";
 import {
-  decimal,
+  chancePct,
+  deCada10,
   FAIXAS,
   mensagemErro,
   type Faixa,
@@ -31,27 +31,66 @@ const ESPECIES = [
 
 const EMOJI: Record<string, string> = { cao: "🐶", gato: "🐱", outro: "🐾" };
 
-function Resumo({ itens }: { itens: ItemPrioridade[] }) {
+type Filtro = "" | Faixa | "atencao";
+
+function Resumo({
+  itens,
+  filtro,
+  onFiltro,
+}: {
+  itens: ItemPrioridade[];
+  filtro: Filtro;
+  onFiltro: (f: Filtro) => void;
+}) {
   const contar = (f: Faixa) => itens.filter((i) => i.faixa === f).length;
-  const atencao = itens.filter((i) => i.atencao).length;
-  const cartoes = [
-    { titulo: "Pedem atenção", valor: atencao, dica: "Chance baixa e mais de 30 dias no abrigo", classe: "border-red-300" },
-    { titulo: FAIXAS.baixa.titulo, valor: contar("baixa"), dica: FAIXAS.baixa.dica, classe: "border-red-100" },
-    { titulo: FAIXAS.media.titulo, valor: contar("media"), dica: FAIXAS.media.dica, classe: "border-amber-100" },
-    { titulo: FAIXAS.alta.titulo, valor: contar("alta"), dica: FAIXAS.alta.dica, classe: "border-green-100" },
+  const cartoes: Array<{ chave: Filtro; titulo: string; valor: number; dica: string; cor: string; icone: string }> = [
+    {
+      chave: "atencao",
+      titulo: "Pedem atenção",
+      valor: itens.filter((i) => i.atencao).length,
+      dica: "Chance baixa e há mais de 30 dias no abrigo",
+      cor: "#b91c1c",
+      icone: "bi-exclamation-triangle-fill",
+    },
+    ...(["baixa", "media", "alta"] as Faixa[]).map((f) => ({
+      chave: f as Filtro,
+      titulo: FAIXAS[f].titulo,
+      valor: contar(f),
+      dica: FAIXAS[f].dica,
+      cor: FAIXAS[f].cor,
+      icone: FAIXAS[f].icone,
+    })),
   ];
   return (
     <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {cartoes.map((c) => (
-        <li
-          key={c.titulo}
-          className={`flex flex-col gap-1 rounded-2xl border-2 bg-superficie p-4 shadow-sm ${c.classe}`}
-        >
-          <span className="text-xs font-semibold text-gray-500">{c.titulo}</span>
-          <span className="text-3xl font-bold text-tinta">{c.valor}</span>
-          <span className="text-xs text-gray-500">{c.dica}</span>
-        </li>
-      ))}
+      {cartoes.map((c) => {
+        const ativo = filtro === c.chave;
+        return (
+          <li key={c.titulo}>
+            <button
+              type="button"
+              aria-pressed={ativo}
+              onClick={() => onFiltro(ativo ? "" : c.chave)}
+              className={`flex h-full w-full cursor-pointer flex-col gap-1 rounded-2xl border-2 bg-superficie p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md ${
+                ativo ? "" : "border-transparent"
+              }`}
+              style={ativo ? { borderColor: c.cor } : undefined}
+            >
+              <span className="flex items-center justify-between gap-2 text-xs font-semibold text-gray-500">
+                {c.titulo}
+                <span
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-sm text-white"
+                  style={{ backgroundColor: c.cor }}
+                >
+                  <i aria-hidden="true" className={`bi ${c.icone}`}></i>
+                </span>
+              </span>
+              <span className="text-3xl font-bold text-tinta">{c.valor}</span>
+              <span className="text-xs text-gray-500">{c.dica}</span>
+            </button>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -64,29 +103,22 @@ function Linha({ item, posicao }: { item: ItemPrioridade; posicao: number }) {
     <li>
       <Link
         to={`/animais/${item.animal_id}`}
-        className="grid grid-cols-[auto_auto_1fr] items-center gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-tinta md:grid-cols-[auto_auto_1.4fr_1fr_1.2fr]"
+        className="grid grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-tinta md:grid-cols-[2rem_auto_1fr_minmax(15rem,20rem)]"
       >
-        <span className="w-6 text-center text-sm font-bold text-gray-400">
-          {posicao}
-        </span>
+        <span className="hidden text-center text-sm font-bold text-gray-400 md:block">{posicao}</span>
         <span
           aria-hidden="true"
-          className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-gray-100 text-2xl"
+          className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-gray-100 text-3xl"
         >
           {item.tem_foto ? (
-            <FotoAnimal
-              src={item.foto_mini_url}
-              alt=""
-              className="h-full w-full object-cover"
-              fallback={EMOJI[grupo]}
-            />
+            <FotoAnimal src={item.foto_mini_url} alt="" className="h-full w-full object-cover" fallback={EMOJI[grupo]} />
           ) : (
             EMOJI[grupo]
           )}
         </span>
         <div className="min-w-0">
-          <p className="flex items-center gap-2 truncate font-bold text-tinta">
-            {nome}
+          <p className="flex flex-wrap items-center gap-2 font-bold text-tinta">
+            <span className="truncate">{nome}</span>
             {item.atencao && (
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-semibold text-white">
                 <i aria-hidden="true" className="bi bi-exclamation-triangle-fill"></i>
@@ -99,21 +131,28 @@ function Linha({ item, posicao }: { item: ItemPrioridade; posicao: number }) {
               .filter(Boolean)
               .join(" • ")}
           </p>
+          <p className="mt-0.5 text-xs text-gray-500">
+            <i aria-hidden="true" className="bi bi-calendar3 mr-1"></i>
+            {item.dias_no_abrigo} {item.dias_no_abrigo === 1 ? "dia" : "dias"} no abrigo
+          </p>
         </div>
-        <p className="col-span-3 text-sm text-gray-600 md:col-span-1">
-          <i aria-hidden="true" className="bi bi-calendar3 mr-1.5"></i>
-          {item.dias_no_abrigo} {item.dias_no_abrigo === 1 ? "dia" : "dias"} no abrigo
-        </p>
-        <div className="col-span-3 flex flex-col gap-1.5 md:col-span-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${faixa.classe}`}>
-              {faixa.titulo}
-            </span>
-            <span className="text-sm font-semibold text-tinta">
-              {decimal(item.probabilidade)}
+        <div className="col-span-3 flex items-center gap-3 md:col-span-1">
+          <span className="w-14 shrink-0 text-right text-2xl font-extrabold tabular-nums" style={{ color: faixa.cor }}>
+            {chancePct(item.chance)}
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <div className="h-2.5 overflow-hidden rounded-full bg-gray-100">
+              <div
+                className="h-full rounded-full"
+                style={{ width: `${Math.max(3, item.chance * 100)}%`, backgroundColor: faixa.cor }}
+              ></div>
+            </div>
+            <span className="text-xs text-gray-500">
+              cerca de <strong className="text-tinta">{deCada10(item.chance)} em cada 10</strong>{" "}
+              {deCada10(item.chance) === 1 ? "é adotado" : "são adotados"}
             </span>
           </div>
-          <BarraPontuacao valor={item.probabilidade} classe={faixa.barra} />
+          <i aria-hidden="true" className="bi bi-chevron-right hidden text-gray-300 md:block"></i>
         </div>
       </Link>
     </li>
@@ -125,7 +164,7 @@ export function PrioridadeDivulgacao() {
   const [erro, setErro] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("menor");
   const [especie, setEspecie] = useState("");
-  const [faixa, setFaixa] = useState<"" | Faixa>("");
+  const [faixa, setFaixa] = useState<Filtro>("");
 
   const carregar = useCallback(async () => {
     setErro("");
@@ -145,11 +184,11 @@ export function PrioridadeDivulgacao() {
     const lista = (itens ?? []).filter(
       (i) =>
         (!especie || grupoEspecie(i.especie) === especie) &&
-        (!faixa || i.faixa === faixa),
+        (!faixa || (faixa === "atencao" ? i.atencao : i.faixa === faixa)),
     );
     const comparar: Record<Ordem, (a: ItemPrioridade, b: ItemPrioridade) => number> = {
       menor: (a, b) => a.probabilidade - b.probabilidade || b.dias_no_abrigo - a.dias_no_abrigo,
-      maior: (a, b) => b.probabilidade - a.probabilidade,
+      maior: (a, b) => b.probabilidade - a.probabilidade || a.dias_no_abrigo - b.dias_no_abrigo,
       tempo: (a, b) => b.dias_no_abrigo - a.dias_no_abrigo,
     };
     return lista.sort(comparar[ordem]);
@@ -160,29 +199,31 @@ export function PrioridadeDivulgacao() {
       <Header />
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
-        <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <section className="relative overflow-hidden rounded-3xl bg-superficie-alta p-6 text-white shadow-xl dark:border dark:border-borda md:p-7">
+          <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#FFD900]/10 blur-3xl"></div>
+          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-tinta">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-sobre-ouro">
                 <i aria-hidden="true" className="bi bi-stars"></i>
-                Prioridade de divulgação
-              </h1>
-              <p className="mt-1 max-w-2xl text-sm text-gray-500">
-                Animais disponíveis para adoção, ordenados pela chance estimada de
-                serem adotados em até 30 dias. Quem tem menos chance aparece
-                primeiro: são eles que mais precisam de feiras, redes sociais e
-                contato com adotantes.
+                Divulgação
+              </span>
+              <h1 className="mt-4 text-3xl font-bold tracking-tight">Quem precisa mais de divulgação</h1>
+              <p className="mt-1 max-w-2xl text-sm text-white/60">
+                A IA estima a chance de cada animal ser adotado nos próximos 30 dias. Quem tem menos chance aparece
+                primeiro: são eles que mais precisam de feiras, redes sociais e contato com adotantes.
               </p>
             </div>
             <Link
               to="/ia/sobre"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-superficie px-4 py-2 text-sm font-semibold text-tinta transition-all hover:bg-gray-50 active:scale-95"
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-[#1A1A1A] transition-all hover:bg-gray-100 active:scale-95"
             >
               <i aria-hidden="true" className="bi bi-info-circle"></i>
-              Sobre o modelo
+              Como a IA funciona
             </Link>
           </div>
+        </section>
 
+        <section className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-5 shadow-sm">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div role="group" aria-label="Filtrar por espécie" className="flex flex-wrap gap-2">
               {ESPECIES.map((e) => (
@@ -208,9 +249,10 @@ export function PrioridadeDivulgacao() {
                   id="filtro_faixa"
                   compacto
                   valor={faixa}
-                  onChange={(v) => setFaixa(v as "" | Faixa)}
+                  onChange={(v) => setFaixa(v as Filtro)}
                   opcoes={[
                     { valor: "", rotulo: "Todas" },
+                    { valor: "atencao", rotulo: "Pedem atenção" },
                     { valor: "baixa", rotulo: "Baixa" },
                     { valor: "media", rotulo: "Média" },
                     { valor: "alta", rotulo: "Alta" },
@@ -235,7 +277,7 @@ export function PrioridadeDivulgacao() {
         {erro && (
           <Aviso
             tipo="erro"
-            titulo="{erro}"
+            titulo={erro}
             acao={{ rotulo: "Tentar novamente", onClick: () => void carregar() }}
           >
             Verifique a conexão com o servidor e tente de novo.
@@ -249,7 +291,7 @@ export function PrioridadeDivulgacao() {
           </div>
         )}
 
-        {itens && <Resumo itens={itens} />}
+        {itens && <Resumo itens={itens} filtro={faixa} onFiltro={setFaixa} />}
 
         {itens && visiveis.length === 0 && (
           <div className="rounded-2xl border border-dashed border-gray-300 bg-superficie p-12 text-center">
@@ -271,7 +313,7 @@ export function PrioridadeDivulgacao() {
         )}
 
         <p className="text-center text-xs text-gray-500">
-          A pontuação é uma estimativa aprendida com dados de outro abrigo e serve
+          A chance é uma estimativa aprendida com dados de outro abrigo e serve
           para apoiar a decisão da equipe. Ela não decide sozinha.
         </p>
       </main>

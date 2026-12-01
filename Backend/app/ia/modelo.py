@@ -89,6 +89,47 @@ def faixa(probabilidade: float) -> str:
     return "baixa"
 
 
+@lru_cache(maxsize=1)
+def _curva_calibracao() -> tuple[list[float], list[float]] | None:
+    """Pontos (pontuacao do modelo -> taxa real de adocao) medidos no teste."""
+    dados = (_ler_json(CAMINHO_PADRAO_FAIXAS) or {}).get("calibracao") or {}
+    previsto, real = dados.get("previsto"), dados.get("real")
+    if not previsto or not real or len(previsto) != len(real):
+        return None
+    pontos = sorted(zip(previsto, real))
+    xs = [0.0, *(p for p, _ in pontos), 1.0]
+    ys = [0.0, *(r for _, r in pontos), max(r for _, r in pontos)]
+    # a taxa real nunca diminui quando a pontuacao sobe
+    for i in range(1, len(ys)):
+        ys[i] = max(ys[i], ys[i - 1])
+    return xs, ys
+
+
+def chance(probabilidade: float) -> float:
+    """Chance real estimada de adocao em 30 dias.
+
+    O modelo foi treinado com classes balanceadas, entao a pontuacao dele
+    exagera a chance. Aqui ela e convertida pela curva medida no teste.
+    """
+    curva = _curva_calibracao()
+    if curva is None:
+        return round(probabilidade, 4)
+    xs, ys = curva
+    p = min(max(probabilidade, 0.0), 1.0)
+    for i in range(1, len(xs)):
+        if p <= xs[i]:
+            x0, x1, y0, y1 = xs[i - 1], xs[i], ys[i - 1], ys[i]
+            valor = y0 if x1 == x0 else y0 + (y1 - y0) * (p - x0) / (x1 - x0)
+            return round(valor, 4)
+    return round(ys[-1], 4)
+
+
+def chance_media() -> float | None:
+    """Taxa de adocao em 30 dias de todos os animais da base de treino."""
+    valor = (_ler_json(CAMINHO_PADRAO_FAIXAS) or {}).get("taxa_base")
+    return round(float(valor), 4) if valor is not None else None
+
+
 def _probabilidades(modelo: ModeloCarregado, linhas: list[dict]) -> list[float]:
     tabela = pd.DataFrame(linhas, columns=modelo.features)
     return [float(p) for p in modelo.pipeline.predict_proba(tabela)[:, 1]]
@@ -123,7 +164,11 @@ def explicar(linha: dict) -> dict:
     probabilidade = probs.pop("animal")
 
     fatores = [
-        {"fator": nome, "impacto": round(probabilidade - p_ref, 4)}
+        {
+            "fator": nome,
+            "impacto": round(probabilidade - p_ref, 4),
+            "impacto_chance": round(chance(probabilidade) - chance(p_ref), 4),
+        }
         for nome, p_ref in probs.items()
         if abs(probabilidade - p_ref) >= IMPACTO_MINIMO
     ]
@@ -131,6 +176,8 @@ def explicar(linha: dict) -> dict:
 
     return {
         "probabilidade": round(probabilidade, 4),
+        "chance": chance(probabilidade),
+        "chance_media": chance_media(),
         "faixa": faixa(probabilidade),
         "previsao_adotado": probabilidade >= modelo.threshold,
         "threshold": round(modelo.threshold, 2),
