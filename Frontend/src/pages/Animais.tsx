@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { isAxiosError } from "axios";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Aviso, ErroCampo } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
@@ -12,12 +12,8 @@ import { api } from "../services/api";
 import { lerBase64 } from "../services/arquivos";
 import { apenasTexto } from "../services/campos";
 import { AcoesFormulario } from "../components/Botoes";
+import { CabecalhoFormulario, LayoutFormulario, OpcoesCartao, Secao, Toggle, inputCls, type InfoSecao } from "../components/Formulario";
 
-const ESPECIES = [
-  { value: "", label: "Selecione a espécie..." },
-  { value: "cao", label: "Cão" },
-  { value: "gato", label: "Gato" },
-];
 
 const RACAS: Record<string, string[]> = {
   cao: [
@@ -94,40 +90,7 @@ const TEMPERAMENTOS = [
 const FOTO_TIPOS = ["image/jpeg", "image/png", "image/webp"];
 const FOTO_MAX_BYTES = 5 * 1024 * 1024;
 
-const inputCls =
-  "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
 
-function Toggle({
-  checked,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  onChange: (v: boolean) => void;
-  label: string;
-}) {
-  return (
-    <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-3">
-      <span className="text-sm font-medium text-tinta">{label}</span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors ${
-          checked ? "bg-solido" : "bg-gray-200"
-        }`}
-      >
-        <span
-          className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border border-gray-300 bg-superficie transition-all ${
-            checked ? "translate-x-full border-superficie" : ""
-          }`}
-        />
-      </button>
-    </div>
-  );
-}
 
 export function Animais() {
   const navigate = useNavigate();
@@ -288,41 +251,26 @@ export function Animais() {
     return <CarregandoFormulario erro={erroCarga} voltarPara={cancelarPara} />;
   }
 
+  const secoes: InfoSecao[] = [
+    { id: "identificacao", titulo: "Identificação", icone: "bi-person-badge", completo: (!!foto || editando) && !!especie && !!sexo },
+    { id: "caracteristicas", titulo: "Características", icone: "bi-rulers", completo: !idadeInvalida && !pesoInvalido && (!!porte || !!cor.trim() || idade !== "") },
+    { id: "saude", titulo: "Saúde", icone: "bi-heart-pulse", completo: true },
+    { id: "origem", titulo: "Origem e observações", icone: "bi-signpost-split", completo: !!origem.trim() },
+  ];
+
   return (
     <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
 
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
-        <nav
-          aria-label="Navegação estrutural"
-          className="flex items-center gap-2 text-sm text-gray-500"
-        >
-          <Link
-            to="/home"
-            className="flex items-center gap-1 font-medium transition-colors hover:text-tinta"
-          >
-            <i className="bi bi-house text-[16px]"></i>
-            <span>Início</span>
-          </Link>
-          <span className="font-normal text-gray-400">&gt;</span>
-          <Link to="/animais" className="transition-colors hover:text-tinta">
-            Animais
-          </Link>
-          <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-tinta">
-            {editando ? "Editar animal" : "Novo animal"}
-          </span>
-        </nav>
-
-        <section className="rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-          <h1 className="text-2xl font-bold leading-tight tracking-tight text-tinta">
-            {editando ? `Editar Animal nº ${idEdicao}` : "Cadastro de Animal"}
-          </h1>
-          <p className="text-sm text-gray-500 md:text-base">
-            Preencha os dados do animal acolhido. Campos com * são
-            obrigatórios.
-          </p>
-        </section>
+        <CabecalhoFormulario
+          selo="Animais"
+          icone="bi-clipboard2-heart"
+          titulo={editando ? "Editar animal" : "Cadastro de animal"}
+          subtitulo="Dados do animal acolhido pela ARDAP"
+          editando={idEdicao}
+          voltarPara={cancelarPara}
+        />
 
         {formError && (
           <Aviso tipo="erro" titulo="Não foi possível salvar" itens={pendencias} onFechar={() => setFormError("")}>
@@ -330,28 +278,10 @@ export function Animais() {
           </Aviso>
         )}
 
-        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                    <i className="bi bi-person-badge"></i>
-                  </div>
-                  <div>
-                    <h2 className="text-lg font-bold text-tinta">
-                      1. Identificação
-                    </h2>
-                    <p className="text-xs text-gray-500 md:text-sm">
-                      Dados cadastrais primários do animal acolhido
-                    </p>
-                  </div>
-                </div>
-                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                  Obrigatório
-                </span>
-              </div>
-
+        <form noValidate onSubmit={handleSubmit}>
+          <LayoutFormulario secoes={secoes}>
+          <div className="flex flex-col gap-6">
+            <Secao id="identificacao" numero={1} icone="bi-person-badge" titulo="Identificação" subtitulo="Dados cadastrais primários do animal acolhido" completo={(!!foto || editando) && !!especie && !!sexo}>
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <label
@@ -446,14 +376,19 @@ export function Animais() {
                   >
                     Espécie <span className="font-bold text-erro">*</span>
                   </label>
-                  <Selecao
-                    id="animal_species"
-                    valor={especie}
+                  <OpcoesCartao
+                    nome="animal_species"
+                    colunas={2}
+                    valor={especie as "cao" | "gato" | ""}
                     onChange={(v) => {
                       setEspecie(v);
                       setRaca("");
                     }}
-                    opcoes={ESPECIES.map((o) => ({ valor: o.value, rotulo: o.label }))}
+                    invalido={triedSubmit && !especie}
+                    opcoes={[
+                      { valor: "cao", rotulo: "Cão", icone: "bi-heart" },
+                      { valor: "gato", rotulo: "Gato", icone: "bi-heart-fill" },
+                    ]}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -481,59 +416,24 @@ export function Animais() {
                 <span className="text-sm font-semibold text-tinta">
                   Sexo <span className="font-bold text-erro">*</span>
                 </span>
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { value: "macho", label: "Macho" },
-                    { value: "femea", label: "Fêmea" },
-                  ].map((o) => (
-                    <label
-                      key={o.value}
-                      className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-200 p-2.5 transition-colors hover:bg-gray-50 ${
-                        sexo === o.value
-                          ? "border-tinta bg-[#f8f9ff] ring-1 ring-tinta"
-                          : ""
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="animal_sex"
-                        value={o.value}
-                        checked={sexo === o.value}
-                        onChange={(e) => setSexo(e.target.value)}
-                        className="h-4 w-4 accent-tinta"
-                      />
-                      <span className="text-sm font-medium text-tinta">
-                        {o.label}
-                      </span>
-                    </label>
-                  ))}
-                </div>
+                <OpcoesCartao
+                  nome="animal_sex"
+                  colunas={2}
+                  valor={sexo as "macho" | "femea" | ""}
+                  onChange={setSexo}
+                  invalido={triedSubmit && !sexo}
+                  opcoes={[
+                    { valor: "macho", rotulo: "Macho", icone: "bi-gender-male" },
+                    { valor: "femea", rotulo: "Fêmea", icone: "bi-gender-female" },
+                  ]}
+                />
                 {triedSubmit && !sexo && (
                   <ErroCampo />
                 )}
               </div>
-            </article>
+            </Secao>
 
-            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                    <i className="bi bi-activity"></i>
-                  </div>
-                  <div>
-                    <h2 className="text-lg font-bold text-tinta">
-                      2. Características físicas
-                    </h2>
-                    <p className="text-xs text-gray-500 md:text-sm">
-                      Porte, estimativa etária e peso corporal
-                    </p>
-                  </div>
-                </div>
-                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                  Opcional
-                </span>
-              </div>
-
+            <Secao id="caracteristicas" numero={2} icone="bi-rulers" titulo="Características" subtitulo="Porte, estimativa etária e peso corporal" completo={!idadeInvalida && !pesoInvalido && (!!porte || !!cor.trim() || idade !== "")}>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
@@ -617,26 +517,9 @@ export function Animais() {
                   {pesoInvalido && <ErroCampo>O peso não pode ser negativo</ErroCampo>}
                 </div>
               </div>
-            </article>
+            </Secao>
 
-            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                    <i className="bi bi-heart-pulse"></i>
-                  </div>
-                  <div>
-                    <h2 className="text-lg font-bold text-tinta">3. Saúde</h2>
-                    <p className="text-xs text-gray-500 md:text-sm">
-                      Triagem veterinária e tratamentos em curso
-                    </p>
-                  </div>
-                </div>
-                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                  Saúde
-                </span>
-              </div>
-
+            <Secao id="saude" numero={3} icone="bi-heart-pulse" titulo="Saúde" subtitulo="Triagem veterinária e tratamentos em curso" completo={true}>
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <Toggle
                   label="Castrado"
@@ -678,28 +561,9 @@ export function Animais() {
                   />
                 </div>
               )}
-            </article>
+            </Secao>
 
-            <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                    <i className="bi bi-geo-alt"></i>
-                  </div>
-                  <div>
-                    <h2 className="text-lg font-bold text-tinta">
-                      4. Origem e observações
-                    </h2>
-                    <p className="text-xs text-gray-500 md:text-sm">
-                      Local do resgate, temperamento e histórico
-                    </p>
-                  </div>
-                </div>
-                <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                  Histórico
-                </span>
-              </div>
-
+            <Secao id="origem" numero={4} icone="bi-signpost-split" titulo="Origem e observações" subtitulo="Local do resgate, temperamento e histórico" completo={!!origem.trim()}>
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <label
@@ -757,7 +621,7 @@ export function Animais() {
                   className={inputCls}
                 />
               </div>
-            </article>
+            </Secao>
           </div>
 
           <AcoesFormulario
@@ -778,6 +642,7 @@ export function Animais() {
               )
             }
           />
+          </LayoutFormulario>
         </form>
       </main>
 

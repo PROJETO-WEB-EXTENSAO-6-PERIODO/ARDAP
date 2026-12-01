@@ -124,10 +124,27 @@ export function CampoAssinatura({
   }
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <span className="text-sm font-semibold text-tinta">
-        {rotulo} {obrigatorio && <span className="font-bold text-erro">*</span>}
-      </span>
+    <div
+      className={`flex flex-col gap-2 rounded-2xl border p-3 transition-colors ${
+        valor ? "border-green-200 bg-green-50/40 dark:border-green-500/30 dark:bg-green-500/5" : invalido ? "border-red-200" : "border-borda-leve"
+      }`}
+    >
+      <div className="flex items-center justify-between gap-2 px-1">
+        <span className="flex items-center gap-2 text-sm font-semibold text-tinta">
+          <i aria-hidden="true" className="bi bi-pen text-suave"></i>
+          {rotulo} {obrigatorio && <span className="font-bold text-erro">*</span>}
+        </span>
+        {valor ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-green-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+            <i aria-hidden="true" className="bi bi-patch-check-fill"></i>
+            Assinado
+          </span>
+        ) : (
+          <span className="rounded-full bg-[#F1F1EE] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-suave">
+            Pendente
+          </span>
+        )}
+      </div>
 
       {mostrandoQuadro ? (
         <QuadroAssinatura key={versaoQuadro} onChange={desenhou} invalido={invalido} />

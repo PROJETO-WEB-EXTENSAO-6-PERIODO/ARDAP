@@ -1,20 +1,17 @@
 import { useEffect, useState } from "react";
 import { isAxiosError } from "axios";
-import { Link } from "react-router-dom";
 import { Aviso, ErroCampo } from "../components/Avisos";
 import { BotaoExcluir } from "../components/BotaoExcluir";
 import { CampoAssinatura } from "../components/CampoAssinatura";
 import { CarregandoFormulario } from "../components/CarregandoFormulario";
 import { Header } from "../components/Header";
 import { SeletorAnimal, rotuloEspecie, type AnimalResumo, type AnimalVinculado } from "../components/SeletorAnimal";
-import { Selecao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
 import { apenasTexto } from "../services/campos";
 import { AcoesFormulario } from "../components/Botoes";
+import { Aceite, CabecalhoFormulario, CaixaTermo, LayoutFormulario, ListaCuidados, OpcoesCartao, Secao, Toggle, inputCls, type InfoSecao } from "../components/Formulario";
 
-const inputCls =
-  "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
 
 function maskCPF(v: string) {
   let n = v.replace(/\D/g, "");
@@ -32,37 +29,6 @@ function onlyDigits(v: string, max: number) {
 }
 
 
-function Toggle({
-  checked,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  onChange: (v: boolean) => void;
-  label: string;
-}) {
-  return (
-    <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#f8f9ff]/50 p-3">
-      <span className="text-sm font-medium text-tinta">{label}</span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors ${
-          checked ? "bg-solido" : "bg-gray-200"
-        }`}
-      >
-        <span
-          className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border border-gray-300 bg-superficie transition-all ${
-            checked ? "translate-x-full border-superficie" : ""
-          }`}
-        />
-      </button>
-    </div>
-  );
-}
 
 export function Eutanasia() {
   const [animal, setAnimal] = useState<AnimalResumo | null>(null);
@@ -238,34 +204,24 @@ export function Eutanasia() {
     return <CarregandoFormulario erro={erroCarga} voltarPara={cancelarPara} />;
   }
 
+  const secoes: InfoSecao[] = [
+    { id: "animal", titulo: "Animal", icone: "bi-heart", completo: !!(animal || nomeAnimal.trim()) },
+    { id: "responsavel", titulo: "Responsável", icone: "bi-person", completo: !!nomeResponsavel.trim() },
+    { id: "autorizacao", titulo: "Autorização e assinatura", icone: "bi-pen", completo: declaracaoAceite && !!assinatura && (!temTutor || !!assinaturaTutor) },
+  ];
+
   return (
     <div className="flex min-h-screen flex-col bg-pagina">
       <Header />
       <main className="mx-auto flex w-full max-w-7xl flex-grow flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
-        <nav aria-label="Navegação estrutural" className="flex items-center gap-2 text-sm text-gray-500">
-          <Link to="/home" className="flex items-center gap-1 font-medium transition-colors hover:text-tinta">
-            <i className="bi bi-house text-[16px]"></i>
-            <span>Início</span>
-          </Link>
-          <span className="font-normal text-gray-400">&gt;</span>
-          <span className="font-medium text-tinta">Termo de Eutanásia</span>
-        </nav>
-
-        <section className="rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-          <div className="flex flex-col">
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-tinta">
-              Termo de Consentimento para Eutanásia
-            </h1>
-            {editando && (
-              <p className="mt-1 text-sm font-semibold text-tinta">
-                Editando o registro nº {idEdicao}
-              </p>
-            )}
-            <p className="mt-1 text-sm text-ouro font-semibold">
-              ARDAP – Associação Recanto dos Animais em Perigo
-            </p>
-          </div>
-        </section>
+        <CabecalhoFormulario
+          selo="Eutanásia"
+          icone="bi-shield-plus"
+          titulo="Termo de eutanásia"
+          subtitulo="Consentimento e autorização do responsável"
+          editando={idEdicao}
+          voltarPara={cancelarPara}
+        />
 
         {success && (
           <Aviso tipo="sucesso" titulo="Termo de eutanásia registrado com sucesso!" onFechar={() => setSuccess(false)}>
@@ -279,26 +235,12 @@ export function Eutanasia() {
           </Aviso>
         )}
 
-        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <form noValidate onSubmit={handleSubmit}>
+          <LayoutFormulario secoes={secoes}>
           <SeletorAnimal animal={animal} onChange={vincularAnimal} />
 
           {/* Seção 1 – Dados do Animal */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-heart"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">Dados do Animal</h2>
-                  <p className="text-xs text-gray-500 md:text-sm">Identificação do animal</p>
-                </div>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
-                Dados do Animal
-              </span>
-            </div>
-
+          <Secao id="animal" numero={1} icone="bi-heart" titulo="Animal" subtitulo="Identificação do animal" completo={!!(animal || nomeAnimal.trim())}>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-tinta">Nome do animal</label>
@@ -316,15 +258,15 @@ export function Eutanasia() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="sexo_animal" className="text-sm font-semibold text-tinta">Sexo</label>
-                <Selecao
-                  id="sexo_animal"
-                  valor={sexo}
+                <span className="text-sm font-semibold text-tinta">Sexo</span>
+                <OpcoesCartao
+                  nome="sexo_animal"
+                  colunas={2}
+                  valor={sexo as "macho" | "femea" | ""}
                   onChange={setSexo}
                   opcoes={[
-                    { valor: "", rotulo: "Selecione..." },
-                    { valor: "macho", rotulo: "Macho" },
-                    { valor: "femea", rotulo: "Fêmea" },
+                    { valor: "macho", rotulo: "Macho", icone: "bi-gender-male" },
+                    { valor: "femea", rotulo: "Fêmea", icone: "bi-gender-female" },
                   ]}
                 />
               </div>
@@ -344,25 +286,10 @@ export function Eutanasia() {
                 <input type="text" value={crmv} onChange={(e) => setCrmv(onlyDigits(e.target.value, 10))} placeholder="Número do CRMV" className={inputCls} />
               </div>
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 2 – Dados do Responsável */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-person"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">Dados do Responsável</h2>
-                  <p className="text-xs text-gray-500 md:text-sm">Identificação e endereço</p>
-                </div>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                Campos Obrigatórios *
-              </span>
-            </div>
-
+          <Secao id="responsavel" numero={2} icone="bi-person" titulo="Responsável" subtitulo="Identificação e endereço" completo={!!nomeResponsavel.trim()}>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label className="text-sm font-semibold text-tinta">
@@ -443,36 +370,12 @@ export function Eutanasia() {
                 />
               </div>
             </div>
-          </article>
+          </Secao>
 
           {/* Seção 3 – Autorização */}
-          <article className="flex h-full flex-col gap-5 rounded-2xl border border-gray-100 bg-superficie p-6 shadow-sm">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-[22px] text-gray-600">
-                  <i className="bi bi-file-earmark-text"></i>
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-tinta">
-                    Autorização para Eutanásia
-                  </h2>
-                  <p className="text-xs text-gray-500 md:text-sm">
-                    Termo de consentimento
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD900] px-2.5 py-1 text-xs font-medium text-sobre-ouro">
-                <i className="bi bi-file-earmark-text"></i>
-                Termo Oficial
-              </span>
-            </div>
-
-            <div className="rounded-xl bg-[#f8f9ff] p-4 text-tinta flex flex-col gap-2.5 shadow-inner">
-              <div className="flex items-center gap-2 text-ouro font-semibold text-sm">
-                <i className="bi bi-balance-scale text-[18px]"></i>
-                <span>Termo de Consentimento para Eutanásia</span>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">
+          <Secao id="autorizacao" numero={3} icone="bi-pen" titulo="Autorização e assinatura" subtitulo="Termo de consentimento" completo={declaracaoAceite && !!assinatura && (!temTutor || !!assinaturaTutor)}>
+            <CaixaTermo titulo="Termo de consentimento para eutanásia">
+              <p className="mt-2 first:mt-0">
                 Declaro estar ciente dos motivos que levam à necessidade de realização da eutanásia, reconheço que
                 esta é a opção escolhida por mim para cessar definitivamente o sofrimento e, portanto, autorizo a
                 realização da eutanásia do animal acima identificado, a ser realizado pelo(a) Médico(a)
@@ -486,25 +389,23 @@ export function Eutanasia() {
                 explicados os possíveis riscos inerentes do procedimento, durante ou após a operação, estando o
                 médico veterinário isento de quaisquer responsabilidades decorrentes.
               </p>
-            </div>
+            </CaixaTermo>
 
-            <div className="flex flex-col gap-1.5">
-              <Toggle checked={declaracaoAceite} onChange={setDeclaracaoAceite} label="Aceito o termo de consentimento para eutanásia" />
-              {triedSubmit && !declaracaoAceite && (
-                <ErroCampo />
-              )}
-            </div>
+            <Aceite
+              marcado={declaracaoAceite}
+              onChange={setDeclaracaoAceite}
+              titulo="Li e aceito o termo de consentimento para eutanásia"
+              descricao="O responsável confirma que leu e concorda com o termo acima."
+              invalido={triedSubmit && !declaracaoAceite}
+            />
 
-            <div className="rounded-xl bg-[#f8f9ff] p-4 text-tinta flex flex-col gap-2.5 shadow-inner">
-              <div className="flex items-center gap-2 text-ouro font-semibold text-sm">
-                <i className="bi bi-info-circle text-[18px]"></i>
-                <span>Cuidados Pós-eutanásia</span>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                Após o procedimento, o responsável deve seguir as orientações do médico veterinário quanto ao destino
-                do corpo do animal, documentação necessária e demais providências legais.
-              </p>
-            </div>
+            <ListaCuidados
+              titulo="Depois do procedimento"
+              itens={[
+                { icone: "bi-chat-heart", texto: "Seguir as orientações do médico veterinário sobre o destino do corpo do animal." },
+                { icone: "bi-file-earmark-check", texto: "Providenciar a documentação necessária e as demais providências legais." },
+              ]}
+            />
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
@@ -556,7 +457,7 @@ export function Eutanasia() {
                 />
               </div>
             </div>
-          </article>
+          </Secao>
 
           <AcoesFormulario
             cancelarPara={cancelarPara}
@@ -574,6 +475,7 @@ export function Eutanasia() {
               )
             }
           />
+          </LayoutFormulario>
         </form>
       </main>
     </div>
