@@ -1,11 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link } from "react-router-dom";
 import { MODULOS_REGISTRO } from "../services/registros";
 
-export function MenuRegistros() {
+/** Fecha o menu ao clicar ou focar fora dele, e com Esc. */
+export function useMenu<T extends HTMLElement>(): {
+  aberto: boolean;
+  setAberto: (v: boolean) => void;
+  raiz: RefObject<HTMLDivElement | null>;
+  botao: RefObject<T | null>;
+  aoTeclar: (e: React.KeyboardEvent) => void;
+} {
   const [aberto, setAberto] = useState(false);
   const raiz = useRef<HTMLDivElement>(null);
-  const botao = useRef<HTMLButtonElement>(null);
+  const botao = useRef<T>(null);
 
   useEffect(() => {
     if (!aberto) return;
@@ -20,46 +27,64 @@ export function MenuRegistros() {
     };
   }, [aberto]);
 
+  function aoTeclar(e: React.KeyboardEvent) {
+    if (e.key === "Escape" && aberto) {
+      setAberto(false);
+      botao.current?.focus();
+    }
+  }
+
+  return { aberto, setAberto, raiz, botao, aoTeclar };
+}
+
+export function Gaveta({ children, largura = "w-64", alinhar = "left-0" }: { children: ReactNode; largura?: string; alinhar?: string }) {
   return (
     <div
-      ref={raiz}
-      className="relative"
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && aberto) {
-          setAberto(false);
-          botao.current?.focus();
-        }
-      }}
+      className={`absolute top-full z-50 mt-2.5 ${alinhar} ${largura} overflow-hidden rounded-2xl border border-borda-leve bg-superficie p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.25)]`}
     >
+      {children}
+    </div>
+  );
+}
+
+export function MenuRegistros({ classe, ativo }: { classe: string; ativo: boolean }) {
+  const { aberto, setAberto, raiz, botao, aoTeclar } = useMenu<HTMLButtonElement>();
+
+  return (
+    <div ref={raiz} className="relative" onKeyDown={aoTeclar}>
       <button
         ref={botao}
         type="button"
         aria-expanded={aberto}
+        aria-current={ativo ? "page" : undefined}
         onClick={() => setAberto(!aberto)}
-        className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-tinta transition-colors hover:text-gray-600"
+        className={classe}
       >
+        <i aria-hidden="true" className="bi bi-folder2-open"></i>
         Registros
-        <i
-          aria-hidden="true"
-          className={`bi bi-chevron-down text-xs transition-transform ${aberto ? "rotate-180" : ""}`}
-        ></i>
+        <i aria-hidden="true" className={`bi bi-chevron-down text-[10px] transition-transform ${aberto ? "rotate-180" : ""}`}></i>
       </button>
 
       {aberto && (
-        <ul className="absolute right-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-lg border border-gray-200 bg-superficie py-1 shadow-lg">
-          {MODULOS_REGISTRO.map((modulo) => (
-            <li key={modulo.rota}>
-              <Link
-                to={`/${modulo.rota}/registros`}
-                onClick={() => setAberto(false)}
-                className="flex items-center gap-2.5 px-4 py-2 text-sm text-tinta hover:bg-gray-100"
-              >
-                <i aria-hidden="true" className={`bi ${modulo.icone} text-gray-500`}></i>
-                {modulo.titulo}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <Gaveta>
+          <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-suave">Registros por módulo</p>
+          <ul>
+            {MODULOS_REGISTRO.map((modulo) => (
+              <li key={modulo.rota}>
+                <Link
+                  to={`/${modulo.rota}/registros`}
+                  onClick={() => setAberto(false)}
+                  className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-tinta transition-colors hover:bg-[#F6F6F3]"
+                >
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F6F6F3] text-suave">
+                    <i aria-hidden="true" className={`bi ${modulo.icone}`}></i>
+                  </span>
+                  {modulo.titulo}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Gaveta>
       )}
     </div>
   );
