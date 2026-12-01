@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.core import armazenamento, assinaturas
 from app.core.database import get_db
-from app.core.deps import get_current_user
+from app.core.deps import get_current_user, invalidar_usuario
 from app.models.user import User
 
 router = APIRouter(tags=["assinatura"])
@@ -41,6 +41,7 @@ def salvar_assinatura(
     try:
         user.assinatura_path = nova
         db.commit()
+        invalidar_usuario(user.id)
     except Exception:
         assinaturas.apagar([nova])
         raise
@@ -55,4 +56,5 @@ def apagar_assinatura(
     antiga = user.assinatura_path
     user.assinatura_path = None
     db.commit()
+    invalidar_usuario(user.id)
     assinaturas.apagar([antiga])

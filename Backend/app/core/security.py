@@ -8,8 +8,21 @@ from jose import JWTError, jwt
 from app.core.config import settings
 
 
+# 10 rodadas: ~4x mais rapido que o padrao (12) na CPU fraca do servidor e
+# ainda dentro do recomendado. Senhas antigas sao refeitas no proximo login.
+RODADAS_BCRYPT = 10
+
+
 def hash_password(password: str) -> str:
-    return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
+    return bcrypt.hashpw(password.encode(), bcrypt.gensalt(RODADAS_BCRYPT)).decode()
+
+
+def precisa_refazer_hash(hashed: str) -> bool:
+    """Hash com custo diferente do atual (ex.: senhas criadas com 12 rodadas)."""
+    try:
+        return int(hashed.split("$")[2]) != RODADAS_BCRYPT
+    except (IndexError, ValueError):
+        return False
 
 
 def verify_password(password: str, hashed: str) -> bool:

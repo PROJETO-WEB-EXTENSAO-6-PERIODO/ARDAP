@@ -1,12 +1,14 @@
 """ARDAP API."""
 
 import logging
+import time
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 
-from app.core import miniaturas
+from app.core import desempenho, miniaturas
 from app.core.config import settings
 from app.ia import modelo as modelo_ia
 from app.routers import adocao, animais, arquivos, auth, castracao, cirurgia, contagens, eutanasia, hipossuficiencia, ia, minha_assinatura, relatorio_atividades, relatorios, supatas, users
@@ -34,6 +36,9 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# respostas grandes (painel, listas) vao comprimidas
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.origens_cors,
@@ -41,6 +46,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def medir_tempo(request: Request, chamar):
+    inicio = time.perf_counter()
+    medida = desempenho.iniciar()
+    resposta = await chamar(request)
+    resposta.headers["Server-Timing"] = desempenho.cabecalho(medida, time.perf_counter() - inicio)
+    resposta.headers["Timing-Allow-Origin"] = ", ".join(settings.origens_cors) or "*"
+    return resposta
 
 
 @app.api_route("/health", methods=["GET", "HEAD"])
