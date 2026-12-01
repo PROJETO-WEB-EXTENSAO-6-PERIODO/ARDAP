@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Gaveta, MenuRegistros, useMenu } from "./MenuRegistros";
+import { Gaveta, LINKS_REGISTROS, MenuRegistros, useMenu } from "./MenuRegistros";
 import { useAuth } from "../context/AuthContext";
-import { MODULOS_REGISTRO } from "../services/registros";
 import { useTema } from "../services/tema";
 
 interface ItemMenu {
@@ -14,10 +13,9 @@ interface ItemMenu {
   admin?: boolean;
 }
 
-const FORMULARIOS = ["/supatas", "/castracoes", "/cirurgias", "/eutanasias", "/hipossuficiencias", "/relatorios"];
+const FORMULARIOS = ["/supatas", "/castracoes", "/cirurgias", "/eutanasias", "/hipossuficiencias", "/adocoes"];
 
-const ehRegistro = (c: string) =>
-  MODULOS_REGISTRO.some((m) => c.startsWith(`/${m.rota}/`) && m.rota !== "adocoes");
+const ehRegistro = (c: string) => LINKS_REGISTROS.some((l) => c.startsWith(l.prefixo) && c !== "/adocoes");
 
 const ITENS: ItemMenu[] = [
   { rotulo: "Início", icone: "bi-house-door", para: "/home", ativo: (c) => c === "/home" },
@@ -28,9 +26,9 @@ const ITENS: ItemMenu[] = [
     ativo: (c) => c === "/modulos" || (FORMULARIOS.some((f) => c === f) && !ehRegistro(c)),
   },
   { rotulo: "Animais", icone: "bi-clipboard2-heart", para: "/animais/cadastrados", ativo: (c) => c.startsWith("/animais") },
-  { rotulo: "Adoções", icone: "bi-house-heart", para: "/adocoes/registradas", ativo: (c) => c.startsWith("/adocoes") },
   { rotulo: "Usuários", icone: "bi-people", para: "/usuarios", ativo: (c) => c.startsWith("/usuarios"), admin: true },
   { rotulo: "Divulgação", icone: "bi-stars", para: "/ia/prioridade", ativo: (c) => c.startsWith("/ia") },
+  { rotulo: "Relatórios", icone: "bi-file-earmark-bar-graph", para: "/relatorios", ativo: (c) => c.startsWith("/relatorios") },
 ];
 
 const link =
@@ -129,14 +127,14 @@ export function Header() {
         </Link>
 
         <nav aria-label="Principal" className="hidden flex-1 items-center justify-center gap-1.5 lg:flex">
-          {itens.slice(0, 4).map((i) => (
+          {itens.slice(0, 3).map((i) => (
             <Link key={i.para} to={i.para} aria-current={i.ativo(pathname) ? "page" : undefined} className={classe(i.ativo(pathname))}>
               <i aria-hidden="true" className={`bi ${i.icone}`}></i>
               {i.rotulo}
             </Link>
           ))}
           <MenuRegistros classe={classe(registrosAtivo)} ativo={registrosAtivo} />
-          {itens.slice(4).map((i) => (
+          {itens.slice(3).map((i) => (
             <Link key={i.para} to={i.para} aria-current={i.ativo(pathname) ? "page" : undefined} className={classe(i.ativo(pathname))}>
               <i aria-hidden="true" className={`bi ${i.icone}`}></i>
               {i.rotulo}
@@ -182,9 +180,9 @@ export function Header() {
           </ul>
           <p className="mt-3 px-1 text-[10px] font-bold uppercase tracking-wider text-suave">Registros</p>
           <ul className="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-            {MODULOS_REGISTRO.map((m) => (
-              <li key={m.rota}>
-                <Link to={`/${m.rota}/registros`} className={`${classe(pathname.startsWith(`/${m.rota}/`))} w-full`}>
+            {LINKS_REGISTROS.map((m) => (
+              <li key={m.para}>
+                <Link to={m.para} className={`${classe(pathname.startsWith(m.prefixo) && pathname !== "/adocoes")} w-full`}>
                   <i aria-hidden="true" className={`bi ${m.icone}`}></i>
                   {m.titulo}
                 </Link>

@@ -2,6 +2,12 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { Link } from "react-router-dom";
 import { MODULOS_REGISTRO } from "../services/registros";
 
+/** Listas de registros do menu: adocoes primeiro, depois os termos dos modulos. */
+export const LINKS_REGISTROS = [
+  { para: "/adocoes/registradas", titulo: "Adoções", icone: "bi-house-heart", prefixo: "/adocoes" },
+  ...MODULOS_REGISTRO.map((m) => ({ para: `/${m.rota}/registros`, titulo: m.titulo, icone: m.icone, prefixo: `/${m.rota}/` })),
+];
+
 /** Fecha o menu ao clicar ou focar fora dele, e com Esc. */
 export function useMenu<T extends HTMLElement>(): {
   aberto: boolean;
@@ -69,10 +75,10 @@ export function MenuRegistros({ classe, ativo }: { classe: string; ativo: boolea
         <Gaveta>
           <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-suave">Registros por módulo</p>
           <ul>
-            {MODULOS_REGISTRO.map((modulo) => (
-              <li key={modulo.rota}>
+            {LINKS_REGISTROS.map((modulo) => (
+              <li key={modulo.para}>
                 <Link
-                  to={`/${modulo.rota}/registros`}
+                  to={modulo.para}
                   onClick={() => setAberto(false)}
                   className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-tinta transition-colors hover:bg-[#F6F6F3]"
                 >
