@@ -82,7 +82,7 @@ const MODULOS: Modulo[] = [
   },
   {
     titulo: "Relatórios",
-    descricao: "Prestação de contas por período, em PDF e Excel.",
+    descricao: "Prestação de contas por período, em PDF e Google Sheets.",
     icone: "bi-file-earmark-bar-graph",
     etiqueta: "Prestação de contas",
     lista: { rota: "/relatorios", rotulo: "Gerar relatório" },
