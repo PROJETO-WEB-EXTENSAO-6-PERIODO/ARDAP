@@ -5,6 +5,7 @@ import { Aviso } from "../components/Avisos";
 import { AvisoSucesso } from "../components/AvisoSucesso";
 import { Header } from "../components/Header";
 import { api } from "../services/api";
+import { botaoCls } from "../components/Botoes";
 
 const FILTROS = [
   { valor: "", rotulo: "Todos" },
@@ -78,7 +79,7 @@ export function AnimaisCadastrados() {
             </div>
             <Link
               to="/animais"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
+              className={botaoCls("primario")}
             >
               <i aria-hidden="true" className="bi bi-plus-lg"></i>
               Cadastrar animal

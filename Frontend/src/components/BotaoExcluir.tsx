@@ -3,6 +3,7 @@ import { isAxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import { api } from "../services/api";
 import { Aviso } from "./Avisos";
+import { Girando, botaoCls } from "./Botoes";
 
 export function BotaoExcluir({
   rota,
@@ -52,9 +53,9 @@ export function BotaoExcluir({
         type="button"
         onClick={abrir}
         disabled={disabled}
-        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-erro bg-superficie px-6 py-3 text-center text-sm font-medium text-erro transition-all hover:bg-red-50 active:scale-95 disabled:opacity-60"
+        className={botaoCls("perigo", "w-full sm:w-auto")}
       >
-        <i aria-hidden="true" className="bi bi-trash"></i>
+        <i aria-hidden="true" className="bi bi-trash3 transition-transform duration-300 group-hover/botao:-rotate-12"></i>
         Excluir
       </button>
 
@@ -64,12 +65,15 @@ export function BotaoExcluir({
         onCancel={(e) => {
           if (excluindo) e.preventDefault();
         }}
-        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-superficie p-6 text-tinta shadow-xl backdrop:bg-black/50"
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-superficie p-7 text-tinta shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
       >
-        <h2 id="titulo-excluir" className="text-lg font-bold">
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-xl text-red-600">
+          <i aria-hidden="true" className="bi bi-trash3"></i>
+        </span>
+        <h2 id="titulo-excluir" className="mt-4 text-lg font-bold">
           Excluir {nome}?
         </h2>
-        <p className="mt-2 text-sm text-gray-600">
+        <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
           {descricao} Esta ação não pode ser desfeita.
         </p>
         {erro && (
@@ -82,7 +86,7 @@ export function BotaoExcluir({
             type="button"
             onClick={() => dialogRef.current?.close()}
             disabled={excluindo}
-            className="cursor-pointer rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-gray-50 disabled:opacity-60"
+            className={botaoCls("secundario")}
           >
             Cancelar
           </button>
@@ -90,9 +94,16 @@ export function BotaoExcluir({
             type="button"
             onClick={() => void excluir()}
             disabled={excluindo}
-            className="cursor-pointer rounded-lg bg-[#DC2626] px-5 py-2.5 text-sm font-bold text-white transition-all hover:opacity-90 disabled:opacity-60"
+            className={botaoCls("perigoSolido")}
           >
-            {excluindo ? "Excluindo..." : "Sim, excluir"}
+            {excluindo ? (
+              <>
+                <Girando claro />
+                Excluindo...
+              </>
+            ) : (
+              "Sim, excluir"
+            )}
           </button>
         </div>
       </dialog>

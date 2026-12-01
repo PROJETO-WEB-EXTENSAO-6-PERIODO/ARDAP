@@ -11,6 +11,7 @@ import { Selecao } from "../components/Selecao";
 import { useEdicao, type DadosRegistro } from "../hooks/useEdicao";
 import { hojeISO } from "../services/datas";
 import { apenasTexto } from "../services/campos";
+import { AcoesFormulario } from "../components/Botoes";
 
 const inputCls =
   "w-full rounded-lg border border-gray-200 bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-gray-400 focus:border-tinta focus:outline-none focus:ring-2 focus:ring-[#FFD900] transition-colors";
@@ -557,35 +558,22 @@ export function Eutanasia() {
             </div>
           </article>
 
-          <div className={`grid w-full grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-superficie p-4 shadow-sm ${
-              editando ? "sm:grid-cols-3" : "sm:grid-cols-2"
-            }`}>
-            <Link
-              to={cancelarPara}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-superficie px-6 py-3 text-center text-sm font-medium text-tinta transition-all hover:bg-gray-50 active:scale-95"
-            >
-              Cancelar
-            </Link>
-            {idEdicao && (
-              <BotaoExcluir
-                rota="eutanasias"
-                id={idEdicao}
-                nome={`o registro nº ${idEdicao}`}
-                voltarPara="/eutanasias/registros"
-                disabled={saving}
-              />
-            )}
-            <button
-              type="submit"
-              disabled={saving}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tinta bg-[#FFD900] px-6 py-3 text-center text-sm font-bold text-sobre-ouro shadow-sm transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
-            >
-              <span>{saving ? "Salvando..." : editando ? "Salvar alterações" : "Salvar Termo de Eutanásia"}</span>
-              {!saving && (
-                <i className="bi bi-arrow-right text-[18px] text-tinta"></i>
-              )}
-            </button>
-          </div>
+          <AcoesFormulario
+            cancelarPara={cancelarPara}
+            salvando={saving}
+            rotulo={editando ? "Salvar alterações" : "Salvar termo de eutanásia"}
+            excluir={
+              idEdicao && (
+                <BotaoExcluir
+                  rota="eutanasias"
+                  id={idEdicao}
+                  nome={`o registro nº ${idEdicao}`}
+                  voltarPara="/eutanasias/registros"
+                  disabled={saving}
+                />
+              )
+            }
+          />
         </form>
       </main>
     </div>

@@ -39,3 +39,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .aviso-entrada { animation: none; }
 }
+
+/* brilho que atravessa os botoes principais ao passar o mouse (components/Botoes.tsx) */
+.brilho::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.brilho:hover::after {
+  transform: translateX(120%);
+  transition: transform 700ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brilho:hover::after { transform: translateX(-120%); transition: none; }
+}

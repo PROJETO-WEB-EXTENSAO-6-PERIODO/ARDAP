@@ -17,6 +17,7 @@ import {
   type ModuloRegistro,
   type Registro,
 } from "../services/registros";
+import { botaoCls } from "../components/Botoes";
 
 function Campo({ item }: { item: Item }) {
   if ("assinatura" in item) {
@@ -86,7 +87,7 @@ function Detalhes({ modulo, registro }: { modulo: ModuloRegistro; registro: Regi
         </div>
         <Link
           to={`/${modulo.rota}/${registro.id}/editar`}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FFD900] px-5 py-2.5 text-sm font-bold text-sobre-ouro transition-all hover:opacity-90 active:scale-95"
+          className={botaoCls("primario", "shrink-0")}
         >
           <i aria-hidden="true" className="bi bi-pencil"></i>
           Editar
