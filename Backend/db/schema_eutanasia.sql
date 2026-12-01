@@ -27,6 +27,8 @@ CREATE TABLE IF NOT EXISTS eutanasia (
     local_declaracao VARCHAR(100),
     data_declaracao DATE,
     assinatura_responsavel TEXT,
+    tem_tutor BOOLEAN NOT NULL DEFAULT FALSE,
+    assinatura_tutor TEXT,
 
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

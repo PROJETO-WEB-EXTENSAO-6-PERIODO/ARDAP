@@ -165,9 +165,9 @@ def test_assinatura_salva_recusa_imagem_invalida(cliente):
 
 
 MODULOS = [
-    ("castracoes", {"proprietario_responsavel": "Fulano"}, ["assinatura_responsavel"]),
-    ("cirurgias", {"proprietario_responsavel": "Fulano"}, ["assinatura_responsavel"]),
-    ("eutanasias", {"nome_responsavel": "Fulano", "declaracao_aceite": True}, ["assinatura_responsavel"]),
+    ("castracoes", {"proprietario_responsavel": "Fulano", "tem_tutor": True}, ["assinatura_responsavel", "assinatura_tutor"]),
+    ("cirurgias", {"proprietario_responsavel": "Fulano", "tem_tutor": True}, ["assinatura_responsavel", "assinatura_tutor"]),
+    ("eutanasias", {"nome_responsavel": "Fulano", "declaracao_aceite": True, "tem_tutor": True}, ["assinatura_responsavel", "assinatura_tutor"]),
     (
         "supatas",
         {"nome_responsavel_encaminhamento": "Fulano", "data_encaminhamento": "2026-11-30"},

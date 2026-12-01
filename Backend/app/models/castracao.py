@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from sqlalchemy import Date, DateTime, Enum, String, Text
+from sqlalchemy import Boolean, Date, DateTime, Enum, String, Text
 from sqlalchemy.orm import Mapped, foreign, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -13,7 +13,7 @@ from app.models.user import User
 
 class Castracao(Base):
     __tablename__ = "castracao"
-    CAMPOS_ASSINATURA = ("assinatura_responsavel",)
+    CAMPOS_ASSINATURA = ("assinatura_responsavel", "assinatura_tutor")
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
@@ -59,6 +59,8 @@ class Castracao(Base):
     procedimento: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     assinatura_responsavel: Mapped[str | None] = mapped_column(Text, nullable=True)
+    tem_tutor: Mapped[bool] = mapped_column(Boolean, default=False)
+    assinatura_tutor: Mapped[str | None] = mapped_column(Text, nullable=True)
     local_assinatura: Mapped[str | None] = mapped_column(String(100), nullable=True)
     data_assinatura: Mapped[date | None] = mapped_column(Date, nullable=True)
 

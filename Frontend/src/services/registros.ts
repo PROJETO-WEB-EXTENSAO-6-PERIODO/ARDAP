@@ -53,6 +53,11 @@ function assinatura(r: Registro, label: string, chave: string): Item {
   return { label, assinatura: txt(r, chave), url: txt(r, `${chave}_url`) };
 }
 
+/** So aparece nos termos em que o animal tem tutor. */
+function assinaturaTutor(r: Registro): Item[] {
+  return r.tem_tutor === true ? [assinatura(r, "Assinatura do tutor", "assinatura_tutor")] : [];
+}
+
 function resposta(r: Registro, label: string, chave: string): Item {
   return { label, resposta: r[chave] === true };
 }
@@ -164,6 +169,7 @@ function procedimentoCirurgico(
         itens: [
           campo(r, "Procedimento", "procedimento"),
           assinatura(r, "Assinatura do responsável", "assinatura_responsavel"),
+          ...assinaturaTutor(r),
           campo(r, "Local", "local_assinatura"),
           data(r, "Data", "data_assinatura"),
         ],
@@ -367,6 +373,7 @@ export const MODULOS_REGISTRO: ModuloRegistro[] = [
         itens: [
           resposta(r, "Aceitou o termo de consentimento", "declaracao_aceite"),
           assinatura(r, "Assinatura do responsável", "assinatura_responsavel"),
+          ...assinaturaTutor(r),
           campo(r, "Local", "local_declaracao"),
           data(r, "Data", "data_declaracao"),
         ],
