@@ -27,6 +27,7 @@ export function Variacao({
   let texto: string;
   let icone = "bi-dash";
   if (diferenca === 0) texto = "igual ao anterior";
+  else if (atual === 0) texto = claro ? "nenhum" : `nenhum (antes: ${numero(anterior)})`;
   else if (anterior === 0) {
     texto = `+${numero(diferenca)} (antes: 0)`;
     icone = "bi-arrow-up-right";
@@ -37,7 +38,7 @@ export function Variacao({
   }
   // a cor so aparece quando subir/descer tem um sentido claro (ex.: adocoes)
   let cor = claro ? "text-white/60" : "text-suave";
-  if (subirEBom && diferenca !== 0 && !claro) {
+  if (subirEBom && diferenca !== 0 && atual !== 0 && !claro) {
     cor = diferenca > 0 ? "text-[var(--t-sobe-bem)]" : "text-[var(--t-desce-mal)]";
   }
   return (

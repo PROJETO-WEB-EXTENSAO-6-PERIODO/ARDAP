@@ -171,7 +171,11 @@ export function Documento({
             <p className="text-6xl font-bold leading-none tracking-tight text-[#FFD900]">{numero(total)}</p>
             {vTotal && (
               <p className="mt-1 text-xs text-gray-300">
-                {vTotal.sentido === 0 ? "Igual ao período anterior" : `${vTotal.texto} vs. período anterior (${numero(totalAnterior ?? 0)})`}
+                {vTotal.zerou
+                  ? `Sem atividades no período (antes: ${numero(totalAnterior ?? 0)})`
+                  : vTotal.sentido === 0
+                    ? "Igual ao período anterior"
+                    : `${vTotal.texto} vs. período anterior (${numero(totalAnterior ?? 0)})`}
               </p>
             )}
           </div>
@@ -199,7 +203,7 @@ export function Documento({
                 </span>
                 <span className="mt-1 text-3xl font-bold leading-none tabular-nums">{numero(r.totais[m])}</span>
                 <span className={`mt-1 text-[11px] font-semibold ${corVariacao}`}>
-                  {v ? (v.sentido === 0 ? "igual ao anterior" : `${v.texto} vs. anterior`) : " "}
+                  {v ? (v.zerou ? `sem registros · ${v.texto}` : v.sentido === 0 ? "igual ao anterior" : `${v.texto} vs. anterior`) : " "}
                 </span>
                 <div className="mt-2">
                   <Faisca valores={r.serie.map((p) => p[m])} cor={COR[m]} />

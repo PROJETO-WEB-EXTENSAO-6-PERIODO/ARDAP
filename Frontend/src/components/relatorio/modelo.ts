@@ -71,11 +71,12 @@ export function porcento(parte: number, total: number) {
   return total ? Math.round((parte / total) * 100) : 0;
 }
 
-/** "+12%", "−3%", "igual" ou "+4 (antes: 0)". */
-export function variacao(atual: number, anterior: number | undefined) {
+/** "+12%", "−3%", "igual", "+4 (antes: 0)" ou, quando zerou, "antes: 7" (sem o feio −100%). */
+export function variacao(atual: number, anterior: number | undefined): { texto: string; sentido: number; zerou?: boolean } | null {
   if (anterior === undefined) return null;
   const d = atual - anterior;
   if (d === 0) return { texto: "igual", sentido: 0 };
+  if (atual === 0) return { texto: `antes: ${numero(anterior)}`, sentido: 0, zerou: true };
   if (anterior === 0) return { texto: `+${numero(d)} (antes: 0)`, sentido: 1 };
   const pct = Math.round((d / anterior) * 100);
   return { texto: `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`, sentido: Math.sign(d) };
