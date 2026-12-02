@@ -36,7 +36,6 @@ export function Girando({ claro = false }: { claro?: boolean }) {
     ></span>
   );
 }
-
 /**
  * Barra de acoes no fim dos formularios: excluir a esquerda (so na edicao),
  * cancelar e salvar a direita. Ctrl+S (Cmd+S no Mac) salva o formulario de
