@@ -37,8 +37,6 @@ export function Girando({ claro = false }: { claro?: boolean }) {
   );
 }
 
-const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
-
 /**
  * Barra de acoes no fim dos formularios: excluir a esquerda (so na edicao),
  * cancelar e salvar a direita. Ctrl+S (Cmd+S no Mac) salva o formulario de
