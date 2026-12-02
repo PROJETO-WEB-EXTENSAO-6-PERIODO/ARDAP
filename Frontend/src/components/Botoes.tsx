@@ -90,15 +90,6 @@ export function AcoesFormulario({
     >
       <div className="flex items-center gap-4 sm:mr-auto">
         {excluir}
-        <p className="hidden items-center gap-2 text-xs text-suave md:flex">
-          <i aria-hidden="true" className="bi bi-info-circle"></i>
-          Campos com <span className="font-bold text-erro">*</span> são obrigatórios
-          <span aria-hidden="true" className="text-borda">·</span>
-          <kbd className="rounded-md border border-borda-leve bg-[#F6F6F3] px-1.5 py-0.5 font-sans text-[10px] font-semibold text-suave">
-            {MAC ? "⌘ S" : "Ctrl S"}
-          </kbd>
-          salva
-        </p>
       </div>
       <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:items-center">
         {cancelar}
