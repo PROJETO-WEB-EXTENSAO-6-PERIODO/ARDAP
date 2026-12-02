@@ -79,6 +79,7 @@ export function SeletorAnimal({
   obrigatorio = false,
   invalido = false,
   naoAdotados = false,
+  naoCastrados = false,
   exceto,
 }: {
   animal: AnimalResumo | null;
@@ -86,6 +87,7 @@ export function SeletorAnimal({
   obrigatorio?: boolean;
   invalido?: boolean;
   naoAdotados?: boolean;
+  naoCastrados?: boolean;
   exceto?: string;
 }) {
   const [animais, setAnimais] = useState<AnimalVinculado[] | null>(null);
@@ -104,13 +106,14 @@ export function SeletorAnimal({
         params: {
           disponiveis: true,
           ...(naoAdotados && { nao_adotados: true, exceto_adocao: exceto }),
+          ...(naoCastrados && { nao_castrados: true, exceto_castracao: exceto }),
         },
       });
       setAnimais(data);
     } catch {
       setErro(true);
     }
-  }, [naoAdotados, exceto]);
+  }, [naoAdotados, naoCastrados, exceto]);
 
   useEffect(() => {
     if (!aberto) return;

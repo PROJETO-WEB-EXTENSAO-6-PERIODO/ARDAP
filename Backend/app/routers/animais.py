@@ -115,6 +115,8 @@ def list_animais(
     castrados_sem_termo: bool = False,
     nao_adotados: bool = False,
     exceto_adocao: int | None = None,
+    nao_castrados: bool = False,
+    exceto_castracao: int | None = None,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
@@ -123,6 +125,10 @@ def list_animais(
         stmt = stmt.where(~animal_eutanasiado())
     if nao_adotados:
         stmt = stmt.where(~animal_adotado(exceto_adocao))
+    if nao_castrados:
+        stmt = stmt.where(~Animal.castrado)
+        if exceto_castracao is not None:
+            stmt = stmt.where(Animal.id != exceto_castracao)
     if castrados_sem_termo:
         stmt = stmt.where(Animal.castrado, ~animal_com_termo_castracao())
     if especie:

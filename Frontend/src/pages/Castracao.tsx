@@ -257,7 +257,12 @@ export function Castracao() {
 
         <form noValidate onSubmit={handleSubmit}>
           <LayoutFormulario secoes={secoes}>
-          <SeletorAnimal animal={animal} onChange={vincularAnimal} />
+          <SeletorAnimal
+            animal={animal}
+            onChange={vincularAnimal}
+            naoCastrados
+            exceto={animal?.id?.toString() ?? undefined}
+          />
 
           {/* Seção 1 – Dados do Proprietário/Responsável */}
           <Secao id="responsavel" numero={1} icone="bi-person" titulo="Responsável" subtitulo="Identificação e endereço" completo={!!proprietario.trim() && (!email.trim() || emailValido(email))}>
